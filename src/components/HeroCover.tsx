@@ -27,7 +27,7 @@ export function HeroCover({ onNavigate, onOpenLightbox }: HeroCoverProps) {
             THE APPLIED LINGUISTICS ASSOCIATION OF KOREA
           </p>
           <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[0.04em] text-alak-navy leading-tight">
-            ALAK WEBZINE
+            ALAK NEWS LETTER
           </h1>
           <p className="mt-3 font-serif text-lg sm:text-2xl font-medium text-stone-700">
             2026 한국응용언어학회 소식지 · 2026년 12월호

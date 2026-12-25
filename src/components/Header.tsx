@@ -61,11 +61,10 @@ export function Header({
               alt="ALAK"
               className="h-7 w-auto object-contain"
             />
-            <span className="hidden sm:inline-flex items-baseline gap-2 pl-2.5 border-l border-stone-300">
-              <span className="font-sans font-bold text-sm text-alak-navy tracking-tight">
-                ALAK 웹진
+            <span className="hidden sm:inline-flex items-baseline gap-1.5 pl-2.5 border-l border-stone-300">
+              <span className="font-sans font-bold text-sm text-alak-navy tracking-tight whitespace-nowrap">
+                2026 ALAK NEWS LETTER
               </span>
-              <span className="text-xs font-medium text-stone-500">2026</span>
             </span>
           </button>
 

@@ -73,8 +73,8 @@ export interface ExtraSection {
 
 export const ISSUE_META = {
   issueCode: 'VOL. 2026 · DECEMBER',
-  titleKo: '2026 한국응용언어학회 웹진',
-  titleEn: 'ALAK Webzine 2026',
+  titleKo: '2026 한국응용언어학회 뉴스레터',
+  titleEn: '2026 ALAK NEWS LETTER',
   subtitle: 'AI 시대의 응용언어학, 초학제적 협력과 혁신을 기록하다',
   issueDate: '2026년 12월 31일',
   publisher: '한국응용언어학회 (ALAK)',

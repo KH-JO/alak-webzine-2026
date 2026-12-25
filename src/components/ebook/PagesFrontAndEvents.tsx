@@ -84,7 +84,7 @@ export const BOOK_TOC_ENTRIES: BookTocEntry[] = [
   },
 ];
 
-/* ================= P.01 FRONT COVER (ZERO-SCROLL FLEX-FITTED) ================= */
+/* ================= P.01 FRONT COVER (COMMANDING FULL-BLEED PHOTO + COMPACT FOCUS) ================= */
 export function Page01FrontCover({
   onOpenBook,
   onOpenLightbox,
@@ -93,8 +93,8 @@ export function Page01FrontCover({
   onOpenLightbox: (img: LightboxImage) => void;
 }) {
   return (
-    <div className="h-full w-full flex flex-col justify-between gap-3 bg-[#fdfcf9] border-l-[10px] border-l-alak-navy px-7 sm:px-9 py-5 overflow-hidden relative">
-      {/* Top Masthead (shrink-0) */}
+    <div className="h-full w-full flex flex-col justify-between bg-[#fdfcf9] border-l-[10px] border-l-alak-navy px-6 sm:px-8 py-4 sm:py-5 overflow-hidden relative">
+      {/* Top Masthead (Compact & Authoritative) */}
       <div className="shrink-0 space-y-2">
         <div className="flex items-center justify-between border-b border-stone-300 pb-2">
           <img
@@ -111,120 +111,111 @@ export function Page01FrontCover({
           <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-alak-purple">
             THE APPLIED LINGUISTICS ASSOCIATION OF KOREA
           </p>
-          <h1 className="mt-0.5 font-display text-3xl sm:text-[40px] font-semibold tracking-[0.05em] text-alak-navy leading-tight">
-            ALAK WEBZINE
+          <h1 className="mt-0.5 font-display text-[28px] sm:text-[36px] font-semibold tracking-[0.04em] text-alak-navy leading-tight whitespace-nowrap">
+            ALAK NEWS LETTER
           </h1>
-          <p className="mt-1 font-serif text-sm sm:text-[15px] font-medium text-stone-700">
+          <p className="mt-1 font-serif text-xs sm:text-sm font-medium text-stone-600">
             2026 한국응용언어학회 소식지 · 2026년 12월호
           </p>
         </div>
       </div>
 
-      {/* Center Cover Photo + Rich Magazine Focus Block (Eliminates Empty Space) */}
-      <div className="flex-1 min-h-0 flex flex-col justify-between gap-2.5 py-0.5">
-        {/* Panoramic Group Photo with Editorial Caption Strip */}
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() =>
-              onOpenLightbox({
-                url: ISSUE_META.heroImageUrl,
-                title: '2026 ALAK International Conference 전체 기념사진',
-                caption:
-                  '2026년 9월 12일 서울교육대학교 사향융합체육관 그랜드홀 · AI 시대의 응용언어학, 초학제적 협력과 혁신',
-                linkUrl:
-                  'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
-                linkLabel: '공식 갤러리 보기',
-              })
-            }
-            className="group relative w-full bg-[#121a3b] border border-stone-300 overflow-hidden focus:outline-none block shadow-sm"
-          >
+      {/* Center Commanding Full-Bleed Photo Showcase (Tall & Uncropped) */}
+      <div className="flex-1 min-h-0 flex flex-col justify-center my-2.5">
+        <button
+          type="button"
+          onClick={() =>
+            onOpenLightbox({
+              url: ISSUE_META.heroImageUrl,
+              title: '2026 ALAK International Conference 전체 기념사진',
+              caption:
+                '2026년 9월 12일 서울교육대학교 사향융합체육관 그랜드홀 · AI 시대의 응용언어학, 초학제적 협력과 혁신',
+              linkUrl:
+                'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
+              linkLabel: '공식 갤러리 보기',
+            })
+          }
+          className="group relative -mx-6 sm:-mx-8 flex-1 min-h-[205px] max-h-[290px] bg-gradient-to-b from-[#0f1733] via-[#152046] to-[#0f1733] border-y border-stone-300 overflow-hidden focus:outline-none flex flex-col justify-between"
+        >
+          <div className="px-6 sm:px-8 pt-2 flex items-center justify-between text-[10px] font-semibold tracking-[0.16em] uppercase text-alak-sky/85">
+            <span>2026 ALAK INTERNATIONAL CONFERENCE</span>
+            <span>SEOUL · SEP 12, 2026</span>
+          </div>
+
+          <div className="flex-1 min-h-0 w-full flex items-center justify-center px-1.5 py-1">
             <img
               src={ISSUE_META.heroImageUrl}
               alt="2026 ALAK 국제학술대회 전체 기념사진"
-              className="w-full h-auto max-h-[210px] object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+              className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
             />
-            <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 bg-white/95 text-alak-navy text-[10.5px] font-bold shadow-sm">
-              <ZoomIn className="w-3 h-3 text-alak-purple" />
+          </div>
+
+          <div className="px-6 sm:px-8 pb-2 flex items-center justify-between text-[10.5px] text-white/75">
+            <span>서울교육대학교 사향융합체육관 그랜드홀 전체 기념사진</span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/95 text-alak-navy text-[10px] font-bold">
+              <ZoomIn className="w-2.5 h-2.5 text-alak-purple" />
               확대
             </span>
-          </button>
-          <p className="text-[10.5px] text-stone-500 text-right">
-            2026 ALAK 국제학술대회 전체 기념사진 (2026.09.12 · 서울교육대학교)
-          </p>
-        </div>
+          </div>
+        </button>
+      </div>
 
-        {/* Cover Story Headline */}
-        <div className="space-y-1">
-          <p className="text-[10.5px] font-bold tracking-[0.16em] uppercase text-alak-purple">
+      {/* Compact Lower Cover Story (Single-Line Headline + Slim Focus Block) */}
+      <div className="shrink-0 space-y-2.5">
+        <div className="space-y-0.5">
+          <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-alak-purple">
             COVER STORY · 2026 ANNUAL EDITION
           </p>
-          <h2 className="font-serif text-lg sm:text-[21px] font-bold text-alak-navy leading-snug">
+          <h2 className="font-serif text-[14.5px] sm:text-[16.5px] font-bold text-alak-navy leading-snug whitespace-nowrap tracking-tight">
             {ISSUE_META.subtitle}
           </h2>
         </div>
 
-        {/* Newsletter Focus — Rich 3-Row Editorial Highlights (Echoing 2025 Cover Density) */}
-        <div className="bg-[#f5f4ef] border-t-2 border-t-alak-navy border border-stone-200/90 px-4 py-3 space-y-2">
-          <div className="flex items-baseline justify-between border-b border-stone-200 pb-1">
-            <span className="font-display text-xs font-semibold tracking-[0.12em] uppercase text-alak-navy">
-              Newsletter Focus
-            </span>
-            <span className="text-[10.5px] font-semibold text-alak-purple">
-              이번 호 주요 소식
-            </span>
-          </div>
-          <dl className="space-y-1.5 text-[11.5px] sm:text-xs leading-snug">
-            <div className="grid grid-cols-12 gap-2 items-baseline">
-              <dt className="col-span-3 font-bold text-alak-navy whitespace-nowrap">
+        <div className="bg-[#f5f4ef] border-l-4 border-l-alak-navy border border-stone-200/90 px-3.5 py-2 space-y-1">
+          <dl className="space-y-1 text-[11px] sm:text-[11.5px] leading-snug">
+            <div className="flex items-baseline gap-2.5">
+              <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
                 학술 행사
               </dt>
-              <dd className="col-span-9 text-stone-700">
-                <span className="whitespace-nowrap">국제학술대회</span> ·{' '}
-                <span className="whitespace-nowrap">에이전틱 AI 사전 워크숍</span> ·{' '}
-                <span className="whitespace-nowrap">연구방법론 워크숍 6회</span> ·{' '}
-                <span className="whitespace-nowrap">Bridge Talk</span>
+              <dd className="text-stone-700 truncate">
+                국제학술대회 · 에이전틱 AI 사전 워크숍 · 연구방법론 워크숍 6회 · Bridge Talk
               </dd>
             </div>
-            <div className="grid grid-cols-12 gap-2 items-baseline">
-              <dt className="col-span-3 font-bold text-alak-navy whitespace-nowrap">
+            <div className="flex items-baseline gap-2.5">
+              <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
                 학술지 · 인증
               </dt>
-              <dd className="col-span-9 text-stone-700">
-                <span className="whitespace-nowrap">『응용언어학』 제42권 발간</span> ·{' '}
-                <span className="whitespace-nowrap">CAS 제품인증</span> ·{' '}
-                <span className="whitespace-nowrap">신규 홈페이지 운영</span>
+              <dd className="text-stone-700 truncate">
+                『응용언어학』 제42권 발간 · CAS 제품인증 · 신규 홈페이지 운영
               </dd>
             </div>
-            <div className="grid grid-cols-12 gap-2 items-baseline">
-              <dt className="col-span-3 font-bold text-alak-navy whitespace-nowrap">
+            <div className="flex items-baseline gap-2.5">
+              <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
                 회원 · 교류
               </dt>
-              <dd className="col-span-9 text-stone-700">
-                <span className="whitespace-nowrap">제21대 신정아 회장 선출</span> ·{' '}
-                <span className="whitespace-nowrap">회원 신간 2권</span> ·{' '}
-                <span className="whitespace-nowrap">해외 자매학회 교류</span> ·{' '}
-                <span className="whitespace-nowrap">신입회원 133명</span>
+              <dd className="text-stone-700 truncate">
+                제21대 신정아 회장 선출 · 회원 신간 2권 · 해외 자매학회 교류 · 신입회원 133명
               </dd>
             </div>
           </dl>
         </div>
-      </div>
 
-      {/* Bottom Open Book CTA (shrink-0 — ALWAYS visible without scroll) */}
-      <div className="shrink-0 pt-2.5 border-t border-stone-300 flex items-center justify-between gap-3">
-        <div className="text-[11px] text-stone-500 leading-snug">
-          <p className="font-semibold text-alak-navy">발행일 {ISSUE_META.issueDate}</p>
-          <p>{ISSUE_META.publisher}</p>
+        {/* Bottom Colophon & Open Button */}
+        <div className="pt-2 border-t border-stone-300 flex items-center justify-between gap-3">
+          <div className="text-[11px] text-stone-500 leading-snug">
+            <span className="font-semibold text-alak-navy">발행일 {ISSUE_META.issueDate}</span>
+            <span className="mx-1.5 text-stone-300">|</span>
+            <span>{ISSUE_META.publisher}</span>
+          </div>
+          <button
+            type="button"
+            onClick={onOpenBook}
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-alak-navy hover:bg-alak-purple text-white text-xs sm:text-sm font-bold transition-colors shadow-sm shrink-0"
+          >
+            <span>책 펼치기</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={onOpenBook}
-          className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 bg-alak-navy hover:bg-alak-purple text-white text-xs sm:text-sm font-bold transition-colors shadow-sm"
-        >
-          <span>책 펼치기</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
       </div>
     </div>
   );

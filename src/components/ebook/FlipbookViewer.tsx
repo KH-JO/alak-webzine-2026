@@ -464,7 +464,7 @@ export function FlipbookViewer({
               />
               <span className="hidden sm:inline-flex items-baseline gap-1.5 pl-2.5 border-l border-stone-300">
                 <span className="font-bold text-sm text-alak-navy whitespace-nowrap">
-                  ALAK 웹진 2026
+                  2026 ALAK NEWS LETTER
                 </span>
                 <span className="text-[10.5px] font-semibold px-1.5 py-0.5 bg-alak-purple/10 text-alak-purple">
                   E-BOOK
@@ -605,10 +605,10 @@ export function FlipbookViewer({
         <div className="book-stage w-full h-full flex items-center justify-center">
           {isDesktop ? (
             currentSpread === 0 ? (
-              /* DESKTOP FRONT COVER (Single Closed Book) */
+              /* DESKTOP FRONT COVER (Single Closed Book — Wider Magazine Proportion) */
               <div
                 key="desktop-cover"
-                className={`book-shell book-cover-edge h-full max-h-[820px] aspect-[1/1.34] max-w-[600px] bg-[#fdfcf9] border border-stone-300 ${
+                className={`book-shell book-cover-edge h-full max-h-[820px] aspect-[1/1.22] max-w-[630px] bg-[#fdfcf9] border border-stone-300 ${
                   singleTurnDir === 'prev' ? 'single-page-turn-prev' : ''
                 }`}
               >
@@ -625,7 +625,7 @@ export function FlipbookViewer({
               /* DESKTOP BACK COVER (Single Closed Back Cover) */
               <div
                 key="desktop-backcover"
-                className={`book-shell book-backcover-edge h-full max-h-[820px] aspect-[1/1.34] max-w-[600px] bg-[#fdfcf9] border border-stone-300 ${
+                className={`book-shell book-backcover-edge h-full max-h-[820px] aspect-[1/1.22] max-w-[630px] bg-[#fdfcf9] border border-stone-300 ${
                   singleTurnDir === 'next' ? 'single-page-turn-next' : ''
                 }`}
               >
@@ -747,7 +747,7 @@ export function FlipbookViewer({
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4 text-alak-purple" />
                       <span className="font-serif font-bold text-sm text-alak-navy">
-                        ALAK 2026 웹진 목차 ({TOTAL_PAGES}쪽)
+                        2026 ALAK NEWS LETTER 목차 ({TOTAL_PAGES}쪽)
                       </span>
                     </div>
                     <button

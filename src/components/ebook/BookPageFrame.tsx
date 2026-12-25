@@ -101,7 +101,7 @@ export function BookPageFrame({
       <div className="shrink-0 px-6 sm:px-7 pt-2.5 pb-1.5 flex items-center justify-between border-b border-stone-200/90 text-[10.5px] tracking-[0.14em] uppercase text-stone-400">
         {side === 'left' ? (
           <>
-            <span className="font-semibold text-alak-navy/75">ALAK WEBZINE 2026</span>
+            <span className="font-semibold text-alak-navy/75">2026 ALAK NEWS LETTER</span>
             <span className="truncate ml-2">{runningTitle}</span>
           </>
         ) : (
