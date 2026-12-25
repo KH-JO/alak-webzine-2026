@@ -84,7 +84,7 @@ export const BOOK_TOC_ENTRIES: BookTocEntry[] = [
   },
 ];
 
-/* ================= P.01 FRONT COVER (COMMANDING FULL-BLEED PHOTO + COMPACT FOCUS) ================= */
+/* ================= P.01 FRONT COVER (ENLARGED MASTHEAD + TRIMMED FULL-BLEED PHOTO) ================= */
 export function Page01FrontCover({
   onOpenBook,
   onOpenLightbox,
@@ -94,34 +94,34 @@ export function Page01FrontCover({
 }) {
   return (
     <div className="h-full w-full flex flex-col justify-between bg-[#fdfcf9] border-l-[10px] border-l-alak-navy px-6 sm:px-8 py-4 sm:py-5 overflow-hidden relative">
-      {/* Top Masthead (Compact & Authoritative) */}
-      <div className="shrink-0 space-y-2">
+      {/* Top Masthead — Enlarged ALAK NEWS LETTER Title */}
+      <div className="shrink-0 space-y-2.5">
         <div className="flex items-center justify-between border-b border-stone-300 pb-2">
           <img
             src={ISSUE_META.logoUrl}
             alt="한국응용언어학회 ALAK"
-            className="h-6 w-auto object-contain"
+            className="h-6 sm:h-7 w-auto object-contain"
           />
           <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-stone-500">
             {ISSUE_META.issueCode}
           </span>
         </div>
 
-        <div className="text-center py-1.5 border-b-2 border-alak-navy">
-          <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-alak-purple">
+        <div className="text-center py-2.5 border-b-2 border-alak-navy">
+          <p className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-alak-purple">
             THE APPLIED LINGUISTICS ASSOCIATION OF KOREA
           </p>
-          <h1 className="mt-0.5 font-display text-[28px] sm:text-[36px] font-semibold tracking-[0.04em] text-alak-navy leading-tight whitespace-nowrap">
+          <h1 className="mt-1 font-display text-[32px] sm:text-[42px] font-semibold tracking-[0.03em] text-alak-navy leading-none whitespace-nowrap">
             ALAK NEWS LETTER
           </h1>
-          <p className="mt-1 font-serif text-xs sm:text-sm font-medium text-stone-600">
+          <p className="mt-2 font-serif text-sm sm:text-[15px] font-medium text-stone-600">
             2026 한국응용언어학회 소식지 · 2026년 12월호
           </p>
         </div>
       </div>
 
-      {/* Center Commanding Full-Bleed Photo Showcase (Tall & Uncropped) */}
-      <div className="flex-1 min-h-0 flex flex-col justify-center my-2.5">
+      {/* Center Full-Bleed Trimmed Group Photo — Minimal Thin Navy Bar, Zero Thick Letterbox */}
+      <div className="flex-1 min-h-0 flex flex-col justify-center my-2">
         <button
           type="button"
           onClick={() =>
@@ -135,24 +135,16 @@ export function Page01FrontCover({
               linkLabel: '공식 갤러리 보기',
             })
           }
-          className="group relative -mx-6 sm:-mx-8 flex-1 min-h-[205px] max-h-[290px] bg-gradient-to-b from-[#0f1733] via-[#152046] to-[#0f1733] border-y border-stone-300 overflow-hidden focus:outline-none flex flex-col justify-between"
+          className="group relative -mx-6 sm:-mx-8 bg-[#121a38] border-y border-stone-300 overflow-hidden focus:outline-none block shadow-sm"
         >
-          <div className="px-6 sm:px-8 pt-2 flex items-center justify-between text-[10px] font-semibold tracking-[0.16em] uppercase text-alak-sky/85">
-            <span>2026 ALAK INTERNATIONAL CONFERENCE</span>
-            <span>SEOUL · SEP 12, 2026</span>
-          </div>
-
-          <div className="flex-1 min-h-0 w-full flex items-center justify-center px-1.5 py-1">
-            <img
-              src={ISSUE_META.heroImageUrl}
-              alt="2026 ALAK 국제학술대회 전체 기념사진"
-              className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-          </div>
-
-          <div className="px-6 sm:px-8 pb-2 flex items-center justify-between text-[10.5px] text-white/75">
-            <span>서울교육대학교 사향융합체육관 그랜드홀 전체 기념사진</span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/95 text-alak-navy text-[10px] font-bold">
+          <img
+            src={ISSUE_META.heroImageUrl}
+            alt="2026 ALAK 국제학술대회 전체 기념사진"
+            className="w-full h-auto block transition-transform duration-700 group-hover:scale-[1.02]"
+          />
+          <div className="px-6 sm:px-8 py-1.5 bg-[#121a38] flex items-center justify-between text-[10.5px] text-white/85">
+            <span>2026 ALAK 국제학술대회 전체 기념사진 (2026.09.12 · 서울교육대학교)</span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/95 text-alak-navy text-[10px] font-bold shrink-0">
               <ZoomIn className="w-2.5 h-2.5 text-alak-purple" />
               확대
             </span>

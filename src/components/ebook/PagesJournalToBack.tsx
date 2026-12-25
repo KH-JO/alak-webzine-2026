@@ -1069,48 +1069,80 @@ export function Page21NewHomepage({
         {NEW_HOMEPAGE_NOTICE.description}
       </p>
 
-      {/* Clean Browser-Window Framed Screenshot (Zero Text Overlay Collision, Sized to Fit Cleanly) */}
-      <figure className="space-y-1">
-        <button
-          type="button"
-          onClick={() =>
-            onOpenLightbox({
-              url: './images/alak-new-homepage.jpg',
-              title: '2026 ALAK 공식 홈페이지 신규 구축 운영',
-              caption: 'https://alak.or.kr · 2026년 1월 전면 개편 오픈',
-              linkUrl: 'https://alak.or.kr',
-              linkLabel: '홈페이지 방문하기',
-            })
-          }
-          className="group block w-full bg-white border border-stone-300 shadow-sm overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-alak-purple"
-        >
-          {/* Minimal Browser Address Bar Chrome */}
-          <div className="px-3 py-1 bg-stone-100 border-b border-stone-200 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-stone-300" />
-              <span className="w-2 h-2 rounded-full bg-stone-300" />
-              <span className="w-2 h-2 rounded-full bg-stone-300" />
+      {/* Twin Browser-Window Showcase: Main Homepage + Online Submission System (JOSS) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <figure className="space-y-1">
+          <button
+            type="button"
+            onClick={() =>
+              onOpenLightbox({
+                url: './images/alak-new-homepage.jpg',
+                title: 'ALAK 신규 공식 홈페이지 (2026년 1월 오픈)',
+                caption: 'https://alak.or.kr · 학술행사·학술지·CAS 인증 통합 플랫폼',
+                linkUrl: 'https://alak.or.kr',
+                linkLabel: '홈페이지 방문하기',
+              })
+            }
+            className="group block w-full bg-white border border-stone-300 shadow-sm overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-alak-purple"
+          >
+            <div className="px-2.5 py-1 bg-stone-100 border-b border-stone-200 flex items-center justify-between gap-1.5">
+              <span className="text-[9.5px] font-mono text-stone-500 truncate">
+                alak.or.kr
+              </span>
+              <span className="inline-flex items-center gap-0.5 text-[9.5px] font-bold text-alak-purple shrink-0">
+                <ZoomIn className="w-2.5 h-2.5" />
+                확대
+              </span>
             </div>
-            <span className="text-[10px] font-mono text-stone-500 bg-white px-2.5 py-0.5 border border-stone-200 truncate">
-              https://alak.or.kr
-            </span>
-            <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-alak-purple">
-              <ZoomIn className="w-3 h-3" />
-              확대
-            </span>
-          </div>
-          <div className="bg-white p-1 flex justify-center">
-            <img
-              src="./images/alak-new-homepage.jpg"
-              alt="2026 ALAK 개편 공식 홈페이지 화면"
-              className="w-full max-h-[255px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
-            />
-          </div>
-        </button>
-        <figcaption className="text-[0.7em] text-stone-500 text-center">
-          2026년 1월 개편 오픈한 ALAK 공식 홈페이지 메인 화면 (클릭하여 확대)
-        </figcaption>
-      </figure>
+            <div className="bg-white p-1 aspect-[16/11] flex items-center justify-center overflow-hidden">
+              <img
+                src="./images/alak-new-homepage.jpg"
+                alt="2026 ALAK 신규 메인 홈페이지 화면"
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+          </button>
+          <figcaption className="text-[0.72em] font-semibold text-alak-navy text-center">
+            ① 신규 메인 홈페이지
+          </figcaption>
+        </figure>
+
+        <figure className="space-y-1">
+          <button
+            type="button"
+            onClick={() =>
+              onOpenLightbox({
+                url: './images/alak-new-joss.jpg',
+                title: 'ALAK 온라인 논문투고시스템 (JOSS)',
+                caption: 'https://alak.joss.co.kr · 학술지 『응용언어학』 온라인 투고·심사',
+                linkUrl: 'https://alak.joss.co.kr',
+                linkLabel: '투고시스템 방문하기',
+              })
+            }
+            className="group block w-full bg-white border border-stone-300 shadow-sm overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-alak-purple"
+          >
+            <div className="px-2.5 py-1 bg-stone-100 border-b border-stone-200 flex items-center justify-between gap-1.5">
+              <span className="text-[9.5px] font-mono text-stone-500 truncate">
+                alak.joss.co.kr
+              </span>
+              <span className="inline-flex items-center gap-0.5 text-[9.5px] font-bold text-alak-purple shrink-0">
+                <ZoomIn className="w-2.5 h-2.5" />
+                확대
+              </span>
+            </div>
+            <div className="bg-white p-1 aspect-[16/11] flex items-center justify-center overflow-hidden">
+              <img
+                src="./images/alak-new-joss.jpg"
+                alt="2026 ALAK 온라인 논문투고시스템 JOSS 화면"
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              />
+            </div>
+          </button>
+          <figcaption className="text-[0.72em] font-semibold text-alak-navy text-center">
+            ② 온라인 논문투고시스템 (JOSS)
+          </figcaption>
+        </figure>
+      </div>
 
       {/* 3 Quick Platform Links */}
       <div className="divide-y divide-stone-200 border-y border-stone-300">

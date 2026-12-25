@@ -190,16 +190,40 @@ export function PartnersSection() {
               {NEW_HOMEPAGE_NOTICE.description}
             </p>
           </div>
-          <div className="border border-stone-300 bg-white overflow-hidden max-w-3xl">
-            <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 text-xs font-mono text-stone-500">
-              https://alak.or.kr
-            </div>
-            <img
-              src="./images/alak-new-homepage.jpg"
-              alt="2026 ALAK 공식 홈페이지 개편 화면"
-              loading="lazy"
-              className="w-full h-auto object-contain"
-            />
+          <div className="grid md:grid-cols-2 gap-5">
+            <figure className="space-y-2">
+              <div className="border border-stone-300 bg-white overflow-hidden">
+                <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 text-xs font-mono text-stone-500">
+                  https://alak.or.kr
+                </div>
+                <img
+                  src="./images/alak-new-homepage.jpg"
+                  alt="2026 ALAK 공식 홈페이지 개편 화면"
+                  loading="lazy"
+                  className="w-full aspect-[16/11] object-contain bg-white p-1"
+                />
+              </div>
+              <figcaption className="text-xs font-semibold text-alak-navy text-center">
+                ① ALAK 신규 메인 홈페이지
+              </figcaption>
+            </figure>
+
+            <figure className="space-y-2">
+              <div className="border border-stone-300 bg-white overflow-hidden">
+                <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 text-xs font-mono text-stone-500">
+                  https://alak.joss.co.kr
+                </div>
+                <img
+                  src="./images/alak-new-joss.jpg"
+                  alt="2026 ALAK 온라인 논문투고시스템 JOSS 화면"
+                  loading="lazy"
+                  className="w-full aspect-[16/11] object-contain bg-white p-1"
+                />
+              </div>
+              <figcaption className="text-xs font-semibold text-alak-navy text-center">
+                ② 온라인 논문투고시스템 (JOSS)
+              </figcaption>
+            </figure>
           </div>
           <div className="flex flex-wrap gap-5 pt-1 text-sm font-bold">
             {NEW_HOMEPAGE_NOTICE.links.map((item) => (

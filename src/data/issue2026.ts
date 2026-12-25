@@ -85,8 +85,7 @@ export const ISSUE_META = {
     'https://journal.kstudy.com/service-journal/list.asp?code=Y2xpZW50S2V5JTNEMTE0MSUyNlBkZk9LJTNEVHJ1ZSUyNnNvcnRUeXBlJTNEMCUyNmxhbmdUeXBlJTNES09SJTI2ZGVmYXVsdFB1YmtleSUzRA==',
   logoUrl: 'https://alak.or.kr/images/common/logo.svg',
   journalCoverUrl: 'https://alak.or.kr/images/main/jounal_bookcover.jpg',
-  heroImageUrl:
-    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
+  heroImageUrl: './images/cover-group.jpg',
   groupBannerUrl:
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
   presidentPhotoUrl: './images/president-ahn.png',

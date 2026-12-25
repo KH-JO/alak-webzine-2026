@@ -165,8 +165,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     affiliation: '한국교육개발원 선임연구위원',
     summary:
       '복잡적응계(CAS) 관점의 궤도분해분석(Orbital Decomposition Analysis)을 활용해 교실 담화의 역동적 패턴을 정량화·시각화하는 방법을 탐색했습니다.',
-    posterUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/xVLDDnQuqj1AXZBTqxMyx0tR1Uts4T0qQ7y6J0VE.png',
+    posterUrl: './images/workshops/ws-1.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/10775640-8575-4571-9f43-90ef95f78dc2',
     keywords: ['ODA', '담화분석', '시각화'],
   },
@@ -178,8 +177,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     affiliation: '숭실대학교 영어영문학과',
     summary:
       '언어평가 및 응용언어학 연구를 위한 Rasch 모델 문항 분석의 이론적 원리와 R/RStudio 기반 실습 워크플로를 다루었습니다.',
-    posterUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/8rf3f5gh9XIY5DFYmgQfb8q8JrKsmgUXPgAtRfjr.png',
+    posterUrl: './images/workshops/ws-2.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/2a75a362-cc24-4074-baa1-feb99d1b0078',
     keywords: ['Rasch 모델', '언어평가', 'R/RStudio'],
   },
@@ -203,8 +201,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     affiliation: '경희대학교 응용영어통번역학과',
     summary:
       '지난 30년간 SLA 분야의 L2 숙달도 평가 관행을 조망하고, EIT와 C-test를 중심으로 타당한 언어평가 설계와 보고 기준을 안내했습니다.',
-    posterUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/hzOoTgSzNqjO2dBfhMyHKKMnR7CP4tvx1tL2qzNQ.png',
+    posterUrl: './images/workshops/ws-4.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/0b2994e8-293a-4bf9-98ca-111c62a47e74',
     keywords: ['L2 숙달도', 'EIT · C-test', '보고 관행'],
   },
@@ -216,8 +213,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     affiliation: '사이버한국외국어대학교 영어학부',
     summary:
       'Creswell & Poth의 5가지 질적 연구 접근법부터 자료 수집·코딩, 연구자 위치성, 삼각검증까지 언어교육 질적 연구의 핵심을 실습과 함께 다루었습니다.',
-    posterUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/6ZaxdS5ofScpQ4i61qfqWew60Ci1lAU0XD5IBTT3.png',
+    posterUrl: './images/workshops/ws-5.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/8df5f28c-2018-4993-ba87-3eee96c8b69f',
     keywords: ['질적 연구', '코딩·삼각검증', '맥락 분석'],
   },
@@ -229,8 +225,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     affiliation: '가천대학교 영미어문학과',
     summary:
       'Windows 환경에서 MFA(Montreal Forced Aligner)를 활용해 음성 데이터를 자동 분절·정렬하고 음향·발음 분석에 적용하는 실전 워크플로를 실습했습니다.',
-    posterUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/LO3DRer4pC2roDLCPwd83DIgC5oC8LV4IdfhJ0fz.png',
+    posterUrl: './images/workshops/ws-6.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/e6852078-4505-43f0-b792-86c1e26d7b60',
     keywords: ['MFA', '음성 분석', '자동 정렬'],
   },
