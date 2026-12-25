@@ -88,9 +88,9 @@ function getPageMeta(page: number): { title: string; tint?: 'ivory' | 'sky' } {
     case 9:
       return { title: '03 연구방법론 워크숍 (4–6차)' };
     case 10:
-      return { title: '04 학술지 『응용언어학』 (1–2호)' };
+      return { title: '04 학술지 『응용언어학』 (안내 · 1호)' };
     case 11:
-      return { title: '04 학술지 『응용언어학』 (3–4호)' };
+      return { title: '04 학술지 『응용언어학』 (2–4호)' };
     case 12:
       return { title: '05 ALAK CAS 인증 안내', tint: 'sky' };
     case 13:

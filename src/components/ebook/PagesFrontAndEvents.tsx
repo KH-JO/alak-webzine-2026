@@ -120,14 +120,14 @@ export function Page01FrontCover({
         </div>
       </div>
 
-      {/* Center Cover Photo — Flex-1 so it naturally fits ANY laptop height with ZERO clipping */}
-      <div className="flex-1 min-h-0 flex flex-col justify-center gap-2.5">
+      {/* Center Cover Photo — Group photo framed cleanly without cropping participants */}
+      <div className="flex-1 min-h-0 flex flex-col justify-center gap-3">
         <button
           type="button"
           onClick={() =>
             onOpenLightbox({
               url: ISSUE_META.heroImageUrl,
-              title: '2026 ALAK International Conference',
+              title: '2026 ALAK International Conference 전체 기념사진',
               caption:
                 '2026년 9월 12일 서울교육대학교 사향융합체육관 그랜드홀 · AI 시대의 응용언어학, 초학제적 협력과 혁신',
               linkUrl:
@@ -135,28 +135,38 @@ export function Page01FrontCover({
               linkLabel: '공식 갤러리 보기',
             })
           }
-          className="group relative flex-1 min-h-[140px] w-full overflow-hidden border border-stone-300 bg-alak-navy focus:outline-none"
+          className="group relative w-full bg-[#121a3b] border border-stone-300 overflow-hidden focus:outline-none flex items-center justify-center"
         >
           <img
             src={ISSUE_META.heroImageUrl}
-            alt="2026 ALAK 국제학술대회 표지 사진"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            alt="2026 ALAK 국제학술대회 전체 기념사진"
+            className="w-full h-auto max-h-[245px] object-contain transition-transform duration-700 group-hover:scale-[1.02]"
           />
-          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 bg-white/95 text-alak-navy text-[11px] font-bold">
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 bg-white/95 text-alak-navy text-[11px] font-bold shadow-sm">
             <ZoomIn className="w-3 h-3 text-alak-purple" />
             확대
           </span>
         </button>
 
-        <div className="shrink-0 space-y-1">
+        <div className="shrink-0 space-y-1.5">
           <p className="text-[10.5px] font-bold tracking-[0.16em] uppercase text-alak-purple">
             COVER STORY · 2026 ANNUAL EDITION
           </p>
           <h2 className="font-serif text-lg sm:text-[20px] font-bold text-alak-navy leading-snug">
             {ISSUE_META.subtitle}
           </h2>
-          <p className="text-xs text-stone-600 leading-relaxed">
-            국제학술대회 · 연구방법론 워크숍 6회 · ALAK Bridge Talk · 학술지 제42권 · 회원 신간 · 신입회원 133명
+          <p className="text-xs text-stone-600 leading-relaxed flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span className="whitespace-nowrap">국제학술대회</span>
+            <span className="text-stone-400">·</span>
+            <span className="whitespace-nowrap">연구방법론 워크숍 6회</span>
+            <span className="text-stone-400">·</span>
+            <span className="whitespace-nowrap">ALAK Bridge Talk</span>
+            <span className="text-stone-400">·</span>
+            <span className="whitespace-nowrap">학술지 제42권</span>
+            <span className="text-stone-400">·</span>
+            <span className="whitespace-nowrap">회원 신간</span>
+            <span className="text-stone-400">·</span>
+            <span className="whitespace-nowrap">신입회원 133명</span>
           </p>
         </div>
       </div>
@@ -797,14 +807,17 @@ export function PageWorkshopsSplit({
                   linkLabel: '워크숍 상세 보기',
                 })
               }
-              className="col-span-4 relative bg-white p-1.5 border border-stone-300 flex items-center justify-center h-28 group"
+              className="col-span-4 relative bg-white border border-stone-300 overflow-hidden aspect-[4/3.6] w-full group shadow-sm"
             >
               <img
                 src={ws.posterUrl}
                 alt={`${ws.round}차 워크숍 포스터`}
                 loading="lazy"
-                className="max-h-full max-w-full object-contain transition-transform group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
               />
+              <span className="absolute bottom-1 right-1 p-1 bg-white/90 border border-stone-200 text-alak-purple opacity-85 group-hover:opacity-100">
+                <ZoomIn className="w-2.5 h-2.5" />
+              </span>
             </button>
 
             <div className="col-span-8 space-y-1">

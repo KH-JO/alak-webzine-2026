@@ -61,11 +61,11 @@ export function HeroCover({ onNavigate, onOpenLightbox }: HeroCoverProps) {
               }
               className="group relative block w-full overflow-hidden bg-alak-navy border border-stone-300 focus:outline-none focus:ring-2 focus:ring-alak-purple"
             >
-              <div className="aspect-[16/10] overflow-hidden">
+              <div className="bg-[#121a3b] overflow-hidden">
                 <img
                   src={ISSUE_META.heroImageUrl}
-                  alt="2026 ALAK 국제학술대회 그랜드홀 현장"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  alt="2026 ALAK 국제학술대회 전체 기념사진"
+                  className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </div>
               <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/95 text-alak-navy text-xs font-bold shadow-sm">

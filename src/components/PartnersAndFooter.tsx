@@ -178,17 +178,30 @@ export function PartnersSection() {
           <strong className="text-alak-navy">후원 안내:</strong> {SPONSORSHIP_NOTE}
         </div>
 
-        <div className="bg-white border-t-4 border-t-alak-emerald border border-stone-200 p-6 sm:p-8 space-y-3">
-          <p className="text-xs font-bold tracking-[0.16em] uppercase text-alak-emerald-dark">
-            {NEW_HOMEPAGE_NOTICE.eyebrow}
-          </p>
-          <h3 className="font-serif text-xl sm:text-2xl font-bold text-alak-navy">
-            {NEW_HOMEPAGE_NOTICE.title}
-          </h3>
-          <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-            {NEW_HOMEPAGE_NOTICE.description}
-          </p>
-          <div className="flex flex-wrap gap-4 pt-2 text-sm font-bold">
+        <div className="bg-white border-t-4 border-t-alak-emerald border border-stone-200 p-6 sm:p-8 space-y-5">
+          <div className="space-y-2">
+            <p className="text-xs font-bold tracking-[0.16em] uppercase text-alak-emerald-dark">
+              {NEW_HOMEPAGE_NOTICE.eyebrow}
+            </p>
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-alak-navy">
+              {NEW_HOMEPAGE_NOTICE.title}
+            </h3>
+            <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
+              {NEW_HOMEPAGE_NOTICE.description}
+            </p>
+          </div>
+          <div className="border border-stone-300 bg-white overflow-hidden max-w-3xl">
+            <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 text-xs font-mono text-stone-500">
+              https://alak.or.kr
+            </div>
+            <img
+              src="./images/alak-new-homepage.jpg"
+              alt="2026 ALAK 공식 홈페이지 개편 화면"
+              loading="lazy"
+              className="w-full h-auto object-contain"
+            />
+          </div>
+          <div className="flex flex-wrap gap-5 pt-1 text-sm font-bold">
             {NEW_HOMEPAGE_NOTICE.links.map((item) => (
               <a
                 key={item.label}

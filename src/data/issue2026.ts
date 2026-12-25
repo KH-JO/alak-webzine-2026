@@ -86,7 +86,7 @@ export const ISSUE_META = {
   logoUrl: 'https://alak.or.kr/images/common/logo.svg',
   journalCoverUrl: 'https://alak.or.kr/images/main/jounal_bookcover.jpg',
   heroImageUrl:
-    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
+    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
   groupBannerUrl:
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
   presidentPhotoUrl: './images/president-ahn.png',

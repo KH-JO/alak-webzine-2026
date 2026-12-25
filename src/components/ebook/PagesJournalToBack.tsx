@@ -24,7 +24,11 @@ import {
   OVERSEAS_EXCHANGES_2026,
   SPONSORSHIP_NOTE,
 } from '../../data/issue2026';
-import { JOURNAL_2026_META, JOURNAL_ISSUES_2026 } from '../../data/journal2026';
+import {
+  JOURNAL_2026_META,
+  JOURNAL_ISSUES_2026,
+  type JournalIssue,
+} from '../../data/journal2026';
 import { NEW_MEMBERS_2026 } from '../../data/newMembers2026';
 import {
   INTERNATIONAL_AFFILIATES,
@@ -33,111 +37,124 @@ import {
 } from '../../data/organizations';
 import type { LightboxImage } from '../LightboxModal';
 
-/* ================= P.10 JOURNAL INTRO + VOL 42 NO 1 & 2 ================= */
+function JournalIssueBlock({ issue }: { issue: JournalIssue }) {
+  return (
+    <div className="space-y-0.5">
+      <div className="flex items-baseline justify-between border-b border-alak-navy pb-0.5">
+        <h3 className="font-serif font-bold text-[0.92em] text-alak-navy">
+          {issue.label}{' '}
+          <span className="font-sans font-normal text-[0.82em] text-stone-500">
+            ({issue.publishedDate})
+          </span>
+        </h3>
+        <span className="text-[0.72em] text-stone-500">
+          {issue.articles.length}편
+        </span>
+      </div>
+      <ol className="divide-y divide-stone-200">
+        {issue.articles.map((a, idx) => (
+          <li key={a.doi} className="py-1">
+            <a
+              href={a.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block"
+            >
+              <p className="text-[0.78em] font-bold text-alak-navy group-hover:text-alak-purple leading-[1.3]">
+                <span className="font-display text-stone-400 mr-1">
+                  {idx + 1}.
+                </span>
+                {a.title}
+              </p>
+              <p className="text-[0.7em] text-stone-500 pl-3.5 leading-[1.25] mt-0.5">
+                {a.authors} · {a.pages}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ================= P.10 JOURNAL INTRO (PROMINENT) + VOL 42 NO 1 ================= */
 export function Page10JournalPart1() {
-  const issues = JOURNAL_ISSUES_2026.slice(0, 2);
+  const issue1 = JOURNAL_ISSUES_2026[0];
 
   return (
     <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300">
+      <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-          04 · ALAK JOURNAL · VOL. 42 (1–2호)
+          04 · ALAK JOURNAL · VOL. 42 (안내 · 1호)
         </p>
         <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
           학술지 『{JOURNAL_2026_META.titleKo}』 제42권
         </h2>
         <p className="text-[0.74em] text-stone-500 mt-0.5">
-          ISSN {JOURNAL_2026_META.issnPrint} (P) / {JOURNAL_2026_META.issnOnline} (E)
+          {JOURNAL_2026_META.titleEn} · ISSN {JOURNAL_2026_META.issnPrint} (P) /{' '}
+          {JOURNAL_2026_META.issnOnline} (E)
         </p>
       </div>
 
-      {/* Compact Journal Banner */}
-      <div className="grid grid-cols-12 gap-3.5 items-center pb-3 border-b border-stone-200">
-        <div className="col-span-3">
+      {/* Larger, Prominent Journal Cover & 3-Color Action Links */}
+      <div className="grid grid-cols-12 gap-4 items-center pb-4 border-b border-stone-200">
+        <div className="col-span-4 flex justify-center">
           <img
             src={JOURNAL_2026_META.coverUrl}
             alt="응용언어학 표지"
-            className="w-full max-w-[92px] border border-stone-300 shadow-sm"
+            className="w-full max-w-[136px] border border-stone-300 shadow-md"
           />
         </div>
-        <div className="col-span-9 space-y-1 text-[0.78em]">
+        <div className="col-span-8 space-y-2 text-[0.86em]">
           <a
             href={JOURNAL_2026_META.guidelinesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between border-l-4 border-l-alak-purple bg-[#f8f7f3] px-3 py-1 hover:bg-alak-purple-soft/60"
+            className="flex items-center justify-between border-l-4 border-l-alak-purple bg-[#f6f3fb] hover:bg-alak-purple-soft px-3.5 py-2.5 transition-colors"
           >
-            <span className="font-bold text-alak-navy">투고 규정 안내</span>
-            <ExternalLink className="w-3 h-3 text-alak-purple" />
+            <div>
+              <p className="font-bold text-alak-navy">투고 규정 안내</p>
+              <p className="text-[0.78em] text-stone-500">Submission Guidelines</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-purple shrink-0" />
           </a>
           <a
             href={JOURNAL_2026_META.submitUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between border-l-4 border-l-alak-blue bg-[#f8f7f3] px-3 py-1 hover:bg-alak-sky/60"
+            className="flex items-center justify-between border-l-4 border-l-alak-blue bg-[#f0f7fd] hover:bg-alak-sky px-3.5 py-2.5 transition-colors"
           >
-            <span className="font-bold text-alak-navy">온라인 논문 투고 (JOSS)</span>
-            <ExternalLink className="w-3 h-3 text-alak-blue" />
+            <div>
+              <p className="font-bold text-alak-navy">온라인 논문 투고 (JOSS)</p>
+              <p className="text-[0.78em] text-stone-500">Submit an Article</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-blue shrink-0" />
           </a>
           <a
             href={JOURNAL_2026_META.searchUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between border-l-4 border-l-alak-emerald bg-[#f8f7f3] px-3 py-1 hover:bg-emerald-50/70"
+            className="flex items-center justify-between border-l-4 border-l-alak-emerald bg-[#effaf5] hover:bg-emerald-100/70 px-3.5 py-2.5 transition-colors"
           >
-            <span className="font-bold text-alak-navy">학술지 전체 검색 (KISS)</span>
-            <ExternalLink className="w-3 h-3 text-alak-emerald-dark" />
+            <div>
+              <p className="font-bold text-alak-navy">학술지 전체 검색 (KISS)</p>
+              <p className="text-[0.78em] text-stone-500">Article Search</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-emerald-dark shrink-0" />
           </a>
         </div>
       </div>
 
-      {/* Vol 42 No 1 & 2 Articles */}
-      <div className="space-y-3.5">
-        {issues.map((issue) => (
-          <div key={issue.id} className="space-y-1">
-            <div className="flex items-baseline justify-between border-b border-alak-navy pb-1">
-              <h3 className="font-serif font-bold text-[0.94em] text-alak-navy">
-                {issue.label}{' '}
-                <span className="font-sans font-normal text-[0.82em] text-stone-500">
-                  ({issue.publishedDate})
-                </span>
-              </h3>
-              <span className="text-[0.74em] text-stone-500">
-                {issue.articles.length}편
-              </span>
-            </div>
-            <ol className="divide-y divide-stone-200">
-              {issue.articles.map((a, idx) => (
-                <li key={a.doi} className="py-1.5">
-                  <a
-                    href={a.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block"
-                  >
-                    <p className="text-[0.83em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
-                      <span className="font-display text-stone-400 mr-1">
-                        {idx + 1}.
-                      </span>
-                      {a.title}
-                    </p>
-                    <p className="text-[0.74em] text-stone-500 pl-3.5">
-                      {a.authors} · {a.pages}
-                    </p>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </div>
+      {/* Vol 42 No 1 — Exact Same Typography as 2호 & 3호 */}
+      <JournalIssueBlock issue={issue1} />
     </div>
   );
 }
 
-/* ================= P.11 JOURNAL VOL 42 NO 3 & 4 + SEARCH ================= */
+/* ================= P.11 JOURNAL VOL 42 NO 2, 3 & 4 + SEARCH ================= */
 export function Page11JournalPart2() {
   const [query, setQuery] = useState('');
+  const issue2 = JOURNAL_ISSUES_2026[1];
   const issue3 = JOURNAL_ISSUES_2026[2];
   const issue4 = JOURNAL_ISSUES_2026[3];
 
@@ -161,14 +178,14 @@ export function Page11JournalPart2() {
   }, [query, allArticles]);
 
   return (
-    <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
+    <div className="space-y-2.5">
+      <div className="pb-1.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-            04 · ALAK JOURNAL · VOL. 42 (3–4호)
+          <p className="text-[0.68em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+            04 · ALAK JOURNAL · VOL. 42 (2–4호)
           </p>
-          <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
-            42권 3호 · 4호 발간 안내
+          <h2 className="font-serif text-[1.32em] font-bold text-alak-navy mt-0.5">
+            42권 2호 · 3호 · 4호 안내
           </h2>
         </div>
 
@@ -179,7 +196,7 @@ export function Page11JournalPart2() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="42권 전체 논문 검색"
-            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.78em] focus:outline-none focus:border-alak-purple"
+            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.76em] focus:outline-none focus:border-alak-purple"
           />
           {query && (
             <button
@@ -201,20 +218,20 @@ export function Page11JournalPart2() {
           </p>
           <ol className="divide-y divide-stone-200 border-t border-stone-200">
             {searchResults.map((a) => (
-              <li key={a.doi} className="py-2">
+              <li key={a.doi} className="py-1.5">
                 <a
                   href={a.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block space-y-0.5"
                 >
-                  <p className="text-[0.84em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
-                    <span className="text-[0.85em] text-alak-purple mr-1.5">
+                  <p className="text-[0.78em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
+                    <span className="text-[0.88em] text-alak-purple mr-1.5">
                       [{a.issueLabel}]
                     </span>
                     {a.title}
                   </p>
-                  <p className="text-[0.74em] text-stone-500">
+                  <p className="text-[0.7em] text-stone-500">
                     {a.authors} · {a.pages}
                   </p>
                 </a>
@@ -223,56 +240,20 @@ export function Page11JournalPart2() {
           </ol>
         </div>
       ) : (
-        <>
-          <div className="space-y-1">
-            <div className="flex items-baseline justify-between border-b border-alak-navy pb-1">
-              <h3 className="font-serif font-bold text-[0.94em] text-alak-navy">
-                {issue3.label}{' '}
-                <span className="font-sans font-normal text-[0.82em] text-stone-500">
-                  ({issue3.publishedDate})
-                </span>
-              </h3>
-              <span className="text-[0.74em] text-stone-500">
-                {issue3.articles.length}편
-              </span>
-            </div>
+        <div className="space-y-2.5">
+          <JournalIssueBlock issue={issue2} />
+          <JournalIssueBlock issue={issue3} />
 
-            <ol className="divide-y divide-stone-200">
-              {issue3.articles.map((a, idx) => (
-                <li key={a.doi} className="py-1.5">
-                  <a
-                    href={a.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block"
-                  >
-                    <p className="text-[0.83em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
-                      <span className="font-display text-stone-400 mr-1">
-                        {idx + 1}.
-                      </span>
-                      {a.title}
-                    </p>
-                    <p className="text-[0.74em] text-stone-500 pl-3.5">
-                      {a.authors} · {a.pages}
-                    </p>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </div>
-
-          <div className="bg-[#f8f7f3] border border-dashed border-stone-300 p-3.5 flex items-start gap-2.5 text-[0.8em]">
-            <Clock className="w-4 h-4 text-alak-purple mt-0.5 shrink-0" />
-            <div>
-              <p className="font-serif font-bold text-alak-navy">
+          <div className="bg-[#f8f7f3] border border-dashed border-stone-300 px-3 py-2 flex items-center gap-2 text-[0.75em]">
+            <Clock className="w-3.5 h-3.5 text-alak-purple shrink-0" />
+            <p className="text-stone-700">
+              <strong className="font-serif text-alak-navy mr-1.5">
                 {issue4.label} ({issue4.publishedDate})
-              </p>
-              <p className="text-stone-600 text-[0.92em] mt-0.5">
-                발간 확정 즉시 제42권 4호 수록 논문 색인이 업데이트됩니다.
-              </p>
-            </div>
+              </strong>
+              — 발간 확정 즉시 수록 논문 색인이 업데이트됩니다.
+            </p>
           </div>
-        </>
+        </div>
       )}
     </div>
   );
@@ -1074,54 +1055,62 @@ export function Page21NewHomepage({
   onOpenLightbox: (img: LightboxImage) => void;
 }) {
   return (
-    <div className="space-y-3.5">
-      <div className="pb-2 border-b border-stone-300">
-        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-emerald-dark">
+    <div className="space-y-3">
+      <div className="pb-1.5 border-b border-stone-300">
+        <p className="text-[0.68em] font-bold tracking-[0.18em] uppercase text-alak-emerald-dark">
           10 · {NEW_HOMEPAGE_NOTICE.eyebrow}
         </p>
-        <h2 className="font-serif text-[1.35em] font-bold text-alak-navy mt-0.5 leading-snug">
+        <h2 className="font-serif text-[1.32em] font-bold text-alak-navy mt-0.5 leading-snug">
           {NEW_HOMEPAGE_NOTICE.title}
         </h2>
       </div>
 
-      <p className="text-[0.85em] text-stone-700 leading-[1.75]">
+      <p className="text-[0.82em] text-stone-700 leading-[1.68]">
         {NEW_HOMEPAGE_NOTICE.description}
       </p>
 
-      {/* Visual Showcase Banner from Official ALAK Site */}
-      <button
-        type="button"
-        onClick={() =>
-          onOpenLightbox({
-            url: 'https://alak.or.kr/images/main/bg-main-top1.jpg',
-            title: '2026 ALAK 공식 홈페이지 신규 구축 운영',
-            caption: 'https://alak.or.kr · 2026년 1월 오픈',
-            linkUrl: 'https://alak.or.kr',
-            linkLabel: '홈페이지 방문하기',
-          })
-        }
-        className="group relative block w-full overflow-hidden border border-stone-300 bg-alak-navy text-left"
-      >
-        <img
-          src="https://alak.or.kr/images/main/bg-main-top1.jpg"
-          alt="ALAK 개편 홈페이지 배너"
-          loading="lazy"
-          className="w-full aspect-[16/8.5] object-cover opacity-85 group-hover:scale-[1.02] transition-transform duration-500"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-alak-navy/90 via-alak-navy/30 to-transparent flex flex-col justify-end p-4 text-white">
-          <img
-            src={ISSUE_META.logoUrl}
-            alt="ALAK"
-            className="h-6 w-auto object-contain self-start bg-white/95 px-2 py-0.5 mb-2"
-          />
-          <p className="font-serif text-base font-bold">
-            ALAK 공식 홈페이지가 새롭게 운영되고 있습니다
-          </p>
-          <p className="text-xs text-white/80 mt-0.5">
-            https://alak.or.kr · 2026년 1월 전면 개편 오픈
-          </p>
-        </div>
-      </button>
+      {/* Clean Browser-Window Framed Screenshot (Zero Text Overlay Collision, Sized to Fit Cleanly) */}
+      <figure className="space-y-1">
+        <button
+          type="button"
+          onClick={() =>
+            onOpenLightbox({
+              url: './images/alak-new-homepage.jpg',
+              title: '2026 ALAK 공식 홈페이지 신규 구축 운영',
+              caption: 'https://alak.or.kr · 2026년 1월 전면 개편 오픈',
+              linkUrl: 'https://alak.or.kr',
+              linkLabel: '홈페이지 방문하기',
+            })
+          }
+          className="group block w-full bg-white border border-stone-300 shadow-sm overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-alak-purple"
+        >
+          {/* Minimal Browser Address Bar Chrome */}
+          <div className="px-3 py-1 bg-stone-100 border-b border-stone-200 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-stone-300" />
+              <span className="w-2 h-2 rounded-full bg-stone-300" />
+              <span className="w-2 h-2 rounded-full bg-stone-300" />
+            </div>
+            <span className="text-[10px] font-mono text-stone-500 bg-white px-2.5 py-0.5 border border-stone-200 truncate">
+              https://alak.or.kr
+            </span>
+            <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-alak-purple">
+              <ZoomIn className="w-3 h-3" />
+              확대
+            </span>
+          </div>
+          <div className="bg-white p-1 flex justify-center">
+            <img
+              src="./images/alak-new-homepage.jpg"
+              alt="2026 ALAK 개편 공식 홈페이지 화면"
+              className="w-full max-h-[255px] object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+            />
+          </div>
+        </button>
+        <figcaption className="text-[0.7em] text-stone-500 text-center">
+          2026년 1월 개편 오픈한 ALAK 공식 홈페이지 메인 화면 (클릭하여 확대)
+        </figcaption>
+      </figure>
 
       {/* 3 Quick Platform Links */}
       <div className="divide-y divide-stone-200 border-y border-stone-300">
@@ -1131,7 +1120,7 @@ export function Page21NewHomepage({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group py-2.5 flex items-center justify-between gap-2 text-[0.85em]"
+            className="group py-2 flex items-center justify-between gap-2 text-[0.82em]"
           >
             <div>
               <p className="font-bold text-alak-navy group-hover:text-alak-purple">

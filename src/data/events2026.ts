@@ -69,8 +69,8 @@ export const CONFERENCE_2026 = {
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/PvlvBOQHjtCXuiIp1En5q2TTOFBdGsGUDE3bDH8c.png',
   galleryImages: [
     {
-      url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
-      caption: '2026 ALAK 국제학술대회 전체 기념사진 (서울교대 사향융합체육관 그랜드홀)',
+      url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
+      caption: '사향융합체육관 그랜드홀 기조강연 전체 현장',
     },
     {
       url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/TZHG8UEqF1t0l6Ple8BfW0Zfyxl2UDhxdQRgoMPg.jpg',
