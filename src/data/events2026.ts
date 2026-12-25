@@ -191,8 +191,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     affiliation: '경상국립대학교 영어교육과',
     summary:
       'TAM·SDT 설문 데이터와 모바일 학습 앱 시스템 로그를 결합해 생존 분석(Survival Analysis)으로 학습 지속성을 모델링하는 실증 연구법을 소개했습니다.',
-    posterUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/KHDMnrWgSmYAC6J5Da8f0Loxrl6RIZoVVTXiNoA4.png',
+    posterUrl: './images/workshops/ws-3.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/1105962b-74cc-4029-b1ad-7a6e7cd546fe',
     keywords: ['생존분석', '시스템 로그', '학습 지속성'],
   },

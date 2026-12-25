@@ -760,8 +760,8 @@ export function Page17Board() {
   }, [query]);
 
   return (
-    <div className="space-y-3">
-      <div className="pb-2.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
+    <div className="space-y-2">
+      <div className="pb-2 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
         <div>
           <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
             08 · 20TH EXECUTIVE BOARD
@@ -778,7 +778,7 @@ export function Page17Board() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="임원 검색"
-            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.78em] focus:outline-none focus:border-alak-purple"
+            className="w-full pl-5 pr-5 py-0.5 bg-transparent border-b border-stone-400 text-[0.76em] focus:outline-none focus:border-alak-purple"
           />
           {query && (
             <button
@@ -797,12 +797,12 @@ export function Page17Board() {
         {filtered.map((group) => (
           <div
             key={group.id}
-            className="py-1.5 grid grid-cols-12 gap-2 items-baseline"
+            className="py-1 grid grid-cols-12 gap-1.5 items-baseline"
           >
-            <h3 className="col-span-3 font-serif font-bold text-[0.8em] text-alak-navy">
+            <h3 className="col-span-3 font-serif font-bold text-[0.73em] text-alak-navy">
               {group.role}
             </h3>
-            <div className="col-span-9 text-[0.78em] leading-[1.6] text-stone-700">
+            <div className="col-span-9 text-[0.72em] leading-[1.42] text-stone-700">
               {group.members.map((m, idx) => (
                 <span key={`${m.name}-${idx}`}>
                   {m.subRole && (
@@ -811,7 +811,7 @@ export function Page17Board() {
                     </span>
                   )}
                   <strong className="text-alak-navy">{m.name}</strong>
-                  <span className="text-stone-500 text-[0.9em]">
+                  <span className="text-stone-500 text-[0.92em]">
                     ({m.affiliation})
                   </span>
                   {idx < group.members.length - 1 && (
