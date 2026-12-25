@@ -48,12 +48,24 @@ export function BookPageFrame({
     const prevWidth = content.style.width;
     content.style.transform = 'none';
     content.style.width = '100%';
+    let ratio = 1;
+    const targetH = availH - 12;
     const naturalH = content.scrollHeight;
+
+    if (naturalH > availH - 6) {
+      ratio = Math.max(0.62, Math.min(1, targetH / naturalH));
+      // Second pass: account for width-compensated reflow (e.g. aspect-ratio thumbnails)
+      content.style.width = `${(100 / ratio).toFixed(3)}%`;
+      const scaledH = content.scrollHeight * ratio;
+      if (scaledH > targetH) {
+        ratio = Math.max(0.62, Math.min(ratio, ratio * (targetH / scaledH)));
+      }
+    }
+
     content.style.transform = prevTransform;
     content.style.width = prevWidth;
 
-    if (naturalH > availH - 8) {
-      const ratio = Math.max(0.62, Math.min(1, (availH - 14) / naturalH));
+    if (ratio < 0.995) {
       setFitScale((prev) => (Math.abs(prev - ratio) > 0.004 ? ratio : prev));
     } else {
       setFitScale(1);

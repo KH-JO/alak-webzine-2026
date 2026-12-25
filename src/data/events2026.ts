@@ -164,7 +164,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     speaker: '권순형 박사',
     affiliation: '한국교육개발원 선임연구위원',
     summary:
-      '복잡적응계(CAS) 관점의 궤도분해분석(Orbital Decomposition Analysis)을 활용해 교실 담화의 역동적 패턴을 정량화·시각화하는 방법을 탐색했습니다.',
+      '복잡적응계(CAS) 관점의 궤도분해분석(ODA)으로 교실 담화의 역동적 패턴을 정량화·시각화하는 방법을 탐색했습니다.',
     posterUrl: './images/workshops/ws-1.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/10775640-8575-4571-9f43-90ef95f78dc2',
     keywords: ['ODA', '담화분석', '시각화'],
@@ -188,7 +188,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     speaker: '황현빈 교수',
     affiliation: '경상국립대학교 영어교육과',
     summary:
-      'TAM·SDT 설문 데이터와 모바일 학습 앱 시스템 로그를 결합해 생존 분석(Survival Analysis)으로 학습 지속성을 모델링하는 실증 연구법을 소개했습니다.',
+      'TAM·SDT 설문과 모바일 학습 앱 로그를 결합해 생존 분석으로 학습 지속성을 모델링하는 실증 연구법을 소개했습니다.',
     posterUrl: './images/workshops/ws-3.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/1105962b-74cc-4029-b1ad-7a6e7cd546fe',
     keywords: ['생존분석', '시스템 로그', '학습 지속성'],
@@ -212,7 +212,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     speaker: '한소영 교수',
     affiliation: '사이버한국외국어대학교 영어학부',
     summary:
-      'Creswell & Poth의 5가지 질적 연구 접근법부터 자료 수집·코딩, 연구자 위치성, 삼각검증까지 언어교육 질적 연구의 핵심을 실습과 함께 다루었습니다.',
+      'Creswell & Poth의 5가지 질적 연구 접근법부터 자료 수집·코딩, 삼각검증까지 언어교육 질적 연구 핵심을 다루었습니다.',
     posterUrl: './images/workshops/ws-5.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/8df5f28c-2018-4993-ba87-3eee96c8b69f',
     keywords: ['질적 연구', '코딩·삼각검증', '맥락 분석'],
@@ -224,7 +224,7 @@ export const WORKSHOPS_2026: WorkshopSession[] = [
     speaker: '김동진 교수',
     affiliation: '가천대학교 영미어문학과',
     summary:
-      'Windows 환경에서 MFA(Montreal Forced Aligner)를 활용해 음성 데이터를 자동 분절·정렬하고 음향·발음 분석에 적용하는 실전 워크플로를 실습했습니다.',
+      'Windows 환경에서 MFA를 활용해 음성 데이터를 자동 분절·정렬하고 음향·발음 분석에 적용하는 실전 워크플로를 실습했습니다.',
     posterUrl: './images/workshops/ws-6.png',
     detailUrl: 'https://alak.or.kr/bbs/workshop/e6852078-4505-43f0-b792-86c1e26d7b60',
     keywords: ['MFA', '음성 분석', '자동 정렬'],

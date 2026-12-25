@@ -94,20 +94,22 @@ export function Page01FrontCover({
 }) {
   return (
     <div className="h-full w-full flex flex-col justify-between bg-[#fdfcf9] border-l-[10px] border-l-alak-navy px-6 sm:px-8 py-4 sm:py-5 overflow-hidden relative">
-      {/* Top Masthead — Enlarged ALAK NEWS LETTER Title */}
-      <div className="shrink-0 space-y-2.5">
-        <div className="flex items-center justify-between border-b border-stone-300 pb-2">
-          <img
-            src={ISSUE_META.logoUrl}
-            alt="한국응용언어학회 ALAK"
-            className="h-6 sm:h-7 w-auto object-contain"
-          />
-          <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-stone-500">
-            {ISSUE_META.issueCode}
-          </span>
-        </div>
+      {/* Top Utility Bar */}
+      <div className="shrink-0 flex items-center justify-between border-b border-stone-300 pb-2">
+        <img
+          src={ISSUE_META.logoUrl}
+          alt="한국응용언어학회 ALAK"
+          className="h-6 sm:h-7 w-auto object-contain"
+        />
+        <span className="text-[11px] font-bold tracking-[0.16em] uppercase text-stone-500">
+          {ISSUE_META.issueCode}
+        </span>
+      </div>
 
-        <div className="text-center py-2.5 border-b-2 border-alak-navy">
+      {/* Centered Editorial Core — Balanced Masthead + Full-Bleed Photo + Cover Story */}
+      <div className="flex-1 min-h-0 flex flex-col justify-center gap-3.5 sm:gap-4 py-1">
+        {/* Enlarged ALAK NEWS LETTER Title */}
+        <div className="text-center pb-2.5 border-b-2 border-alak-navy">
           <p className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-alak-purple">
             THE APPLIED LINGUISTICS ASSOCIATION OF KOREA
           </p>
@@ -118,10 +120,8 @@ export function Page01FrontCover({
             2026 한국응용언어학회 소식지 · 2026년 12월호
           </p>
         </div>
-      </div>
 
-      {/* Center Full-Bleed Trimmed Group Photo — Minimal Thin Navy Bar, Zero Thick Letterbox */}
-      <div className="flex-1 min-h-0 flex flex-col justify-center my-2">
+        {/* Full-Bleed Trimmed Group Photo — Minimal Thin Navy Caption Bar */}
         <button
           type="button"
           onClick={() =>
@@ -150,64 +150,64 @@ export function Page01FrontCover({
             </span>
           </div>
         </button>
+
+        {/* Compact Cover Story (Single-Line Headline + Slim Focus Block) */}
+        <div className="space-y-2">
+          <div className="space-y-0.5">
+            <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-alak-purple">
+              COVER STORY · 2026 ANNUAL EDITION
+            </p>
+            <h2 className="font-serif text-[14.5px] sm:text-[16.5px] font-bold text-alak-navy leading-snug whitespace-nowrap tracking-tight">
+              {ISSUE_META.subtitle}
+            </h2>
+          </div>
+
+          <div className="bg-[#f5f4ef] border-l-4 border-l-alak-navy border border-stone-200/90 px-3.5 py-2 space-y-1">
+            <dl className="space-y-1 text-[11px] sm:text-[11.5px] leading-snug">
+              <div className="flex items-baseline gap-2.5">
+                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
+                  학술 행사
+                </dt>
+                <dd className="text-stone-700 truncate">
+                  국제학술대회 · 에이전틱 AI 사전 워크숍 · 연구방법론 워크숍 6회 · Bridge Talk
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-2.5">
+                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
+                  학술지 · 인증
+                </dt>
+                <dd className="text-stone-700 truncate">
+                  『응용언어학』 제42권 발간 · CAS 제품인증 · 신규 홈페이지 운영
+                </dd>
+              </div>
+              <div className="flex items-baseline gap-2.5">
+                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
+                  회원 · 교류
+                </dt>
+                <dd className="text-stone-700 truncate">
+                  제21대 신정아 회장 선출 · 회원 신간 2권 · 해외 자매학회 교류 · 신입회원 133명
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
       </div>
 
-      {/* Compact Lower Cover Story (Single-Line Headline + Slim Focus Block) */}
-      <div className="shrink-0 space-y-2.5">
-        <div className="space-y-0.5">
-          <p className="text-[10px] font-bold tracking-[0.16em] uppercase text-alak-purple">
-            COVER STORY · 2026 ANNUAL EDITION
-          </p>
-          <h2 className="font-serif text-[14.5px] sm:text-[16.5px] font-bold text-alak-navy leading-snug whitespace-nowrap tracking-tight">
-            {ISSUE_META.subtitle}
-          </h2>
+      {/* Bottom Colophon & Open Button */}
+      <div className="shrink-0 pt-2 border-t border-stone-300 flex items-center justify-between gap-3">
+        <div className="text-[11px] text-stone-500 leading-snug">
+          <span className="font-semibold text-alak-navy">발행일 {ISSUE_META.issueDate}</span>
+          <span className="mx-1.5 text-stone-300">|</span>
+          <span>{ISSUE_META.publisher}</span>
         </div>
-
-        <div className="bg-[#f5f4ef] border-l-4 border-l-alak-navy border border-stone-200/90 px-3.5 py-2 space-y-1">
-          <dl className="space-y-1 text-[11px] sm:text-[11.5px] leading-snug">
-            <div className="flex items-baseline gap-2.5">
-              <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                학술 행사
-              </dt>
-              <dd className="text-stone-700 truncate">
-                국제학술대회 · 에이전틱 AI 사전 워크숍 · 연구방법론 워크숍 6회 · Bridge Talk
-              </dd>
-            </div>
-            <div className="flex items-baseline gap-2.5">
-              <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                학술지 · 인증
-              </dt>
-              <dd className="text-stone-700 truncate">
-                『응용언어학』 제42권 발간 · CAS 제품인증 · 신규 홈페이지 운영
-              </dd>
-            </div>
-            <div className="flex items-baseline gap-2.5">
-              <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                회원 · 교류
-              </dt>
-              <dd className="text-stone-700 truncate">
-                제21대 신정아 회장 선출 · 회원 신간 2권 · 해외 자매학회 교류 · 신입회원 133명
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        {/* Bottom Colophon & Open Button */}
-        <div className="pt-2 border-t border-stone-300 flex items-center justify-between gap-3">
-          <div className="text-[11px] text-stone-500 leading-snug">
-            <span className="font-semibold text-alak-navy">발행일 {ISSUE_META.issueDate}</span>
-            <span className="mx-1.5 text-stone-300">|</span>
-            <span>{ISSUE_META.publisher}</span>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenBook}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-alak-navy hover:bg-alak-purple text-white text-xs sm:text-sm font-bold transition-colors shadow-sm shrink-0"
-          >
-            <span>책 펼치기</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onOpenBook}
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-alak-navy hover:bg-alak-purple text-white text-xs sm:text-sm font-bold transition-colors shadow-sm shrink-0"
+        >
+          <span>책 펼치기</span>
+          <ArrowRight className="w-4 h-4" />
+        </button>
       </div>
     </div>
   );
@@ -778,8 +778,8 @@ export function PageWorkshopsSplit({
   const items = part === 1 ? WORKSHOPS_2026.slice(0, 3) : WORKSHOPS_2026.slice(3, 6);
 
   return (
-    <div className="space-y-3.5">
-      <div className="pb-2.5 border-b border-stone-300 flex items-baseline justify-between gap-2">
+    <div className="space-y-2">
+      <div className="pb-2 border-b border-stone-300 flex items-baseline justify-between gap-2">
         <div>
           <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
             03 · WORKSHOP SERIES ({part === 1 ? '1–3차' : '4–6차'})
@@ -807,17 +807,17 @@ export function PageWorkshopsSplit({
         )}
       </div>
 
-      {part === 1 && (
-        <p className="text-[0.8em] text-stone-600 leading-snug">
-          {WORKSHOPS_2026_OVERVIEW.description}
-        </p>
-      )}
+      <p className="text-[0.78em] text-stone-600 leading-snug">
+        {part === 1
+          ? '상반기(1–3차)에는 담화 분석 시각화(ODA), Rasch 언어측정, 시스템 로그 기반 생존분석 등 계량·실증 연구방법론을 집중 탐색했습니다.'
+          : '하반기(4–6차)에는 SLA 언어평가 및 보고 관행, 언어교육 질적 연구, MFA 기반 음성 데이터 자동 분석까지 폭넓은 실습 강의를 진행했습니다.'}
+      </p>
 
-      <div className="divide-y divide-stone-200">
+      <div className="grid grid-rows-3 divide-y divide-stone-200">
         {items.map((ws) => (
           <article
             key={ws.round}
-            className="py-3 grid grid-cols-12 gap-3 items-start"
+            className="py-1.5 grid grid-cols-12 gap-3 items-center"
           >
             <button
               type="button"
@@ -830,7 +830,7 @@ export function PageWorkshopsSplit({
                   linkLabel: '워크숍 상세 보기',
                 })
               }
-              className="col-span-4 relative bg-white border border-stone-300 overflow-hidden aspect-[4/3.6] w-full group shadow-sm"
+              className="col-span-4 relative bg-white border border-stone-300 overflow-hidden aspect-[4/2.82] w-full group shadow-sm"
             >
               <img
                 src={ws.posterUrl}
@@ -843,26 +843,26 @@ export function PageWorkshopsSplit({
               </span>
             </button>
 
-            <div className="col-span-8 space-y-1">
+            <div className="col-span-8 space-y-0.5">
               <div className="flex items-baseline justify-between gap-2 text-[0.74em]">
                 <span className="font-display font-semibold text-alak-purple">
                   Session 0{ws.round}
                 </span>
                 <span className="text-stone-500">{ws.date}</span>
               </div>
-              <h3 className="font-serif font-bold text-[0.9em] text-alak-navy leading-snug">
+              <h3 className="font-serif font-bold text-[0.88em] text-alak-navy leading-snug">
                 {ws.title}
               </h3>
-              <p className="text-[0.8em] font-bold text-stone-800">
+              <p className="text-[0.78em] font-bold text-stone-800">
                 {ws.speaker}{' '}
                 <span className="font-normal text-stone-500">
                   ({ws.affiliation})
                 </span>
               </p>
-              <p className="text-[0.78em] text-stone-600 leading-snug">
+              <p className="text-[0.76em] text-stone-600 leading-snug">
                 {ws.summary}
               </p>
-              <div className="flex items-center justify-between pt-0.5 text-[0.72em]">
+              <div className="flex items-center justify-between pt-0.5 text-[0.71em]">
                 <span className="text-stone-400">
                   {ws.keywords.map((k) => `#${k}`).join(' ')}
                 </span>
