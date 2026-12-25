@@ -1,0 +1,1234 @@
+import { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  Check,
+  Clock,
+  Copy,
+  ExternalLink,
+  Mail,
+  MapPin,
+  PlusCircle,
+  Search,
+  X,
+  ZoomIn,
+} from 'lucide-react';
+import { BOARD_20TH } from '../../data/board2026';
+import {
+  CAS_CERTIFICATION,
+  CONTACT_LIST,
+  FEATURED_MEMBER_BOOKS,
+  ISSUE_META,
+  MEMBERSHIP_INFO,
+  MEMBER_UPDATES,
+  NEW_HOMEPAGE_NOTICE,
+  OVERSEAS_EXCHANGES_2026,
+  SPONSORSHIP_NOTE,
+} from '../../data/issue2026';
+import { JOURNAL_2026_META, JOURNAL_ISSUES_2026 } from '../../data/journal2026';
+import { NEW_MEMBERS_2026 } from '../../data/newMembers2026';
+import {
+  INTERNATIONAL_AFFILIATES,
+  NATIONAL_AFFILIATES,
+  SPONSORS_2026,
+} from '../../data/organizations';
+import type { LightboxImage } from '../LightboxModal';
+
+/* ================= P.10 JOURNAL INTRO + VOL 42 NO 1 & 2 ================= */
+export function Page10JournalPart1() {
+  const issues = JOURNAL_ISSUES_2026.slice(0, 2);
+
+  return (
+    <div className="space-y-4">
+      <div className="pb-2.5 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          04 · ALAK JOURNAL · VOL. 42 (1–2호)
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          학술지 『{JOURNAL_2026_META.titleKo}』 제42권
+        </h2>
+        <p className="text-[0.74em] text-stone-500 mt-0.5">
+          ISSN {JOURNAL_2026_META.issnPrint} (P) / {JOURNAL_2026_META.issnOnline} (E)
+        </p>
+      </div>
+
+      {/* Compact Journal Banner */}
+      <div className="grid grid-cols-12 gap-3.5 items-center pb-3 border-b border-stone-200">
+        <div className="col-span-3">
+          <img
+            src={JOURNAL_2026_META.coverUrl}
+            alt="응용언어학 표지"
+            className="w-full max-w-[92px] border border-stone-300 shadow-sm"
+          />
+        </div>
+        <div className="col-span-9 space-y-1 text-[0.78em]">
+          <a
+            href={JOURNAL_2026_META.guidelinesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-purple bg-[#f8f7f3] px-3 py-1 hover:bg-alak-purple-soft/60"
+          >
+            <span className="font-bold text-alak-navy">투고 규정 안내</span>
+            <ExternalLink className="w-3 h-3 text-alak-purple" />
+          </a>
+          <a
+            href={JOURNAL_2026_META.submitUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-blue bg-[#f8f7f3] px-3 py-1 hover:bg-alak-sky/60"
+          >
+            <span className="font-bold text-alak-navy">온라인 논문 투고 (JOSS)</span>
+            <ExternalLink className="w-3 h-3 text-alak-blue" />
+          </a>
+          <a
+            href={JOURNAL_2026_META.searchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-emerald bg-[#f8f7f3] px-3 py-1 hover:bg-emerald-50/70"
+          >
+            <span className="font-bold text-alak-navy">학술지 전체 검색 (KISS)</span>
+            <ExternalLink className="w-3 h-3 text-alak-emerald-dark" />
+          </a>
+        </div>
+      </div>
+
+      {/* Vol 42 No 1 & 2 Articles */}
+      <div className="space-y-3.5">
+        {issues.map((issue) => (
+          <div key={issue.id} className="space-y-1">
+            <div className="flex items-baseline justify-between border-b border-alak-navy pb-1">
+              <h3 className="font-serif font-bold text-[0.94em] text-alak-navy">
+                {issue.label}{' '}
+                <span className="font-sans font-normal text-[0.82em] text-stone-500">
+                  ({issue.publishedDate})
+                </span>
+              </h3>
+              <span className="text-[0.74em] text-stone-500">
+                {issue.articles.length}편
+              </span>
+            </div>
+            <ol className="divide-y divide-stone-200">
+              {issue.articles.map((a, idx) => (
+                <li key={a.doi} className="py-1.5">
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                  >
+                    <p className="text-[0.83em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
+                      <span className="font-display text-stone-400 mr-1">
+                        {idx + 1}.
+                      </span>
+                      {a.title}
+                    </p>
+                    <p className="text-[0.74em] text-stone-500 pl-3.5">
+                      {a.authors} · {a.pages}
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.11 JOURNAL VOL 42 NO 3 & 4 + SEARCH ================= */
+export function Page11JournalPart2() {
+  const [query, setQuery] = useState('');
+  const issue3 = JOURNAL_ISSUES_2026[2];
+  const issue4 = JOURNAL_ISSUES_2026[3];
+
+  const allArticles = useMemo(
+    () =>
+      JOURNAL_ISSUES_2026.flatMap((issue) =>
+        issue.articles.map((a) => ({ ...a, issueLabel: issue.label }))
+      ),
+    []
+  );
+
+  const searchResults = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return allArticles.filter(
+      (a) =>
+        a.title.toLowerCase().includes(q) ||
+        (a.englishTitle?.toLowerCase().includes(q) ?? false) ||
+        a.authors.toLowerCase().includes(q)
+    );
+  }, [query, allArticles]);
+
+  return (
+    <div className="space-y-4">
+      <div className="pb-2.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+            04 · ALAK JOURNAL · VOL. 42 (3–4호)
+          </p>
+          <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+            42권 3호 · 4호 발간 안내
+          </h2>
+        </div>
+
+        <div className="relative w-44">
+          <Search className="w-3.5 h-3.5 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="42권 전체 논문 검색"
+            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.78em] focus:outline-none focus:border-alak-purple"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400"
+              aria-label="검색 지우기"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {query.trim() ? (
+        <div className="space-y-2">
+          <p className="text-[0.8em] font-bold text-alak-purple">
+            제42권 전체 검색 결과: {searchResults.length}편
+          </p>
+          <ol className="divide-y divide-stone-200 border-t border-stone-200">
+            {searchResults.map((a) => (
+              <li key={a.doi} className="py-2">
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block space-y-0.5"
+                >
+                  <p className="text-[0.84em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
+                    <span className="text-[0.85em] text-alak-purple mr-1.5">
+                      [{a.issueLabel}]
+                    </span>
+                    {a.title}
+                  </p>
+                  <p className="text-[0.74em] text-stone-500">
+                    {a.authors} · {a.pages}
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ) : (
+        <>
+          <div className="space-y-1">
+            <div className="flex items-baseline justify-between border-b border-alak-navy pb-1">
+              <h3 className="font-serif font-bold text-[0.94em] text-alak-navy">
+                {issue3.label}{' '}
+                <span className="font-sans font-normal text-[0.82em] text-stone-500">
+                  ({issue3.publishedDate})
+                </span>
+              </h3>
+              <span className="text-[0.74em] text-stone-500">
+                {issue3.articles.length}편
+              </span>
+            </div>
+
+            <ol className="divide-y divide-stone-200">
+              {issue3.articles.map((a, idx) => (
+                <li key={a.doi} className="py-1.5">
+                  <a
+                    href={a.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block"
+                  >
+                    <p className="text-[0.83em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
+                      <span className="font-display text-stone-400 mr-1">
+                        {idx + 1}.
+                      </span>
+                      {a.title}
+                    </p>
+                    <p className="text-[0.74em] text-stone-500 pl-3.5">
+                      {a.authors} · {a.pages}
+                    </p>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="bg-[#f8f7f3] border border-dashed border-stone-300 p-3.5 flex items-start gap-2.5 text-[0.8em]">
+            <Clock className="w-4 h-4 text-alak-purple mt-0.5 shrink-0" />
+            <div>
+              <p className="font-serif font-bold text-alak-navy">
+                {issue4.label} ({issue4.publishedDate})
+              </p>
+              <p className="text-stone-600 text-[0.92em] mt-0.5">
+                발간 확정 즉시 제42권 4호 수록 논문 색인이 업데이트됩니다.
+              </p>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ================= P.12 CAS CERTIFICATION ================= */
+export function Page12Cas() {
+  return (
+    <div className="space-y-4">
+      <div className="pb-2.5 border-b border-stone-300 flex items-end justify-between gap-2">
+        <div>
+          <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
+            05 · CAS CERTIFICATION
+          </p>
+          <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+            ALAK CAS 인증 안내
+          </h2>
+        </div>
+        <a
+          href={CAS_CERTIFICATION.applyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-3 py-1.5 bg-alak-blue hover:bg-alak-blue-dark text-white text-[0.76em] font-bold inline-flex items-center gap-1 shrink-0"
+        >
+          신청하기 <ExternalLink className="w-3 h-3" />
+        </a>
+      </div>
+
+      <p className="text-[0.86em] text-stone-700 leading-[1.75]">
+        {CAS_CERTIFICATION.description}
+      </p>
+
+      <div className="divide-y divide-stone-200 border-y border-stone-300 bg-white/80 px-4">
+        {CAS_CERTIFICATION.steps.map((s) => (
+          <div key={s.step} className="py-2.5 flex items-start gap-3">
+            <span className="font-display font-semibold text-[1em] text-alak-blue shrink-0">
+              {s.step}
+            </span>
+            <div>
+              <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
+                {s.title}
+              </h3>
+              <p className="text-[0.78em] text-stone-600 leading-snug mt-0.5">
+                {s.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-1.5 text-[0.82em]">
+        <p className="font-bold text-alak-navy">인증업체 주요 특전</p>
+        <ul className="space-y-1 text-stone-700">
+          {CAS_CERTIFICATION.benefits.map((b) => (
+            <li key={b} className="flex items-start gap-2">
+              <span className="text-alak-purple font-bold">—</span>
+              <span>{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="space-y-2 pt-2 border-t border-stone-300">
+        <p className="font-serif font-bold text-[0.9em] text-alak-navy">
+          공식 CAS 인증 제품 현황
+        </p>
+        <div className="grid grid-cols-2 gap-2.5 text-[0.8em]">
+          {CAS_CERTIFICATION.certifiedList.map((cert) => (
+            <div
+              key={cert.company}
+              className="bg-white border-l-4 border-l-alak-blue border border-stone-200 p-2.5"
+            >
+              <p className="text-[0.82em] font-bold text-alak-blue">{cert.category}</p>
+              <p className="font-serif font-bold text-alak-navy mt-0.5">
+                {cert.company}
+              </p>
+              <p className="text-stone-600 text-[0.9em]">{cert.product}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-4 pt-1 text-[0.78em] font-bold">
+          <a
+            href={CAS_CERTIFICATION.sampleUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-alak-navy underline underline-offset-4 inline-flex items-center gap-1"
+          >
+            인증서 샘플 <ExternalLink className="w-3 h-3" />
+          </a>
+          <a
+            href={CAS_CERTIFICATION.criteriaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-alak-navy underline underline-offset-4 inline-flex items-center gap-1"
+          >
+            평가 기준 <ExternalLink className="w-3 h-3" />
+          </a>
+          <a
+            href={`mailto:${CAS_CERTIFICATION.contactEmail}`}
+            className="text-alak-purple hover:underline"
+          >
+            {CAS_CERTIFICATION.contactEmail}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.13 MEMBER NEW BOOK SPOTLIGHT ================= */
+export function Page13MemberBook() {
+  const book = FEATURED_MEMBER_BOOKS[0];
+
+  return (
+    <div className="space-y-4">
+      <div className="pb-2.5 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          06 · NEW BOOK SPOTLIGHT
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          회원 신간 소개
+        </h2>
+      </div>
+
+      <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start bg-[#f6f4ee] border border-stone-200 p-4">
+        <div className="w-32 aspect-[3/4.3] rounded-r bg-gradient-to-br from-[#0e1b44] via-[#1c3473] to-[#0d63ba] p-3 text-white shadow-md border-l-[6px] border-l-alak-purple flex flex-col justify-between shrink-0">
+          <div>
+            <span className="text-[7.5px] font-bold tracking-[0.2em] uppercase text-alak-sky/90 border-b border-white/25 pb-0.5 inline-block">
+              NEW BOOK
+            </span>
+            <p className="mt-2.5 font-display text-base font-semibold leading-tight">
+              Decoding
+              <span className="block text-alak-sky">Korea</span>
+            </p>
+            <p className="mt-1 text-[8.5px] text-white/80 leading-snug">
+              From Potential to Blossoming
+            </p>
+          </div>
+          <div className="border-t border-white/20 pt-1.5">
+            <p className="text-[9px] font-semibold">Chang-Bong Lee</p>
+            <p className="text-[8px] text-white/70">Catholic Univ. of Korea</p>
+          </div>
+        </div>
+
+        <div className="space-y-1.5 text-center sm:text-left">
+          <p className="text-[0.8em] font-bold text-alak-purple">
+            {book.author}{' '}
+            <span className="font-normal text-stone-500">({book.affiliation})</span>
+          </p>
+          <h3 className="font-serif text-[1.1em] font-bold text-alak-navy leading-snug">
+            영문 저서 『{book.title}』 출간
+          </h3>
+          <p className="text-[0.76em] text-stone-500">{book.publisherOrPlatform}</p>
+          <div className="flex flex-wrap justify-center sm:justify-start gap-2.5 pt-1.5 text-[0.8em] font-bold">
+            <a
+              href={book.amazonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 bg-alak-navy hover:bg-alak-purple text-white inline-flex items-center gap-1"
+            >
+              Amazon 보기 <ExternalLink className="w-3 h-3" />
+            </a>
+            <a
+              href={book.newsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 border border-stone-300 bg-white text-alak-navy hover:text-alak-purple inline-flex items-center gap-1"
+            >
+              뉴스1 기사 <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-2.5 text-[0.88em] text-stone-700 leading-[1.8]">
+        {book.summaryParagraphs.map((p, idx) => (
+          <p key={idx}>{p}</p>
+        ))}
+      </div>
+
+      <p className="text-[0.76em] text-stone-500 pt-2 border-t border-stone-200">
+        {book.keywords.map((kw) => `#${kw}`).join('   ')}
+      </p>
+    </div>
+  );
+}
+
+/* ================= P.14 MEMBER NEWS & GROUP PORTRAIT ================= */
+export function Page14MemberNews({
+  onOpenLightbox,
+}: {
+  onOpenLightbox: (img: LightboxImage) => void;
+}) {
+  return (
+    <div className="space-y-4">
+      <div className="pb-2.5 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-emerald-dark">
+          06 · ALAK PEOPLE &amp; GALLERY
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          회원 동정 · 학회 현장
+        </h2>
+      </div>
+
+      <figure className="space-y-1">
+        <button
+          type="button"
+          onClick={() =>
+            onOpenLightbox({
+              url: ISSUE_META.groupBannerUrl,
+              title: '2026 ALAK International Conference 전체 기념사진',
+              caption: '2026.09.12 · 서울교육대학교 사향융합체육관 그랜드홀',
+              linkUrl:
+                'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
+              linkLabel: '공식 갤러리 보기',
+            })
+          }
+          className="group relative block w-full overflow-hidden border border-stone-300 bg-alak-navy"
+        >
+          <img
+            src={ISSUE_META.groupBannerUrl}
+            alt="2026 ALAK 국제학술대회 전체 기념사진"
+            loading="lazy"
+            className="w-full aspect-[21/9] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+          />
+          <span className="absolute bottom-2 right-2 px-2 py-0.5 bg-white/95 text-alak-navy text-[10px] font-bold inline-flex items-center gap-1">
+            <ZoomIn className="w-3 h-3 text-alak-purple" />
+            확대
+          </span>
+        </button>
+        <figcaption className="text-[0.74em] text-stone-500">
+          <strong className="text-alak-navy">2026 ALAK 국제학술대회</strong> 전체 기념사진 (2026.09.12 · 서울교대)
+        </figcaption>
+      </figure>
+
+      <div className="divide-y divide-stone-200 border-t border-stone-200">
+        {MEMBER_UPDATES.map((item) => (
+          <article key={item.id} className="py-2.5 grid grid-cols-12 gap-3 items-start">
+            {item.imageUrl ? (
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenLightbox({
+                    url: item.imageUrl!,
+                    title: item.name,
+                    caption: item.headline,
+                    linkUrl: item.linkUrl,
+                    linkLabel: '갤러리 보기',
+                  })
+                }
+                className="col-span-4 aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-100"
+              >
+                <img
+                  src={item.imageUrl}
+                  alt={item.headline}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            ) : (
+              <div className="col-span-4 aspect-[16/10] border border-dashed border-stone-300 bg-[#f8f7f3] flex flex-col items-center justify-center text-center p-1.5">
+                <PlusCircle className="w-4 h-4 text-alak-purple/50 mb-0.5" />
+                <span className="text-[10px] font-bold text-alak-purple">
+                  {item.category}
+                </span>
+              </div>
+            )}
+
+            <div className="col-span-8 space-y-0.5">
+              <p className="text-[0.72em] font-bold text-alak-purple">
+                {item.category} · {item.date}
+              </p>
+              <h3 className="font-serif font-bold text-[0.88em] text-alak-navy leading-snug">
+                {item.headline}
+              </h3>
+              <p className="text-[0.78em] text-stone-600 leading-snug">
+                {item.description}
+              </p>
+              {item.linkUrl && (
+                <a
+                  href={item.linkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[0.75em] font-bold text-alak-navy hover:text-alak-purple underline underline-offset-4"
+                >
+                  갤러리 보기 <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.15 NEW MEMBERS PART 1 (1–68 + FULL SEARCH) ================= */
+export function Page15NewMembersPart1() {
+  const [query, setQuery] = useState('');
+
+  const list = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (q) {
+      return NEW_MEMBERS_2026.filter(
+        (m) =>
+          m.name.toLowerCase().includes(q) ||
+          m.affiliation.toLowerCase().includes(q)
+      );
+    }
+    return NEW_MEMBERS_2026.slice(0, 68);
+  }, [query]);
+
+  return (
+    <div className="space-y-3">
+      <div className="pb-2.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+            07 · NEW MEMBERS (1 / 2)
+          </p>
+          <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+            2026 신입회원 소개 (1)
+          </h2>
+        </div>
+
+        <div className="relative w-44">
+          <Search className="w-3.5 h-3.5 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="133명 이름·소속 검색"
+            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.78em] focus:outline-none focus:border-alak-purple"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400"
+              aria-label="검색 지우기"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <p className="text-[0.76em] text-stone-500">
+        {query.trim()
+          ? `전체 133명 중 검색 결과: ${list.length}명`
+          : `총 ${NEW_MEMBERS_2026.length}명 중 1–68번 (가나다순 · 다음 쪽에 69–133번 계속)`}
+      </p>
+
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 border-y border-stone-200 py-3">
+        {list.map((m) => (
+          <li
+            key={m.id}
+            className="text-[0.78em] leading-snug truncate"
+            title={`${m.name}(${m.affiliation})`}
+          >
+            <span className="font-bold text-alak-navy">{m.name}</span>
+            <span className="text-[0.88em] text-stone-500">({m.affiliation})</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/* ================= P.16 NEW MEMBERS PART 2 (69–133) + MEMBERSHIP ================= */
+export function Page16NewMembersPart2({
+  onNotify,
+}: {
+  onNotify: (msg: string) => void;
+}) {
+  const [copied, setCopied] = useState(false);
+  const list = NEW_MEMBERS_2026.slice(68);
+
+  const handleCopy = async () => {
+    const text = `${MEMBERSHIP_INFO.bankName} ${MEMBERSHIP_INFO.accountNumber} (${MEMBERSHIP_INFO.accountHolder})`;
+    try {
+      await navigator.clipboard.writeText(MEMBERSHIP_INFO.accountNumber);
+      setCopied(true);
+      onNotify(`계좌번호(${text})가 복사되었습니다.`);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      onNotify(`계좌번호: ${text}`);
+    }
+  };
+
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2.5 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          07 · NEW MEMBERS (2 / 2) &amp; MEMBERSHIP
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          2026 신입회원 소개 (2)
+        </h2>
+      </div>
+
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 border-b border-stone-200 pb-3">
+        {list.map((m) => (
+          <li
+            key={m.id}
+            className="text-[0.78em] leading-snug truncate"
+            title={`${m.name}(${m.affiliation})`}
+          >
+            <span className="font-bold text-alak-navy">{m.name}</span>
+            <span className="text-[0.88em] text-stone-500">({m.affiliation})</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Compact Membership & Dues Callout */}
+      <div className="bg-[#f6f4ee] border-t-2 border-t-alak-navy border border-stone-200 p-3.5 space-y-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-serif font-bold text-[0.95em] text-alak-navy">
+            회원가입 및 연회비 납부 안내
+          </h3>
+          <span className="text-[0.76em] text-stone-600">
+            일반 <strong>3만원</strong> · 대학원생 <strong>2만원</strong>
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 bg-white border border-stone-200 px-3 py-2">
+          <div className="text-[0.8em]">
+            <span className="font-extrabold text-alak-navy">
+              {MEMBERSHIP_INFO.bankName} {MEMBERSHIP_INFO.accountNumber}
+            </span>
+            <span className="text-stone-500 ml-2">
+              ({MEMBERSHIP_INFO.accountHolder})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={handleCopy}
+            className="inline-flex items-center gap-1 px-2.5 py-1 border border-stone-300 text-[0.75em] font-bold text-alak-navy hover:border-alak-purple hover:text-alak-purple shrink-0"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3 h-3 text-alak-emerald" />
+                복사됨
+              </>
+            ) : (
+              <>
+                <Copy className="w-3 h-3" />
+                복사
+              </>
+            )}
+          </button>
+        </div>
+
+        <div className="flex flex-wrap gap-4 text-[0.78em] font-bold">
+          <a
+            href={MEMBERSHIP_INFO.joinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-alak-navy hover:text-alak-purple underline underline-offset-4 inline-flex items-center gap-1"
+          >
+            회원가입 바로가기 <ExternalLink className="w-3 h-3" />
+          </a>
+          <a
+            href={`mailto:${MEMBERSHIP_INFO.email}`}
+            className="text-alak-purple hover:underline inline-flex items-center gap-1"
+          >
+            <Mail className="w-3 h-3" />
+            {MEMBERSHIP_INFO.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.17 20TH EXECUTIVE BOARD ================= */
+export function Page17Board() {
+  const [query, setQuery] = useState('');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return BOARD_20TH;
+    return BOARD_20TH.map((g) => ({
+      ...g,
+      members: g.members.filter(
+        (m) =>
+          m.name.toLowerCase().includes(q) ||
+          m.affiliation.toLowerCase().includes(q) ||
+          g.role.toLowerCase().includes(q)
+      ),
+    })).filter((g) => g.members.length > 0);
+  }, [query]);
+
+  return (
+    <div className="space-y-3">
+      <div className="pb-2.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+            08 · 20TH EXECUTIVE BOARD
+          </p>
+          <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+            제20대 임원진 명단
+          </h2>
+        </div>
+
+        <div className="relative w-36">
+          <Search className="w-3.5 h-3.5 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="임원 검색"
+            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.78em] focus:outline-none focus:border-alak-purple"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400"
+              aria-label="검색 지우기"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="border-y-2 border-alak-navy divide-y divide-stone-200">
+        {filtered.map((group) => (
+          <div
+            key={group.id}
+            className="py-1.5 grid grid-cols-12 gap-2 items-baseline"
+          >
+            <h3 className="col-span-3 font-serif font-bold text-[0.8em] text-alak-navy">
+              {group.role}
+            </h3>
+            <div className="col-span-9 text-[0.78em] leading-[1.6] text-stone-700">
+              {group.members.map((m, idx) => (
+                <span key={`${m.name}-${idx}`}>
+                  {m.subRole && (
+                    <span className="font-bold text-alak-purple text-[0.9em] mr-0.5">
+                      [{m.subRole}]
+                    </span>
+                  )}
+                  <strong className="text-alak-navy">{m.name}</strong>
+                  <span className="text-stone-500 text-[0.9em]">
+                    ({m.affiliation})
+                  </span>
+                  {idx < group.members.length - 1 && (
+                    <span className="mx-1 text-stone-300">·</span>
+                  )}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.18 OVERSEAS SISTER-SOCIETY EXCHANGES ================= */
+export function Page18OverseasExchanges({
+  onOpenLightbox,
+}: {
+  onOpenLightbox: (img: LightboxImage) => void;
+}) {
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2.5 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
+          09 · INTERNATIONAL ACADEMIC EXCHANGE
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          해외 자매학회 학술대회 초청 교류
+        </h2>
+      </div>
+
+      <div className="divide-y divide-stone-200 border-b border-stone-200">
+        {OVERSEAS_EXCHANGES_2026.map((ex, idx) => (
+          <article key={ex.id} className="py-2.5 first:pt-0 space-y-1.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-1">
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display font-semibold text-[0.82em] text-alak-purple">
+                  0{idx + 1}
+                </span>
+                <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
+                  {ex.eventTitle}
+                </h3>
+              </div>
+              {ex.isUpcoming && (
+                <span className="px-1.5 py-0.5 bg-alak-purple/10 text-alak-purple text-[0.68em] font-bold">
+                  2027 예정
+                </span>
+              )}
+            </div>
+
+            <p className="text-[0.8em] text-stone-700">
+              <strong className="text-alak-navy">{ex.delegate}</strong>
+              <span className="mx-1.5 text-stone-300">|</span>
+              <span>{ex.date}</span>
+            </p>
+            <p className="text-[0.75em] text-stone-500">
+              {ex.venue} · {ex.organization}
+              {ex.url && (
+                <a
+                  href={ex.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-2 font-bold text-alak-blue hover:underline inline-flex items-center gap-0.5"
+                >
+                  웹사이트 <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              )}
+            </p>
+            {ex.theme && (
+              <p className="text-[0.73em] text-stone-600 italic">
+                Theme: {ex.theme}
+              </p>
+            )}
+
+            {ex.photos && ex.photos.length > 0 && (
+              <div className="grid grid-cols-3 gap-2 pt-1">
+                {ex.photos.map((photoUrl, pIdx) => (
+                  <button
+                    key={pIdx}
+                    type="button"
+                    onClick={() =>
+                      onOpenLightbox({
+                        url: photoUrl,
+                        title: `${ex.eventTitle} — ${ex.delegate}`,
+                        caption: `${ex.date} · ${ex.venue}`,
+                        linkUrl: ex.url,
+                        linkLabel: ex.organization,
+                      })
+                    }
+                    className="group aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
+                  >
+                    <img
+                      src={photoUrl}
+                      alt={`${ex.eventTitle} 사진 ${pIdx + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.19 AFFILIATED ORGANIZATIONS (13 NATIONAL + 6 INTERNATIONAL) ================= */
+export function Page19Affiliates() {
+  return (
+    <div className="space-y-4">
+      <div className="pb-2.5 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
+          09 · AFFILIATED ORGANIZATIONS
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          국내 · 해외 자매학회
+        </h2>
+      </div>
+
+      {/* National 13 */}
+      <div className="space-y-2">
+        <p className="text-[0.76em] font-bold text-alak-navy border-b border-stone-200 pb-1">
+          국내 자매학회 · Affiliated National Organizations ({NATIONAL_AFFILIATES.length})
+        </p>
+        <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+          {NATIONAL_AFFILIATES.map((org) => (
+            <a
+              key={org.name}
+              href={org.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={org.name}
+              className="bg-white border border-stone-200 hover:border-alak-purple/50 p-2 flex flex-col items-center justify-center gap-1 transition-colors"
+            >
+              <img
+                src={org.logoUrl}
+                alt={org.name}
+                loading="lazy"
+                className="h-9 w-auto max-w-full object-contain"
+              />
+              <span className="text-[10px] text-stone-600 truncate w-full text-center font-medium">
+                {org.code ?? org.name}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {/* International 6 */}
+      <div className="space-y-2">
+        <p className="text-[0.76em] font-bold text-alak-navy border-b border-stone-200 pb-1">
+          해외 자매학회 · Affiliated International Organizations ({INTERNATIONAL_AFFILIATES.length})
+        </p>
+        <div className="grid grid-cols-3 gap-2.5">
+          {INTERNATIONAL_AFFILIATES.map((org) => (
+            <a
+              key={org.name}
+              href={org.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={org.name}
+              className="bg-white border border-stone-200 hover:border-alak-purple/50 p-2.5 flex flex-col items-center justify-center gap-1 transition-colors"
+            >
+              <img
+                src={org.logoUrl}
+                alt={org.name}
+                loading="lazy"
+                className="h-10 w-auto max-w-full object-contain"
+              />
+              <span className="text-[10.5px] text-stone-600 truncate w-full text-center font-medium">
+                {org.name}
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.20 SPONSORS & ACADEMIC PARTNERS (20 LOGOS) ================= */
+export function Page20Sponsors() {
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2.5 border-b border-stone-300 flex items-baseline justify-between gap-2">
+        <div>
+          <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+            09 · SPONSORS &amp; PARTNERS
+          </p>
+          <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+            후원 및 협력기관 ({SPONSORS_2026.length})
+          </h2>
+        </div>
+        <a
+          href="https://alak.or.kr/about/affiliations_sponsors"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[0.75em] font-bold text-alak-purple hover:underline inline-flex items-center gap-1 shrink-0"
+        >
+          공식 안내 <ExternalLink className="w-3 h-3" />
+        </a>
+      </div>
+
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+        {SPONSORS_2026.map((org) => (
+          <a
+            key={org.name}
+            href={org.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={org.name}
+            className="bg-white border border-stone-200 hover:border-alak-purple/50 p-2 flex flex-col items-center justify-center gap-1 transition-colors"
+          >
+            <img
+              src={org.logoUrl}
+              alt={org.name}
+              loading="lazy"
+              className="h-8 w-auto max-w-full object-contain"
+            />
+            <span className="text-[9.5px] text-stone-600 truncate w-full text-center font-medium">
+              {org.name}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div className="bg-[#f4f3ee] border-l-4 border-l-alak-purple p-3 text-[0.78em] text-stone-700 leading-relaxed">
+        <strong className="text-alak-navy">후원 안내:</strong> {SPONSORSHIP_NOTE}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.21 NEW HOMEPAGE LAUNCHED IN 2026 ================= */
+export function Page21NewHomepage({
+  onOpenLightbox,
+}: {
+  onOpenLightbox: (img: LightboxImage) => void;
+}) {
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-emerald-dark">
+          10 · {NEW_HOMEPAGE_NOTICE.eyebrow}
+        </p>
+        <h2 className="font-serif text-[1.35em] font-bold text-alak-navy mt-0.5 leading-snug">
+          {NEW_HOMEPAGE_NOTICE.title}
+        </h2>
+      </div>
+
+      <p className="text-[0.85em] text-stone-700 leading-[1.75]">
+        {NEW_HOMEPAGE_NOTICE.description}
+      </p>
+
+      {/* Visual Showcase Banner from Official ALAK Site */}
+      <button
+        type="button"
+        onClick={() =>
+          onOpenLightbox({
+            url: 'https://alak.or.kr/images/main/bg-main-top1.jpg',
+            title: '2026 ALAK 공식 홈페이지 신규 구축 운영',
+            caption: 'https://alak.or.kr · 2026년 1월 오픈',
+            linkUrl: 'https://alak.or.kr',
+            linkLabel: '홈페이지 방문하기',
+          })
+        }
+        className="group relative block w-full overflow-hidden border border-stone-300 bg-alak-navy text-left"
+      >
+        <img
+          src="https://alak.or.kr/images/main/bg-main-top1.jpg"
+          alt="ALAK 개편 홈페이지 배너"
+          loading="lazy"
+          className="w-full aspect-[16/8.5] object-cover opacity-85 group-hover:scale-[1.02] transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-alak-navy/90 via-alak-navy/30 to-transparent flex flex-col justify-end p-4 text-white">
+          <img
+            src={ISSUE_META.logoUrl}
+            alt="ALAK"
+            className="h-6 w-auto object-contain self-start bg-white/95 px-2 py-0.5 mb-2"
+          />
+          <p className="font-serif text-base font-bold">
+            ALAK 공식 홈페이지가 새롭게 운영되고 있습니다
+          </p>
+          <p className="text-xs text-white/80 mt-0.5">
+            https://alak.or.kr · 2026년 1월 전면 개편 오픈
+          </p>
+        </div>
+      </button>
+
+      {/* 3 Quick Platform Links */}
+      <div className="divide-y divide-stone-200 border-y border-stone-300">
+        {NEW_HOMEPAGE_NOTICE.links.map((item) => (
+          <a
+            key={item.label}
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group py-2.5 flex items-center justify-between gap-2 text-[0.85em]"
+          >
+            <div>
+              <p className="font-bold text-alak-navy group-hover:text-alak-purple">
+                {item.label}
+              </p>
+              <p className="text-[0.82em] text-stone-500 truncate max-w-xs sm:max-w-sm">
+                {item.url.startsWith('https://journal.kstudy.com')
+                  ? 'journal.kstudy.com (KISS 학술지 서비스)'
+                  : item.url}
+              </p>
+            </div>
+            <ExternalLink className="w-4 h-4 text-alak-purple shrink-0" />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.22 BACK COVER (ZERO-SCROLL FLEX-FITTED) ================= */
+export function Page22BackCover({
+  onGoFrontCover,
+}: {
+  onGoFrontCover: () => void;
+}) {
+  return (
+    <div className="h-full w-full flex flex-col justify-between bg-[#fdfcf9] border-r-[10px] border-r-alak-navy px-7 sm:px-9 py-6 overflow-hidden">
+      <div className="space-y-4">
+        <div className="flex items-center justify-between border-b border-stone-300 pb-3">
+          <img
+            src={ISSUE_META.logoUrl}
+            alt="한국응용언어학회 ALAK"
+            className="h-7 w-auto object-contain"
+          />
+          <span className="text-xs font-bold tracking-[0.16em] uppercase text-stone-400">
+            BACK COVER · P.22
+          </span>
+        </div>
+
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-bold tracking-[0.2em] uppercase text-alak-purple">
+            COLOPHON &amp; CONTACT US
+          </p>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-alak-navy">
+            한국응용언어학회 2026 소식지
+          </h2>
+          <p className="text-xs sm:text-sm text-stone-600">
+            발행일 {ISSUE_META.issueDate} · 발행기관 {ISSUE_META.publisher}
+          </p>
+          <p className="flex items-start gap-1.5 text-xs sm:text-sm text-stone-500">
+            <MapPin className="w-4 h-4 text-alak-navy shrink-0 mt-0.5" />
+            <span>{ISSUE_META.address}</span>
+          </p>
+        </div>
+
+        <dl className="divide-y divide-stone-200 border-y border-stone-300 text-xs sm:text-sm">
+          {CONTACT_LIST.map((contact) => (
+            <div
+              key={contact.email}
+              className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1"
+            >
+              <dt className="text-stone-500 font-medium">{contact.role}</dt>
+              <dd>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="inline-flex items-center gap-1.5 font-bold text-alak-navy hover:text-alak-purple"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  {contact.email}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="flex flex-wrap gap-2.5 pt-1 text-xs sm:text-sm font-bold">
+          <a
+            href={ISSUE_META.officialSite}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 bg-alak-navy hover:bg-alak-purple text-white inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>ALAK 공식 홈페이지</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href={ISSUE_META.archive2025PdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 border border-stone-300 bg-white text-alak-navy hover:border-alak-purple hover:text-alak-purple inline-flex items-center gap-1.5 transition-colors"
+          >
+            <span>2025년호 PDF 보기</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </div>
+
+      <div className="pt-4 border-t border-stone-300 flex items-center justify-between gap-3">
+        <p className="text-xs text-stone-400">
+          © 2026 ALAK. All rights reserved.
+        </p>
+        <button
+          type="button"
+          onClick={onGoFrontCover}
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-alak-navy hover:text-alak-purple"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>앞표지로 돌아가기</span>
+        </button>
+      </div>
+    </div>
+  );
+}

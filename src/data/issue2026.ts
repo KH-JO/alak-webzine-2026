@@ -1,0 +1,445 @@
+export interface NavItem {
+  id: string;
+  chapter: string;
+  label: string;
+  shortLabel: string;
+  teaser: string;
+}
+
+export interface StatItem {
+  value: string;
+  unit: string;
+  label: string;
+  detail: string;
+  accent: 'purple' | 'blue' | 'emerald' | 'navy';
+}
+
+export interface GreetingQA {
+  question: string;
+  paragraphs: string[];
+}
+
+export interface MemberBook {
+  author: string;
+  affiliation: string;
+  title: string;
+  subtitle?: string;
+  publisherOrPlatform: string;
+  summaryParagraphs: string[];
+  keywords: string[];
+  newsUrl: string;
+  newsLabel: string;
+  amazonUrl: string;
+}
+
+export interface MemberUpdateItem {
+  id: string;
+  category: string;
+  name: string;
+  affiliation?: string;
+  date?: string;
+  headline: string;
+  description: string;
+  imageUrl?: string;
+  linkUrl?: string;
+  isPlaceholder?: boolean;
+}
+
+export interface OverseasExchange {
+  id: string;
+  delegate: string;
+  eventTitle: string;
+  date: string;
+  venue: string;
+  theme?: string;
+  organization: string;
+  url?: string;
+  secondaryUrl?: string;
+  isUpcoming?: boolean;
+  photos?: string[];
+}
+
+export interface ExtraSection {
+  id: string;
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  bodyParagraphs: string[];
+  linkLabel?: string;
+  linkUrl?: string;
+}
+
+export const ISSUE_META = {
+  issueCode: 'VOL. 2026 · DECEMBER',
+  titleKo: '2026 한국응용언어학회 웹진',
+  titleEn: 'ALAK Webzine 2026',
+  subtitle: 'AI 시대의 응용언어학, 초학제적 협력과 혁신을 기록하다',
+  issueDate: '2026년 12월 31일',
+  publisher: '한국응용언어학회 (ALAK)',
+  address: '[06639] 서울특별시 서초구 서초중앙로 96 서울교육대학교 영어교육과',
+  officialSite: 'https://alak.or.kr',
+  submissionSite: 'https://alak.joss.co.kr',
+  kissJournalUrl:
+    'https://journal.kstudy.com/service-journal/list.asp?code=Y2xpZW50S2V5JTNEMTE0MSUyNlBkZk9LJTNEVHJ1ZSUyNnNvcnRUeXBlJTNEMCUyNmxhbmdUeXBlJTNES09SJTI2ZGVmYXVsdFB1YmtleSUzRA==',
+  logoUrl: 'https://alak.or.kr/images/common/logo.svg',
+  journalCoverUrl: 'https://alak.or.kr/images/main/jounal_bookcover.jpg',
+  heroImageUrl:
+    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
+  groupBannerUrl:
+    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
+  presidentPhotoUrl:
+    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/TZHG8UEqF1t0l6Ple8BfW0Zfyxl2UDhxdQRgoMPg.jpg',
+  archive2025PdfUrl:
+    'https://alak.or.kr/bbs/file/download/22b1c612-7033-4351-ac66-6f120a7f603e',
+  archive2025PostUrl:
+    'https://alak.or.kr/bbs/newsletter/b57dd987-2a1d-4065-bdcc-5e5514913f8d',
+};
+
+export const NAV_ITEMS: NavItem[] = [
+  {
+    id: 'greeting',
+    chapter: '01',
+    label: '회장 인사말',
+    shortLabel: '인사말',
+    teaser: '제20대 안경자 회장이 전하는 2026년 감사와 새해 비전',
+  },
+  {
+    id: 'events',
+    chapter: '02',
+    label: '2026 학술 행사 특집',
+    shortLabel: '학술행사',
+    teaser: '국제학술대회 · 에이전틱 AI 사전워크숍 · Bridge Talk · 연구방법론 워크숍 1–6차',
+  },
+  {
+    id: 'journal',
+    chapter: '03',
+    label: '학술지 『응용언어학』 제42권',
+    shortLabel: '학술지',
+    teaser: '2026년 1–3호 17편 수록 논문 색인 및 4호 발간 안내',
+  },
+  {
+    id: 'cas',
+    chapter: '04',
+    label: 'ALAK CAS 인증 안내',
+    shortLabel: 'CAS 인증',
+    teaser: '교육콘텐츠·평가·소프트웨어 공식 인증 절차 및 인증 제품 현황',
+  },
+  {
+    id: 'members',
+    chapter: '05',
+    label: '회원 신간 · 학회 현장',
+    shortLabel: '회원소식',
+    teaser: '이창봉 교수 『Decoding Korea』 출간 및 2026 현장 화보',
+  },
+  {
+    id: 'new-members',
+    chapter: '06',
+    label: '2026 신입회원 · 가입안내',
+    shortLabel: '신입회원',
+    teaser: '국내외 133명 새 회원 명단 및 회원가입·연회비 안내',
+  },
+  {
+    id: 'board',
+    chapter: '07',
+    label: '제20대 임원진 명단',
+    shortLabel: '임원진',
+    teaser: '한국응용언어학회 제20대 회장단 및 분과별 임원진',
+  },
+  {
+    id: 'partners',
+    chapter: '08',
+    label: '자매학회 · 후원기관',
+    shortLabel: '협력기관',
+    teaser: '국내외 19개 자매학회 및 20개 후원·협력기관',
+  },
+];
+
+export const YEAR_HIGHLIGHTS: StatItem[] = [
+  {
+    value: '1',
+    unit: '회',
+    label: '국제학술대회 & 사전 워크숍',
+    detail: '9월 11–12일 서울교대 · AI 시대 초학제적 협력과 혁신',
+    accent: 'purple',
+  },
+  {
+    value: '6',
+    unit: '회',
+    label: '연구방법론 온라인 워크숍',
+    detail: 'ODA · Rasch · 생존분석 · 언어평가 · 질적연구 · MFA',
+    accent: 'blue',
+  },
+  {
+    value: '42',
+    unit: '권',
+    label: '학술지 『응용언어학』 발간',
+    detail: '1–3호 17편 수록 완료 · 4호 12월 말 발간 예정',
+    accent: 'emerald',
+  },
+  {
+    value: '133',
+    unit: '명',
+    label: '2026 신입회원 맞이',
+    detail: '국내외 대학·교육기관 연구자 및 현장 전문가 합류',
+    accent: 'navy',
+  },
+];
+
+/**
+ * 회장 인사말 데이터
+ * 현재는 2025년 뉴스레터 회장 인사말 원문을 임시 반영해 두었습니다.
+ * 12월 27일(일) 회장님 이임사 최종 원고가 도착하면 isDraft를 false로 변경하고 본문을 교체하세요.
+ */
+export const PRESIDENT_GREETING = {
+  isDraft: true,
+  draftNote: '임시 반영: 2025년 회장 인사말 수록 중 (12월 27일 회장님 이임사 도착 후 최종 교체 예정)',
+  salutation: '존경하는 한국응용언어학회 회원님께,',
+  authorName: '안경자',
+  authorTitle: '제20대 한국응용언어학회 회장 (서울교육대학교)',
+  introParagraphs: [
+    '안녕하십니까. 한국응용언어학회 제20대 회장 안경자(서울교육대학교)입니다.',
+    '2025년 출범한 제20대 임원진이 어느덧 1년을 마무리하게 되었습니다. 지난 한 해 학회의 성과는 임원진의 헌신과 회원 여러분의 참여, 그리고 후원기관의 지원 덕분이라 생각하며 깊은 감사를 드립니다. 뉴스레터를 통해 그간의 성과와 앞으로의 비전을 나누고자 합니다.',
+  ],
+  pullQuote:
+    '“지난 한 해 학회의 성과는 임원진의 헌신과 회원 여러분의 참여, 그리고 후원기관의 지원 덕분이라 생각하며 깊은 감사를 드립니다.”',
+  qaList: [
+    {
+      question: '한국응용언어학회를 소개해주세요',
+      paragraphs: [
+        '한국응용언어학회(The Applied Linguistics Association of Korea, ALAK)는 응용언어학 연구와 실천을 선도해 온 대한민국의 대표 학술 단체로서, 언어 습득과 발달, 언어와 사회·심리, 언어 기술, 언어 평가 및 정책 등 다양한 언어 관련 이슈를 학문적으로 탐구하고 그 성과를 교육과 사회 전반으로 확산해 왔습니다. 또한 국제응용언어학회(AILA)에 소속된 학회로서 국내외 학문 네트워크와의 협력을 통해 연구 성과의 국제적 교류를 이어가고 있으며, 학술지 『응용언어학』 발간과 학술대회, 연구방법론 워크숍 등을 통해 연구자와 사회를 잇는 응용언어학의 실천적 가치를 지속적으로 확장해 나가고 있습니다.',
+      ],
+    },
+    {
+      question: '그동안의 성과를 말씀해주신다면?',
+      paragraphs: [
+        '지난해 제20대 임원진은 회원님들의 성원에 힘입어 다양한 프로그램을 성공적으로 운영하였습니다. 총 6회의 ‘연구방법론 온라인 워크숍’과 ‘AI 리터러시 전문가 과정’을 통해 회원들의 연구 및 실천 역량을 강화하는 뜻깊은 시간을 가졌습니다. 아울러 9월 개최된 ‘국제학술대회 및 AILA 동아시아 포럼’은 국내외 연구자가 모여 미래를 논의하는 교류의 장이 되었으며, 자매학회와의 협력 또한 공고히 했습니다. 특히 올해 처음 시행된 ‘CAS 인증 제도’는 학회의 공신력을 바탕으로 언어 교육 분야의 신뢰할 수 있는 인증 체계를 마련했다는 점에서 큰 의미가 있습니다.',
+      ],
+    },
+    {
+      question: '앞으로의 계획은 무엇인가요?',
+      paragraphs: [
+        '2026년에도 임원진의 협력을 바탕으로 알찬 학술 행사를 이어갑니다. ‘2026 ALAK Bridge Talk’을 시작으로 워크숍과 국제학술대회가 계획되어 있으며, 학술지 『응용언어학』도 연 4회 꾸준히 발간됩니다. 특히 연초에는 개편된 홈페이지와 온라인논문투고시스템을 오픈하여 회원 여러분과의 소통과 교류를 더욱 활성화할 예정입니다.',
+        '앞으로도 한국응용언어학회에 변함없는 관심과 성원을 부탁드리며, 저희 임원진은 더욱 유익한 학술행사를 제공하기 위해 최선을 다하겠습니다. 2025년을 뜻깊게 마무리하시길 바라며, 다가오는 2026년에도 회원 여러분의 건강과 행복이 늘 함께하시기를 기원합니다. 감사합니다.',
+      ],
+    },
+  ] as GreetingQA[],
+};
+
+export const FEATURED_MEMBER_BOOKS: MemberBook[] = [
+  {
+    author: '이창봉 교수',
+    affiliation: '가톨릭대학교 영어영문학부',
+    title: 'Decoding Korea: From Potential to Blossoming',
+    publisherOrPlatform: 'Amazon 영문 저서 출간',
+    summaryParagraphs: [
+      '이창봉 교수(가톨릭대학교)가 한국문화를 언어학적·비교문화적 관점에서 분석한 영문 저서 『Decoding Korea: From Potential to Blossoming』을 아마존에서 출간하였습니다.',
+      '이 책은 눈치, 정, 체면 등 한국인의 사고와 의사소통 방식을 언어와 문화의 관계를 통해 해석하고, 이를 바탕으로 한국의 경제 발전과 민주화, 한류의 세계적 인기 등을 가능하게 한 언어문화적 저력을 분석합니다. 동시에 한국 사회에 내재한 갈등과 문제점도 비판적으로 조명합니다.',
+      '특히 각 장에 Linguistic Reflection과 토론·학습 활동을 수록하여 한국문화에 대한 깊이 있는 이해를 돕고, 한국어와 한국문화 관련 영어 수업에도 활용할 수 있도록 구성하였습니다.',
+    ],
+    keywords: ['언어문화', '비교문화', '눈치·정·체면', 'Linguistic Reflection', '한국문화 영어수업'],
+    newsUrl: 'https://www.news1.kr/life-culture/book/6383343',
+    newsLabel: '뉴스1 보도기사 보기',
+    amazonUrl: 'https://www.amazon.com/dp/B0HKGR6TKL',
+  },
+];
+
+export const MEMBER_UPDATES: MemberUpdateItem[] = [
+  {
+    id: 'snue-conf-gallery',
+    category: '학술대회 현장',
+    name: '2026 ALAK 국제학술대회 & 사전 워크숍',
+    affiliation: '서울교육대학교 (2026.09.11–12)',
+    date: '2026.09.12',
+    headline: '국내외 응용언어학 연구자들과 함께한 2026 국제학술대회 현장 갤러리 공개',
+    description:
+      '사전 워크숍(에이전틱 AI 활용 교수학습 및 평가)과 본 학술대회 기조강연·분과발표 현장 사진이 학회 홈페이지 갤러리에 공개되었습니다.',
+    imageUrl:
+      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/NOdzepEhekhrynk898dhBvgTiEVq0ripD7rdw4ne.jpg',
+    linkUrl: 'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
+  },
+  {
+    id: 'pre-workshop-gallery',
+    category: '사전 워크숍',
+    name: 'Pre-Conference Workshop 현장',
+    affiliation: '서울교대 에듀웰센터 101호',
+    date: '2026.09.11',
+    headline: '에이전틱 AI를 활용한 언어 교수·학습 및 평가 실습 현장',
+    description:
+      '황요한 교수(전북대)와 신동광 교수(광주교대)의 진행으로 에이전틱 AI의 교육 현장 적용 가능성을 직접 탐색한 사전 워크숍 현장 기록입니다.',
+    imageUrl:
+      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9iVvGjFVvo3trpfUkEtAK2uXS3QY2FLsb4QKk7uE.jpg',
+    linkUrl: 'https://alak.or.kr/bbs/gallery/89a206bd-7578-46ce-a851-60f114b7bf6e',
+  },
+  {
+    id: 'member-news-slot',
+    category: '원고 취합 중',
+    name: '2026 회원 동정 추가 예정',
+    affiliation: '한국응용언어학회 회원 소식',
+    date: '2026.12',
+    headline: '회원 승진·취임·수상·자매학회 교류 소식 제보를 받고 있습니다',
+    description:
+      '취합되는 추가 회원 동정(학회장 취임, 저서 출간, 자매학회 국제 교류 등)은 이 카드 영역에 간편하게 추가됩니다.',
+    isPlaceholder: true,
+  },
+];
+
+export const CAS_CERTIFICATION = {
+  subtitle: '교육콘텐츠(C) · 평가(A) · 소프트웨어(S) 공식 제품인증 제도',
+  description:
+    '한국어, 영어 등 다양한 언어 교육 현장에서 활용될 콘텐츠, 평가 도구, 소프트웨어 제품을 객관적으로 심사·인증하여 제품의 품질을 높이고 사용자에게 신뢰할 수 있는 정보를 제공합니다.',
+  eligibility: [
+    '상법 제172조에 따라 법인 등기를 완료한 기업',
+    '소득세법에 따라 사업자등록이 되어 있는 사업체',
+    '한국어, 영어 등 언어교육을 위한 콘텐츠, 평가 도구, 소프트웨어 등을 기획·개발하는 민간기업',
+    '언어 교육 콘텐츠·평가·소프트웨어를 개발하거나 연구하는 공공기관 및 연구소',
+  ],
+  steps: [
+    {
+      step: '01',
+      title: '온라인 신청서 제출',
+      desc: '학회 홈페이지 온라인 신청서 작성 및 필요 서류(사업자등록증, 제품 설명서, 제품 체험 파일/링크) 첨부 후 총무이사 이메일 확인',
+    },
+    {
+      step: '02',
+      title: '전문가 심사위원회 평가',
+      desc: '분야별 전문가 3인으로 심사위원회 구성 · 영역별 100점 척도 평가(70점 이상 인증, 90점 이상 우수인증) · 신청 후 15일 이내 결정',
+    },
+    {
+      step: '03',
+      title: '인증서 발급 및 공식 게시',
+      desc: '공식 CAS 인증서 발급(인증기간 3년), 학회 홈페이지 6개월 게시 및 국제학술대회 프로시딩 무료 광고 특전 제공',
+    },
+  ],
+  benefits: [
+    '제품 홍보 시 한국응용언어학회(ALAK) 공식 로고 및 인증서 활용 (인증기간 3년, 연장 가능)',
+    '인증 확정 제품 학회 홈페이지 공식 게시 (6개월)',
+    'ALAK 국제학술대회 프로시딩 무료 광고 및 제품 소개 기회 제공',
+  ],
+  certifiedList: [
+    {
+      company: '(주) 하이퍼러닝',
+      product: '한국어논술평가 KET',
+      date: '2025.09.21 인증',
+      category: '평가(A)',
+    },
+    {
+      company: 'KPI 어학원',
+      product: 'Grammar & Writing 교재',
+      date: '2025.09.21 인증',
+      category: '교육콘텐츠(C)',
+    },
+  ],
+  aboutUrl: 'https://alak.or.kr/cas/about_certification',
+  criteriaUrl: 'https://alak.or.kr/cas/certification_criteria',
+  sampleUrl: 'https://alak.or.kr/sv/876dd80c-8132-4009-943b-adfd247e4006',
+  applyUrl: 'https://alak.or.kr/sv/44e9e993-188d-4dc5-9b03-7e568fb7dadf',
+  contactEmail: 'alaksecretary@gmail.com',
+};
+
+export const MEMBERSHIP_INFO = {
+  description:
+    '한국응용언어학회(ALAK)는 언어의 이론과 실제를 연구·발전시키고, 회원 간 학술 교류와 친목을 도모하기 위해 설립된 대한민국 대표 응용언어학 학술단체입니다. 국제응용언어학회(AILA)의 한국 회원학회(National Affiliate)로서 국제 학술 교류를 선도하고 있습니다.',
+  bankName: '우리은행',
+  accountNumber: '1005-403-807846',
+  accountHolder: '한국응용언어학회',
+  annualFees: [
+    { label: '일반 회원 (교수·연구자·교사)', fee: '연 30,000원' },
+    { label: '학생 회원 (대학원생)', fee: '연 20,000원' },
+  ],
+  email: 'alakcfa@gmail.com',
+  joinUrl: 'https://alak.or.kr',
+};
+
+export const PRESIDENT_ELECT_NOTICE = {
+  eyebrow: '21ST PRESIDENT ELECTION · 차기 회장 선출 공지',
+  title: '제21대 한국응용언어학회 회장 선출 안내',
+  presidentElect: '신정아 교수 (동국대학교)',
+  term: '제21대 회장 (2027–2028)',
+  paragraphs: [
+    '지난 12월 14일부터 15일까지 진행된 차기 회장 추천 선거에 많은 관심과 성원을 보내 주신 회원 여러분께 감사드립니다.',
+    '선거 결과, 학회 정관에 따라 최다 득표를 하신 신정아 교수님(동국대학교)께서 제21대 한국응용언어학회 회장(2027–2028)으로 선출되셨습니다.',
+    '신정아 교수님의 회장 선출을 진심으로 축하드리며, 2027년 새롭게 출범하는 제21대 회장단과 함께 한국응용언어학회가 더욱 활발히 성장해 나갈 수 있도록 회원 여러분의 지속적인 관심과 참여를 부탁드립니다.',
+  ],
+};
+
+export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
+  {
+    id: 'thai-tesol-2026',
+    delegate: '임희정 부회장 (서울교육대학교)',
+    eventTitle: '2026 Thai TESOL 국제학술대회 초청 참가',
+    date: '2026년 1월 30일 – 31일',
+    venue: 'Swissotel, Bangkok, Thailand',
+    organization: 'Thailand TESOL Association',
+    url: 'https://www.thailandtesol.org',
+    photos: [
+      './images/overseas/thai-tesol-1.jpg',
+      './images/overseas/thai-tesol-2.jpg',
+      './images/overseas/thai-tesol-3.jpg',
+    ],
+  },
+  {
+    id: 'celea-2026',
+    delegate: '권서경 총무이사 (서울교육대학교)',
+    eventTitle: '2026 CELEA · AsiaTEFL International Conference 초청 참가',
+    date: '2026년 5월 28일 – 31일',
+    venue: "Xi'an Jiaotong University (Xingqing Campus), Xi'an, China",
+    organization: 'CELEA / AsiaTEFL',
+  },
+  {
+    id: 'jacet-2026',
+    delegate: '안경자 회장 (서울교육대학교)',
+    eventTitle: '2026 JACET 제65회 국제학술대회 (Osaka) 초청 참가',
+    date: '2026년 8월 26일(수) – 28일(금)',
+    venue: 'Ritsumeikan University Osaka Ibaraki Campus (OIC), Japan',
+    theme:
+      'Connecting Worlds Through Applied Linguistics: Shaping the Future of Theory, Assessment, and Practice',
+    organization: 'JACET (The Japan Association of College English Teachers)',
+    url: 'https://www.jacet.org',
+    photos: [
+      './images/overseas/jacet-1.jpg',
+      './images/overseas/jacet-2.jpg',
+    ],
+  },
+  {
+    id: 'thai-tesol-2027',
+    delegate: '구일민 국제협력이사 (평택대학교)',
+    eventTitle: '(예정) 2027 Thai TESOL 국제학술대회 초청 참가',
+    date: '2027년 1월 22일 – 23일',
+    venue: 'Hat Yai, Thailand',
+    organization: 'Thailand TESOL Association',
+    url: 'https://www.thailandtesol.org',
+    secondaryUrl: 'https://tesol.conferences.in.th/',
+    isUpcoming: true,
+  },
+];
+
+export const NEW_HOMEPAGE_NOTICE = {
+  eyebrow: 'NEW DIGITAL PLATFORM · 2026.01 OPEN',
+  title: 'ALAK 신규 홈페이지 및 온라인 논문투고시스템 운영',
+  description:
+    '한국응용언어학회 공식 홈페이지가 2026년 1월부터 새롭게 구축되어 운영되고 있습니다. 학술대회·워크숍 공지, 학술지 논문 검색(KISS 연동), 온라인 논문투고시스템(JOSS), CAS 인증 신청까지 한곳에서 편리하게 이용하실 수 있습니다.',
+  links: [
+    { label: 'ALAK 공식 홈페이지', url: 'https://alak.or.kr' },
+    { label: '온라인 논문투고시스템 (JOSS)', url: 'https://alak.joss.co.kr' },
+    {
+      label: '학술지 논문 검색 (KISS)',
+      url: 'https://journal.kstudy.com/service-journal/list.asp?code=Y2xpZW50S2V5JTNEMTE0MSUyNlBkZk9LJTNEVHJ1ZSUyNnNvcnRUeXBlJTNEMCUyNmxhbmdUeXBlJTNES09SJTI2ZGVmYXVsdFB1YmtleSUzRA==',
+    },
+  ],
+};
+
+export const SPONSORSHIP_NOTE =
+  'ALAK 후원은 연간 후원, 학술대회 후원, 워크숍 후원 등 다양한 형태로 이루어지며, 구체적인 후원 방법 및 조건은 회장단과 협의해 주시기 바랍니다.';
+
+export const CONTACT_LIST = [
+  { role: '학회 대표 · CAS · 워크숍 문의', email: 'alaksecretary@gmail.com' },
+  { role: '회원가입 · 연회비 문의 (재무이사)', email: 'alakcfa@gmail.com' },
+  { role: '논문 투고 · 학술지 문의 (편집위원회)', email: 'alakjournal@daum.net' },
+  { role: '국제학술대회 문의', email: 'alakconference@gmail.com' },
+];
+
+/**
+ * 향후 추가 원고가 도착해 별도 기획 코너를 신설하고 싶을 때
+ * 아래 배열에 객체를 추가하면 자동으로 웹진 본문에 섹션이 생성됩니다.
+ */
+export const EXTRA_SECTIONS: ExtraSection[] = [];
