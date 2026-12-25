@@ -357,7 +357,7 @@ export function FlipbookViewer({
         content = <Page12Cas />;
         break;
       case 13:
-        content = <Page13MemberBook />;
+        content = <Page13MemberBook onOpenLightbox={onOpenLightbox} />;
         break;
       case 14:
         content = <Page14MemberNews onOpenLightbox={onOpenLightbox} />;

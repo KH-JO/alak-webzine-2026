@@ -22,94 +22,89 @@ export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
           subtitle="2026년 회원 여러분의 저술 성과와 학술 교류 현장을 기록합니다."
         />
 
-        {/* 1. Magazine Book Review Feature Spread */}
-        {FEATURED_MEMBER_BOOKS.map((book) => (
-          <article
-            key={book.title}
-            className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center pb-12 border-b border-stone-200"
-          >
-            {/* Editorial Book Cover Plate */}
-            <div className="lg:col-span-4 bg-[#f8f7f3] border border-stone-200 p-8 flex flex-col items-center justify-center">
-              <div className="relative w-52 aspect-[3/4.3] rounded-r-md bg-gradient-to-br from-[#0e1b44] via-[#1c3473] to-[#0d63ba] p-5 text-white shadow-editorial border-l-[9px] border-l-alak-purple flex flex-col justify-between">
-                <div>
-                  <span className="inline-block text-[10px] font-bold tracking-[0.2em] uppercase text-alak-sky/90 border-b border-white/25 pb-1">
-                    NEW PUBLICATION
+        {/* 1. Magazine Book Review Feature Spreads (2 Books with Real Covers) */}
+        <div className="divide-y divide-stone-200 border-b border-stone-200">
+          {FEATURED_MEMBER_BOOKS.map((book, idx) => (
+            <article
+              key={book.title}
+              className={`grid lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
+                idx === 0 ? 'pb-12' : 'py-12'
+              }`}
+            >
+              {/* Real Book Cover Plate */}
+              <div className="lg:col-span-4 bg-[#f8f7f3] border border-stone-200 p-7 flex flex-col items-center justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenLightbox({
+                      url: book.coverUrl,
+                      title: `${book.author} — 『${book.title}』`,
+                      caption: `${book.affiliation} · ${book.publisherOrPlatform}`,
+                      linkUrl: book.primaryUrl,
+                      linkLabel: book.primaryLabel,
+                    })
+                  }
+                  className="group relative block w-48 sm:w-52 bg-white p-1.5 border border-stone-300 shadow-editorial focus:outline-none focus:ring-2 focus:ring-alak-purple"
+                >
+                  <img
+                    src={book.coverUrl}
+                    alt={`${book.title} 표지`}
+                    className="w-full aspect-[3/4.2] object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 bg-white/95 text-alak-navy text-xs font-bold shadow-sm">
+                    <ZoomIn className="w-3.5 h-3.5 text-alak-purple" />
+                    확대
                   </span>
-                  <h3 className="mt-4 font-display text-2xl font-semibold leading-tight">
-                    Decoding
-                    <span className="block text-alak-sky">Korea</span>
-                  </h3>
-                  <p className="mt-2 text-xs text-white/80 leading-snug">
-                    From Potential to Blossoming
-                  </p>
+                </button>
+                <p className="mt-4 text-xs font-semibold text-stone-500 text-center">
+                  {book.publisherOrPlatform}
+                </p>
+              </div>
+
+              {/* Book Review Editorial Copy */}
+              <div className="lg:col-span-8 space-y-4">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="text-xs font-bold tracking-[0.16em] uppercase text-alak-purple">
+                    NEW BOOK SPOTLIGHT 0{idx + 1}
+                  </span>
+                  <span className="text-stone-300">|</span>
+                  <span className="text-sm sm:text-[15px] font-bold text-alak-navy">
+                    {book.author}{' '}
+                    <span className="font-normal text-stone-600">
+                      ({book.affiliation})
+                    </span>
+                  </span>
                 </div>
 
-                <div className="space-y-1 border-t border-white/20 pt-3">
-                  <p className="text-xs font-semibold tracking-wide text-white/95">
-                    Chang-Bong Lee
-                  </p>
-                  <p className="text-[11px] text-white/75">
-                    The Catholic University of Korea
-                  </p>
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-alak-navy leading-snug">
+                  『{book.title}』 출간
+                </h3>
+
+                <div className="space-y-3.5 text-base sm:text-[17px] text-stone-700 leading-[1.9]">
+                  {book.summaryParagraphs.map((paragraph, pIdx) => (
+                    <p key={pIdx}>{paragraph}</p>
+                  ))}
+                </div>
+
+                <p className="text-sm text-stone-500 pt-1">
+                  {book.keywords.map((kw) => `#${kw}`).join('   ')}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-stone-200 text-sm font-bold">
+                  <a
+                    href={book.primaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-alak-navy hover:bg-alak-purple text-white transition-colors"
+                  >
+                    <span>{book.primaryLabel}</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
-              <p className="mt-4 text-xs font-semibold text-stone-500">
-                {book.publisherOrPlatform}
-              </p>
-            </div>
-
-            {/* Book Review Editorial Copy */}
-            <div className="lg:col-span-8 space-y-4">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="text-xs font-bold tracking-[0.16em] uppercase text-alak-purple">
-                  NEW BOOK SPOTLIGHT
-                </span>
-                <span className="text-stone-300">|</span>
-                <span className="text-sm sm:text-[15px] font-bold text-alak-navy">
-                  {book.author}{' '}
-                  <span className="font-normal text-stone-600">
-                    ({book.affiliation})
-                  </span>
-                </span>
-              </div>
-
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-alak-navy leading-snug">
-                영문 저서 『{book.title}』 출간
-              </h3>
-
-              <div className="space-y-3.5 text-base sm:text-[17px] text-stone-700 leading-[1.9]">
-                {book.summaryParagraphs.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
-              </div>
-
-              <p className="text-sm text-stone-500 pt-1">
-                {book.keywords.map((kw) => `#${kw}`).join('   ')}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-5 pt-4 border-t border-stone-200 text-sm font-bold">
-                <a
-                  href={book.amazonUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-alak-navy hover:bg-alak-purple text-white transition-colors"
-                >
-                  <span>Amazon 도서 페이지</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-                <a
-                  href={book.newsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-alak-navy hover:text-alak-purple underline underline-offset-4"
-                >
-                  <span>{book.newsLabel}</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
 
         {/* 2. Wide Editorial Group Portrait */}
         <figure className="space-y-2.5">

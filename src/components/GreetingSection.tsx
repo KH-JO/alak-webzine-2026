@@ -29,16 +29,15 @@ export function GreetingSection() {
           {/* Left Editorial Column: Photo + Pull Quote */}
           <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
             <figure className="space-y-2.5">
-              <div className="overflow-hidden border border-stone-300 bg-stone-100">
+              <div className="bg-gradient-to-b from-[#edf6fb] via-[#e2f0f8] to-[#d5e7f4] border border-stone-200 pt-5 px-4 flex items-end justify-center overflow-hidden">
                 <img
                   src={ISSUE_META.presidentPhotoUrl}
-                  alt="안경자 회장 2026 ALAK 국제학술대회 개회사"
-                  className="w-full aspect-[4/3] object-cover"
+                  alt="안경자 제20대 한국응용언어학회 회장"
+                  className="w-full max-w-[240px] aspect-[4/5] object-contain object-bottom"
                 />
               </div>
-              <figcaption className="text-xs sm:text-[13px] text-stone-600 leading-relaxed">
-                <strong className="text-alak-navy">안경자 회장</strong> — 2026 ALAK
-                국제학술대회 개회사 (서울교육대학교, 2026.09.12)
+              <figcaption className="text-xs sm:text-[13px] text-stone-600 leading-relaxed text-center">
+                <strong className="text-alak-navy">안경자 회장</strong> · 제20대 한국응용언어학회 회장 (서울교육대학교)
               </figcaption>
             </figure>
 

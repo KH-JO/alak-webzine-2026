@@ -382,13 +382,15 @@ export function Page12Cas() {
   );
 }
 
-/* ================= P.13 MEMBER NEW BOOK SPOTLIGHT ================= */
-export function Page13MemberBook() {
-  const book = FEATURED_MEMBER_BOOKS[0];
-
+/* ================= P.13 MEMBER NEW BOOKS SPOTLIGHT (2 BOOKS) ================= */
+export function Page13MemberBook({
+  onOpenLightbox,
+}: {
+  onOpenLightbox: (img: LightboxImage) => void;
+}) {
   return (
-    <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300">
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
           06 · NEW BOOK SPOTLIGHT
         </p>
@@ -397,65 +399,76 @@ export function Page13MemberBook() {
         </h2>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4 items-center sm:items-start bg-[#f6f4ee] border border-stone-200 p-4">
-        <div className="w-32 aspect-[3/4.3] rounded-r bg-gradient-to-br from-[#0e1b44] via-[#1c3473] to-[#0d63ba] p-3 text-white shadow-md border-l-[6px] border-l-alak-purple flex flex-col justify-between shrink-0">
-          <div>
-            <span className="text-[7.5px] font-bold tracking-[0.2em] uppercase text-alak-sky/90 border-b border-white/25 pb-0.5 inline-block">
-              NEW BOOK
-            </span>
-            <p className="mt-2.5 font-display text-base font-semibold leading-tight">
-              Decoding
-              <span className="block text-alak-sky">Korea</span>
-            </p>
-            <p className="mt-1 text-[8.5px] text-white/80 leading-snug">
-              From Potential to Blossoming
-            </p>
-          </div>
-          <div className="border-t border-white/20 pt-1.5">
-            <p className="text-[9px] font-semibold">Chang-Bong Lee</p>
-            <p className="text-[8px] text-white/70">Catholic Univ. of Korea</p>
-          </div>
-        </div>
+      <div className="divide-y divide-stone-200 space-y-3">
+        {FEATURED_MEMBER_BOOKS.map((book, idx) => (
+          <article
+            key={book.title}
+            className={`${idx > 0 ? 'pt-3.5' : ''} space-y-2`}
+          >
+            <div className="grid grid-cols-12 gap-3.5 items-start">
+              {/* Real Book Cover Thumbnail (Clickable Zoom) */}
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenLightbox({
+                    url: book.coverUrl,
+                    title: `${book.author} — 『${book.title}』`,
+                    caption: `${book.affiliation} · ${book.publisherOrPlatform}`,
+                    linkUrl: book.primaryUrl,
+                    linkLabel: book.primaryLabel,
+                  })
+                }
+                className="col-span-4 sm:col-span-3 group relative bg-white p-1 border border-stone-300 shadow-sm hover:border-alak-purple transition-colors"
+              >
+                <img
+                  src={book.coverUrl}
+                  alt={`${book.title} 표지`}
+                  loading="lazy"
+                  className="w-full aspect-[3/4.2] object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                />
+                <span className="absolute bottom-1.5 right-1.5 p-1 bg-white/95 border border-stone-200 text-alak-purple">
+                  <ZoomIn className="w-3 h-3" />
+                </span>
+              </button>
 
-        <div className="space-y-1.5 text-center sm:text-left">
-          <p className="text-[0.8em] font-bold text-alak-purple">
-            {book.author}{' '}
-            <span className="font-normal text-stone-500">({book.affiliation})</span>
-          </p>
-          <h3 className="font-serif text-[1.1em] font-bold text-alak-navy leading-snug">
-            영문 저서 『{book.title}』 출간
-          </h3>
-          <p className="text-[0.76em] text-stone-500">{book.publisherOrPlatform}</p>
-          <div className="flex flex-wrap justify-center sm:justify-start gap-2.5 pt-1.5 text-[0.8em] font-bold">
-            <a
-              href={book.amazonUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 bg-alak-navy hover:bg-alak-purple text-white inline-flex items-center gap-1"
-            >
-              Amazon 보기 <ExternalLink className="w-3 h-3" />
-            </a>
-            <a
-              href={book.newsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3 py-1.5 border border-stone-300 bg-white text-alak-navy hover:text-alak-purple inline-flex items-center gap-1"
-            >
-              뉴스1 기사 <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="space-y-2.5 text-[0.88em] text-stone-700 leading-[1.8]">
-        {book.summaryParagraphs.map((p, idx) => (
-          <p key={idx}>{p}</p>
+              {/* Book Info & Summary */}
+              <div className="col-span-8 sm:col-span-9 space-y-1.5">
+                <p className="text-[0.76em] font-bold text-alak-purple">
+                  {book.author}{' '}
+                  <span className="font-normal text-stone-500">
+                    ({book.affiliation})
+                  </span>
+                </p>
+                <h3 className="font-serif text-[1.02em] font-bold text-alak-navy leading-snug">
+                  『{book.title}』
+                </h3>
+                <p className="text-[0.72em] text-stone-500">
+                  {book.publisherOrPlatform}
+                </p>
+                <div className="space-y-1.5 text-[0.79em] text-stone-700 leading-[1.68] pt-0.5">
+                  {book.summaryParagraphs.map((p, pIdx) => (
+                    <p key={pIdx}>{p}</p>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="text-[0.7em] text-stone-400">
+                    {book.keywords.slice(0, 4).map((kw) => `#${kw}`).join('  ')}
+                  </span>
+                  <a
+                    href={book.primaryUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-1 bg-alak-navy hover:bg-alak-purple text-white text-[0.74em] font-bold transition-colors shrink-0"
+                  >
+                    <span>{book.primaryLabel}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         ))}
       </div>
-
-      <p className="text-[0.76em] text-stone-500 pt-2 border-t border-stone-200">
-        {book.keywords.map((kw) => `#${kw}`).join('   ')}
-      </p>
     </div>
   );
 }
@@ -1011,7 +1024,7 @@ export function Page20Sponsors() {
             09 · SPONSORS &amp; PARTNERS
           </p>
           <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
-            후원 및 협력기관 ({SPONSORS_2026.length})
+            후원 및 협력기관
           </h2>
         </div>
         <a

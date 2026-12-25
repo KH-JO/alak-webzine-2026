@@ -19,11 +19,13 @@ function LogoWallGroup({
   titleKo,
   items,
   columnsClass,
+  hideCount = false,
 }: {
   titleEn: string;
   titleKo: string;
   items: OrganizationItem[];
   columnsClass: string;
+  hideCount?: boolean;
 }) {
   return (
     <div className="space-y-4">
@@ -34,7 +36,9 @@ function LogoWallGroup({
           </h3>
           <span className="font-display text-sm text-stone-500">{titleEn}</span>
         </div>
-        <span className="text-sm text-stone-500">{items.length}개 기관</span>
+        {!hideCount && (
+          <span className="text-sm text-stone-500">{items.length}개 기관</span>
+        )}
       </div>
 
       <div className={`grid ${columnsClass} gap-3.5 sm:gap-4`}>
@@ -167,6 +171,7 @@ export function PartnersSection() {
           titleEn="Sponsors & Academic Partners"
           items={SPONSORS_2026}
           columnsClass="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+          hideCount
         />
 
         <div className="bg-white border-l-4 border-l-alak-purple border border-stone-200 p-5 text-sm sm:text-base text-stone-700">

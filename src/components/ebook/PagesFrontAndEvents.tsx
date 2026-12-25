@@ -55,7 +55,7 @@ export const BOOK_TOC_ENTRIES: BookTocEntry[] = [
   {
     chapter: '06',
     title: '회원 신간 · 학회 현장 소식',
-    teaser: '이창봉 교수 『Decoding Korea』 출간 · 학술대회 단체사진',
+    teaser: '신정아 교수·이창봉 교수 신간 2권 · 학술대회 단체사진',
     targetPage: 13,
   },
   {
@@ -285,20 +285,25 @@ export function Page03GreetingPart1() {
         </div>
       )}
 
-      <div className="grid grid-cols-12 gap-3.5 items-center">
-        <div className="col-span-5">
-          <img
-            src={ISSUE_META.presidentPhotoUrl}
-            alt="안경자 회장 개회사"
-            className="w-full aspect-[4/3] object-cover border border-stone-300"
-          />
-          <p className="text-[0.68em] text-stone-500 mt-1">
-            2026 ALAK 국제학술대회 개회사
+      <div className="grid grid-cols-12 gap-4 items-center bg-[#f4f8fb] border border-stone-200/90 p-3.5">
+        <div className="col-span-4 flex flex-col items-center">
+          <div className="w-full max-w-[132px] aspect-[4/5] bg-gradient-to-b from-[#edf6fb] via-[#e2f0f8] to-[#d6e8f5] border border-white shadow-sm overflow-hidden flex items-end justify-center pt-2 px-1">
+            <img
+              src={ISSUE_META.presidentPhotoUrl}
+              alt="안경자 제20대 한국응용언어학회 회장"
+              className="w-full h-full object-contain object-bottom"
+            />
+          </div>
+          <p className="text-[0.68em] font-semibold text-alak-navy mt-1.5 text-center">
+            안경자 회장 (서울교대)
           </p>
         </div>
-        <blockquote className="col-span-7 border-l-2 border-alak-purple pl-3">
-          <p className="font-serif text-[0.88em] text-alak-navy leading-[1.7]">
+        <blockquote className="col-span-8 border-l-2 border-alak-purple pl-3.5 py-1">
+          <p className="font-serif text-[0.9em] text-alak-navy leading-[1.75]">
             {PRESIDENT_GREETING.pullQuote}
+          </p>
+          <p className="text-[0.74em] text-stone-500 mt-2">
+            — 제20대 한국응용언어학회 회장
           </p>
         </blockquote>
       </div>

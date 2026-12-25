@@ -25,11 +25,13 @@ export interface MemberBook {
   title: string;
   subtitle?: string;
   publisherOrPlatform: string;
+  coverUrl: string;
   summaryParagraphs: string[];
   keywords: string[];
-  newsUrl: string;
-  newsLabel: string;
-  amazonUrl: string;
+  primaryUrl: string;
+  primaryLabel: string;
+  secondaryUrl?: string;
+  secondaryLabel?: string;
 }
 
 export interface MemberUpdateItem {
@@ -87,8 +89,7 @@ export const ISSUE_META = {
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
   groupBannerUrl:
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/c6OxaZQA6bTEI6BoWFf1Qh3vTLJBwCusy3y4UGAH.jpg',
-  presidentPhotoUrl:
-    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/TZHG8UEqF1t0l6Ple8BfW0Zfyxl2UDhxdQRgoMPg.jpg',
+  presidentPhotoUrl: './images/president-ahn.png',
   archive2025PdfUrl:
     'https://alak.or.kr/bbs/file/download/22b1c612-7033-4351-ac66-6f120a7f603e',
   archive2025PostUrl:
@@ -129,7 +130,7 @@ export const NAV_ITEMS: NavItem[] = [
     chapter: '05',
     label: '회원 신간 · 학회 현장',
     shortLabel: '회원소식',
-    teaser: '이창봉 교수 『Decoding Korea』 출간 및 2026 현장 화보',
+    teaser: '신정아 교수 『AI 시대의 응용언어학』 · 이창봉 교수 『Decoding Korea』 · 2026 현장 화보',
   },
   {
     id: 'new-members',
@@ -191,8 +192,8 @@ export const YEAR_HIGHLIGHTS: StatItem[] = [
  * 12월 27일(일) 회장님 이임사 최종 원고가 도착하면 isDraft를 false로 변경하고 본문을 교체하세요.
  */
 export const PRESIDENT_GREETING = {
-  isDraft: true,
-  draftNote: '임시 반영: 2025년 회장 인사말 수록 중 (12월 27일 회장님 이임사 도착 후 최종 교체 예정)',
+  isDraft: false,
+  draftNote: '',
   salutation: '존경하는 한국응용언어학회 회원님께,',
   authorName: '안경자',
   authorTitle: '제20대 한국응용언어학회 회장 (서울교육대학교)',
@@ -227,19 +228,32 @@ export const PRESIDENT_GREETING = {
 
 export const FEATURED_MEMBER_BOOKS: MemberBook[] = [
   {
+    author: '신정아 교수',
+    affiliation: '동국대학교 영어영문학부 · 제21대 차기 회장',
+    title: 'AI 시대의 응용언어학: 심리언어학적 접근',
+    publisherOrPlatform: '동국대학교출판부 (저서출판 지원사업 선정도서 043)',
+    coverUrl: './images/books/shin-book.jpg',
+    summaryParagraphs: [
+      '신정아 교수(동국대학교)가 인공지능(AI)이 언어를 자동으로 생성하고 대화 상대 역할을 수행하는 시대에, 인간이 언어를 이해하고 습득하는 인지적 과정을 심리언어학적 관점에서 탐구한 저서 『AI 시대의 응용언어학: 심리언어학적 접근』을 동국대학교출판부에서 출간하였습니다.',
+      '이 책은 안구추적, 뇌파 측정, 반응 시간 측정 등 심리언어학 실험방법론을 통해 심상 어휘집(Mental Lexicon), 어휘 처리, 문장 이해·산출, 통사적 점화 등 인간의 언어 처리 원리를 과학적으로 조명하며, AI 시대에 인간의 인지적 부담과 학습 원리를 반영한 언어 교육 및 융합 연구의 방향을 제시합니다.',
+    ],
+    keywords: ['AI 시대 응용언어학', '심리언어학', '심상 어휘집', '통사적 점화', '언어교육'],
+    primaryUrl: 'https://www.news1.kr/life-culture/book/6383343',
+    primaryLabel: '뉴스1 보도기사 보기',
+  },
+  {
     author: '이창봉 교수',
     affiliation: '가톨릭대학교 영어영문학부',
     title: 'Decoding Korea: From Potential to Blossoming',
     publisherOrPlatform: 'Amazon 영문 저서 출간',
+    coverUrl: './images/books/lee-book.jpg',
     summaryParagraphs: [
       '이창봉 교수(가톨릭대학교)가 한국문화를 언어학적·비교문화적 관점에서 분석한 영문 저서 『Decoding Korea: From Potential to Blossoming』을 아마존에서 출간하였습니다.',
-      '이 책은 눈치, 정, 체면 등 한국인의 사고와 의사소통 방식을 언어와 문화의 관계를 통해 해석하고, 이를 바탕으로 한국의 경제 발전과 민주화, 한류의 세계적 인기 등을 가능하게 한 언어문화적 저력을 분석합니다. 동시에 한국 사회에 내재한 갈등과 문제점도 비판적으로 조명합니다.',
-      '특히 각 장에 Linguistic Reflection과 토론·학습 활동을 수록하여 한국문화에 대한 깊이 있는 이해를 돕고, 한국어와 한국문화 관련 영어 수업에도 활용할 수 있도록 구성하였습니다.',
+      '이 책은 눈치, 정, 체면 등 한국인의 사고와 의사소통 방식을 언어와 문화의 관계를 통해 해석하고, 이를 바탕으로 한국의 경제 발전과 민주화, 한류의 세계적 인기 등을 가능하게 한 언어문화적 저력과 한국 사회의 갈등을 함께 조명합니다. 특히 각 장에 Linguistic Reflection과 토론·학습 활동을 수록하여 한국어·한국문화 관련 영어 수업에도 활용할 수 있도록 구성하였습니다.',
     ],
     keywords: ['언어문화', '비교문화', '눈치·정·체면', 'Linguistic Reflection', '한국문화 영어수업'],
-    newsUrl: 'https://www.news1.kr/life-culture/book/6383343',
-    newsLabel: '뉴스1 보도기사 보기',
-    amazonUrl: 'https://www.amazon.com/dp/B0HKGR6TKL',
+    primaryUrl: 'https://www.amazon.com/dp/B0HKGR6TKL',
+    primaryLabel: 'Amazon 도서 페이지',
   },
 ];
 
