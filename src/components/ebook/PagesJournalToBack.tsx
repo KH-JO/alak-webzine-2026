@@ -835,9 +835,12 @@ export function Page18OverseasExchanges({
 }: {
   onOpenLightbox: (img: LightboxImage) => void;
 }) {
+  const completedExchanges = OVERSEAS_EXCHANGES_2026.filter((ex) => !ex.isUpcoming);
+  const upcomingExchanges = OVERSEAS_EXCHANGES_2026.filter((ex) => ex.isUpcoming);
+
   return (
-    <div className="space-y-3.5">
-      <div className="pb-2.5 border-b border-stone-300">
+    <div className="space-y-2.5">
+      <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
           09 · INTERNATIONAL ACADEMIC EXCHANGE
         </p>
@@ -846,83 +849,60 @@ export function Page18OverseasExchanges({
         </h2>
       </div>
 
+      {/* 01–03 Completed 2026 Exchanges — Uniform 50/50 Editorial Grid (Text Left, Full-Width Photos Right) */}
       <div className="divide-y divide-stone-200 border-b border-stone-200">
-        {OVERSEAS_EXCHANGES_2026.map((ex, idx) => {
+        {completedExchanges.map((ex, idx) => {
           const isSinglePhoto = ex.photos && ex.photos.length === 1;
           return (
-            <article key={ex.id} className="py-2.5 first:pt-0 space-y-1.5">
-              <div className={isSinglePhoto ? 'grid grid-cols-12 gap-3 items-center' : 'space-y-1'}>
-                <div className={isSinglePhoto ? 'col-span-8 space-y-1' : 'space-y-1'}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-1">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="font-display font-semibold text-[0.82em] text-alak-purple">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
-                        {ex.eventTitle}
-                      </h3>
-                    </div>
-                    {ex.isUpcoming && (
-                      <span className="px-1.5 py-0.5 bg-alak-purple/10 text-alak-purple text-[0.68em] font-bold">
-                        2027 예정
-                      </span>
-                    )}
-                  </div>
-
-                  <p className="text-[0.8em] text-stone-700">
-                    <strong className="text-alak-navy">{ex.delegate}</strong>
-                    <span className="mx-1.5 text-stone-300">|</span>
-                    <span>{ex.date}</span>
-                  </p>
-                  <p className="text-[0.75em] text-stone-500">
-                    {ex.venue} · {ex.organization}
-                    {ex.url && (
-                      <a
-                        href={ex.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ml-2 font-bold text-alak-blue hover:underline inline-flex items-center gap-0.5"
-                      >
-                        웹사이트 <ExternalLink className="w-2.5 h-2.5" />
-                      </a>
-                    )}
-                  </p>
-                  {ex.theme && (
-                    <p className="text-[0.73em] text-stone-600 italic">
-                      Theme: {ex.theme}
-                    </p>
-                  )}
+            <article
+              key={ex.id}
+              className="py-2.5 first:pt-1 grid grid-cols-12 gap-3 items-center"
+            >
+              {/* Left 6 cols: Event Details */}
+              <div className="col-span-6 space-y-1">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-display font-semibold text-[0.8em] text-alak-purple shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <h3 className="font-serif font-bold text-[0.86em] text-alak-navy leading-snug">
+                    {ex.eventTitle}
+                  </h3>
                 </div>
-
-                {isSinglePhoto && ex.photos && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox({
-                        url: ex.photos![0],
-                        title: `${ex.eventTitle} — ${ex.delegate}`,
-                        caption: `${ex.date} · ${ex.venue}`,
-                        linkUrl: ex.url,
-                        linkLabel: ex.organization,
-                      })
-                    }
-                    className="col-span-4 group relative aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
-                  >
-                    <img
-                      src={ex.photos[0]}
-                      alt={`${ex.eventTitle} 사진`}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-[55%_32%] group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <span className="absolute bottom-1 right-1 p-1 bg-white/90 border border-stone-200 text-alak-purple opacity-85 group-hover:opacity-100">
-                      <ZoomIn className="w-2.5 h-2.5" />
-                    </span>
-                  </button>
+                <p className="text-[0.76em] text-stone-700 leading-snug">
+                  <strong className="text-alak-navy">{ex.delegate}</strong>
+                  <span className="block text-[0.92em] text-stone-500 mt-0.5">
+                    {ex.date}
+                  </span>
+                </p>
+                <p className="text-[0.71em] text-stone-500 leading-snug">
+                  {ex.venue} · {ex.organization}
+                  {ex.url && (
+                    <a
+                      href={ex.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-1.5 font-bold text-alak-blue hover:underline inline-flex items-center gap-0.5"
+                    >
+                      웹사이트 <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  )}
+                </p>
+                {ex.theme && (
+                  <p className="text-[0.68em] text-stone-500 italic leading-snug line-clamp-2">
+                    Theme: {ex.theme}
+                  </p>
                 )}
               </div>
 
-              {ex.photos && ex.photos.length > 1 && (
-                <div className="grid grid-cols-3 gap-2 pt-1">
+              {/* Right 6 cols: Uniform-Width Photo Frame (2x 4:3 OR 1x Wide Banner) */}
+              {ex.photos && ex.photos.length > 0 && (
+                <div
+                  className={
+                    isSinglePhoto
+                      ? 'col-span-6'
+                      : 'col-span-6 grid grid-cols-2 gap-1.5'
+                  }
+                >
                   {ex.photos.map((photoUrl, pIdx) => (
                     <button
                       key={pIdx}
@@ -936,14 +916,23 @@ export function Page18OverseasExchanges({
                           linkLabel: ex.organization,
                         })
                       }
-                      className="group aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
+                      className={`group relative overflow-hidden border border-stone-300 bg-stone-200 w-full ${
+                        isSinglePhoto ? 'h-[116px]' : 'h-[98px]'
+                      }`}
                     >
                       <img
                         src={photoUrl}
                         alt={`${ex.eventTitle} 사진 ${pIdx + 1}`}
                         loading="lazy"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className={`w-full h-full object-cover ${
+                          isSinglePhoto
+                            ? 'object-[55%_44%]'
+                            : 'object-center'
+                        } group-hover:scale-105 transition-transform duration-300`}
                       />
+                      <span className="absolute bottom-1 right-1 p-0.5 bg-white/90 border border-stone-200 text-alak-purple opacity-80 group-hover:opacity-100">
+                        <ZoomIn className="w-2.5 h-2.5" />
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -952,6 +941,59 @@ export function Page18OverseasExchanges({
           );
         })}
       </div>
+
+      {/* 04 Upcoming 2027 Exchange — Full-Width Highlight Banner (Zero Clipping) */}
+      {upcomingExchanges.map((ex, idx) => (
+        <article
+          key={ex.id}
+          className="bg-alak-purple-soft/55 border-l-4 border-l-alak-purple border border-stone-200/90 px-3.5 py-2.5 space-y-1"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-display font-semibold text-[0.82em] text-alak-purple">
+                0{completedExchanges.length + idx + 1}
+              </span>
+              <h3 className="font-serif font-bold text-[0.88em] text-alak-navy">
+                {ex.eventTitle}
+              </h3>
+            </div>
+            <span className="px-2 py-0.5 bg-alak-purple text-white text-[0.66em] font-bold tracking-wider">
+              2027 예정
+            </span>
+          </div>
+          <div className="flex flex-wrap items-baseline justify-between gap-2 text-[0.76em]">
+            <p className="text-stone-700">
+              <strong className="text-alak-navy">{ex.delegate}</strong>
+              <span className="mx-1.5 text-stone-300">|</span>
+              <span>{ex.date}</span>
+              <span className="mx-1.5 text-stone-300">|</span>
+              <span className="text-stone-600">{ex.venue}</span>
+            </p>
+            <div className="flex items-center gap-2.5 text-[0.94em]">
+              {ex.url && (
+                <a
+                  href={ex.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-alak-blue hover:underline inline-flex items-center gap-0.5"
+                >
+                  학회 웹사이트 <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              )}
+              {ex.secondaryUrl && (
+                <a
+                  href={ex.secondaryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-alak-purple hover:underline inline-flex items-center gap-0.5"
+                >
+                  학술대회 안내 <ExternalLink className="w-2.5 h-2.5" />
+                </a>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
     </div>
   );
 }
