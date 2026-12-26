@@ -166,7 +166,7 @@ export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
                         title: item.name,
                         caption: item.headline,
                         linkUrl: item.linkUrl,
-                        linkLabel: '갤러리 원문 보기',
+                        linkLabel: item.linkLabel ?? '갤러리 원문 보기',
                       })
                     }
                     className="group relative block w-full aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-100 focus:outline-none focus:ring-2 focus:ring-alak-purple"
@@ -175,7 +175,9 @@ export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
                       src={item.imageUrl}
                       alt={item.headline}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`w-full h-full object-cover ${
+                        item.imagePosition === 'top' ? 'object-top' : 'object-center'
+                      } transition-transform duration-500 group-hover:scale-105`}
                     />
                   </button>
                 ) : (
@@ -209,7 +211,7 @@ export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-sm font-bold text-alak-navy hover:text-alak-purple underline underline-offset-4 w-fit"
                   >
-                    자세히 보기 <ExternalLink className="w-3.5 h-3.5" />
+                    {item.linkLabel ?? '자세히 보기'} <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
               </article>

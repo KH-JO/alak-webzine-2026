@@ -157,7 +157,7 @@ export function FlipbookViewer({
   const [flipState, setFlipState] = useState<FlipState | null>(null);
   const [singleTurnDir, setSingleTurnDir] = useState<'next' | 'prev' | null>(null);
   const [zoomIdx, setZoomIdx] = useState<number>(0); // default 0 = "한눈에 맞춤" (zero scroll!)
-  const [soundEnabled, setSoundEnabled] = useState<boolean>(false);
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
   const [tocOpen, setTocOpen] = useState<boolean>(false);
 
   const flipTimerRef = useRef<number | null>(null);

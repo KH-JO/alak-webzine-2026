@@ -461,8 +461,8 @@ export function Page14MemberNews({
   onOpenLightbox: (img: LightboxImage) => void;
 }) {
   return (
-    <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300">
+    <div className="space-y-2.5">
+      <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-emerald-dark">
           06 · ALAK PEOPLE &amp; GALLERY
         </p>
@@ -490,21 +490,21 @@ export function Page14MemberNews({
             src={ISSUE_META.groupBannerUrl}
             alt="2026 ALAK 국제학술대회 전체 기념사진"
             loading="lazy"
-            className="w-full aspect-[21/9] object-cover group-hover:scale-[1.02] transition-transform duration-500"
+            className="w-full h-[142px] object-cover group-hover:scale-[1.02] transition-transform duration-500"
           />
-          <span className="absolute bottom-2 right-2 px-2 py-0.5 bg-white/95 text-alak-navy text-[10px] font-bold inline-flex items-center gap-1">
+          <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 bg-white/95 text-alak-navy text-[10px] font-bold inline-flex items-center gap-1">
             <ZoomIn className="w-3 h-3 text-alak-purple" />
             확대
           </span>
         </button>
-        <figcaption className="text-[0.74em] text-stone-500">
+        <figcaption className="text-[0.72em] text-stone-500">
           <strong className="text-alak-navy">2026 ALAK 국제학술대회</strong> 전체 기념사진 (2026.09.12 · 서울교대)
         </figcaption>
       </figure>
 
       <div className="divide-y divide-stone-200 border-t border-stone-200">
         {MEMBER_UPDATES.map((item) => (
-          <article key={item.id} className="py-2.5 grid grid-cols-12 gap-3 items-start">
+          <article key={item.id} className="py-2 grid grid-cols-12 gap-3 items-center">
             {item.imageUrl ? (
               <button
                 type="button"
@@ -514,20 +514,22 @@ export function Page14MemberNews({
                     title: item.name,
                     caption: item.headline,
                     linkUrl: item.linkUrl,
-                    linkLabel: '갤러리 보기',
+                    linkLabel: item.linkLabel ?? '갤러리 보기',
                   })
                 }
-                className="col-span-4 aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-100"
+                className="col-span-4 h-[88px] overflow-hidden border border-stone-300 bg-stone-100 group relative"
               >
                 <img
                   src={item.imageUrl}
                   alt={item.headline}
                   loading="lazy"
-                  className="w-full h-full object-cover"
+                  className={`w-full h-full object-cover ${
+                    item.imagePosition === 'top' ? 'object-top' : 'object-center'
+                  } group-hover:scale-[1.03] transition-transform duration-300`}
                 />
               </button>
             ) : (
-              <div className="col-span-4 aspect-[16/10] border border-dashed border-stone-300 bg-[#f8f7f3] flex flex-col items-center justify-center text-center p-1.5">
+              <div className="col-span-4 h-[88px] border border-dashed border-stone-300 bg-[#f8f7f3] flex flex-col items-center justify-center text-center p-1.5">
                 <PlusCircle className="w-4 h-4 text-alak-purple/50 mb-0.5" />
                 <span className="text-[10px] font-bold text-alak-purple">
                   {item.category}
@@ -536,13 +538,13 @@ export function Page14MemberNews({
             )}
 
             <div className="col-span-8 space-y-0.5">
-              <p className="text-[0.72em] font-bold text-alak-purple">
+              <p className="text-[0.7em] font-bold text-alak-purple">
                 {item.category} · {item.date}
               </p>
-              <h3 className="font-serif font-bold text-[0.88em] text-alak-navy leading-snug">
+              <h3 className="font-serif font-bold text-[0.84em] text-alak-navy leading-snug">
                 {item.headline}
               </h3>
-              <p className="text-[0.78em] text-stone-600 leading-snug">
+              <p className="text-[0.74em] text-stone-600 leading-snug line-clamp-2">
                 {item.description}
               </p>
               {item.linkUrl && (
@@ -550,9 +552,9 @@ export function Page14MemberNews({
                   href={item.linkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[0.75em] font-bold text-alak-navy hover:text-alak-purple underline underline-offset-4"
+                  className="inline-flex items-center gap-1 text-[0.72em] font-bold text-alak-navy hover:text-alak-purple underline underline-offset-4"
                 >
-                  갤러리 보기 <ExternalLink className="w-3 h-3" />
+                  {item.linkLabel ?? '갤러리 보기'} <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>

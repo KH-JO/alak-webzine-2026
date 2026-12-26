@@ -43,7 +43,9 @@ export interface MemberUpdateItem {
   headline: string;
   description: string;
   imageUrl?: string;
+  imagePosition?: 'center' | 'top';
   linkUrl?: string;
+  linkLabel?: string;
   isPlaceholder?: boolean;
 }
 
@@ -284,15 +286,18 @@ export const MEMBER_UPDATES: MemberUpdateItem[] = [
     linkUrl: 'https://alak.or.kr/bbs/gallery/89a206bd-7578-46ce-a851-60f114b7bf6e',
   },
   {
-    id: 'member-news-slot',
-    category: '원고 취합 중',
-    name: '2026 회원 동정 추가 예정',
-    affiliation: '한국응용언어학회 회원 소식',
-    date: '2026.12',
-    headline: '회원 승진·취임·수상·자매학회 교류 소식 제보를 받고 있습니다',
+    id: 'conference-program-book',
+    category: '공식 프로그램북',
+    name: '2026 ALAK 국제학술대회 공식 프로그램북',
+    affiliation: '서울교육대학교 (2026.09.11–12)',
+    date: '2026.09.12',
+    headline: '2026 국제학술대회 공식 프로그램북 및 기조·초청 강연 아카이브',
     description:
-      '취합되는 추가 회원 동정(학회장 취임, 저서 출간, 자매학회 국제 교류 등)은 이 카드 영역에 간편하게 추가됩니다.',
-    isPlaceholder: true,
+      '기조강연(3인)·해외 자매학회 초청강연(5인)·사전 워크숍 및 전 분과 발표 일정과 초록이 수록된 공식 프로그램북을 온라인으로 열람하실 수 있습니다.',
+    imageUrl: './images/program-book-poster.png',
+    imagePosition: 'top',
+    linkUrl: 'https://sites.google.com/view/2026alak/home/program',
+    linkLabel: '프로그램북 보기',
   },
 ];
 

@@ -541,8 +541,8 @@ export function Page06ConferencePhotos({
   onOpenLightbox: (img: LightboxImage) => void;
 }) {
   return (
-    <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300">
+    <div className="space-y-2.5">
+      <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
           02 · PRE-CONFERENCE &amp; PHOTO ESSAY
         </p>
@@ -552,48 +552,48 @@ export function Page06ConferencePhotos({
       </div>
 
       {/* Pre-Conference Callout */}
-      <div className="bg-alak-sky/55 border-l-4 border-l-alak-blue border border-stone-200 p-3.5 space-y-2">
+      <div className="bg-alak-sky/55 border-l-4 border-l-alak-blue border border-stone-200 px-2.5 py-2 space-y-1">
         <div className="flex flex-wrap items-baseline justify-between gap-1">
-          <span className="text-[0.72em] font-bold uppercase tracking-[0.14em] text-alak-blue">
+          <span className="text-[0.7em] font-bold uppercase tracking-[0.14em] text-alak-blue">
             PRE-CONFERENCE WORKSHOP · {CONFERENCE_2026.preWorkshop.venue}
           </span>
-          <span className="text-[0.76em] text-stone-600">
+          <span className="text-[0.74em] text-stone-600">
             {CONFERENCE_2026.preWorkshop.date}
           </span>
         </div>
-        <h3 className="font-serif text-[1em] font-bold text-alak-navy">
+        <h3 className="font-serif text-[0.94em] font-bold text-alak-navy">
           {CONFERENCE_2026.preWorkshop.theme}
         </h3>
-        <div className="grid grid-cols-2 gap-3 pt-1.5 border-t border-alak-blue/15 text-[0.82em]">
+        <div className="grid grid-cols-2 gap-2.5 pt-1 border-t border-alak-blue/15 text-[0.78em]">
           {CONFERENCE_2026.preWorkshop.sessions.map((s) => (
             <div key={s.speaker}>
-              <p className="text-[0.8em] font-bold text-alak-blue">{s.time}</p>
+              <p className="text-[0.78em] font-bold text-alak-blue">{s.time}</p>
               <p className="font-bold text-alak-navy leading-snug">{s.topic}</p>
-              <p className="text-stone-600 text-[0.88em]">{s.speaker}</p>
+              <p className="text-stone-600 text-[0.86em]">{s.speaker}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* 4-Frame Photo Essay */}
-      <div className="space-y-2.5">
+      <div className="space-y-1.5">
         <div className="flex items-baseline justify-between">
-          <p className="text-[0.72em] font-bold tracking-[0.16em] uppercase text-stone-500">
+          <p className="text-[0.7em] font-bold tracking-[0.16em] uppercase text-stone-500">
             PHOTO ESSAY · 학술대회 현장 스케치
           </p>
           <a
             href={CONFERENCE_2026.links.galleryPost}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[0.76em] font-bold text-alak-purple hover:underline inline-flex items-center gap-1"
+            className="text-[0.74em] font-bold text-alak-purple hover:underline inline-flex items-center gap-1"
           >
             전체 22장 보기 <ExternalLink className="w-3 h-3" />
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-2">
           {CONFERENCE_2026.galleryImages.map((photo, idx) => (
-            <figure key={idx} className="space-y-1">
+            <figure key={idx} className="space-y-0.5">
               <button
                 type="button"
                 onClick={() =>
@@ -605,7 +605,7 @@ export function Page06ConferencePhotos({
                     linkLabel: '홈페이지 갤러리 보기',
                   })
                 }
-                className="group block w-full aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
+                className="group block w-full aspect-[16/8.2] overflow-hidden border border-stone-300 bg-stone-200"
               >
                 <img
                   src={photo.url}
@@ -614,7 +614,7 @@ export function Page06ConferencePhotos({
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </button>
-              <figcaption className="text-[0.72em] text-stone-600 leading-snug">
+              <figcaption className="text-[0.7em] text-stone-600 leading-snug">
                 <strong className="font-display text-alak-navy mr-1">
                   Fig.{idx + 1}
                 </strong>
@@ -635,20 +635,20 @@ export function Page07BridgeTalk({
   onOpenLightbox: (img: LightboxImage) => void;
 }) {
   return (
-    <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300">
+    <div className="space-y-2.5">
+      <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-emerald-dark">
           03 · NEW SCHOLARS FORUM · 2026.01.23
         </p>
         <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
           {BRIDGE_TALK_2026.title}
         </h2>
-        <p className="font-serif text-[0.9em] text-alak-purple font-bold mt-0.5">
+        <p className="font-serif text-[0.84em] text-alak-purple font-bold mt-0.5">
           {BRIDGE_TALK_2026.subtitle}
         </p>
       </div>
 
-      <div className="grid grid-cols-12 gap-3.5 items-start">
+      <div className="grid grid-cols-12 gap-3 items-start">
         <div className="col-span-5">
           <button
             type="button"
@@ -661,27 +661,27 @@ export function Page07BridgeTalk({
                 linkLabel: '행사 안내 원문 보기',
               })
             }
-            className="group relative block w-full bg-white p-1.5 border border-stone-300"
+            className="group relative block w-full bg-white p-1 border border-stone-300"
           >
             <img
               src={BRIDGE_TALK_2026.posterUrl}
               alt="2026 ALAK Bridge Talk 포스터"
               loading="lazy"
-              className="w-full max-h-44 object-contain"
+              className="w-full max-h-36 object-contain"
             />
-            <span className="absolute bottom-1.5 right-1.5 px-2 py-0.5 bg-alak-navy/90 text-white text-[10px] font-bold inline-flex items-center gap-1">
+            <span className="absolute bottom-1 right-1 px-1.5 py-0.5 bg-alak-navy/90 text-white text-[9.5px] font-bold inline-flex items-center gap-1">
               <ZoomIn className="w-2.5 h-2.5" />
               확대
             </span>
           </button>
         </div>
 
-        <div className="col-span-7 space-y-1.5 text-[0.83em] text-stone-700 leading-[1.7]">
+        <div className="col-span-7 space-y-1 text-[0.79em] text-stone-700 leading-[1.58]">
           <p className="font-semibold text-alak-navy">
             {BRIDGE_TALK_2026.date} · {BRIDGE_TALK_2026.format}
           </p>
           <p>{BRIDGE_TALK_2026.description}</p>
-          <p className="text-[0.84em] text-stone-500">{BRIDGE_TALK_2026.hosts}</p>
+          <p className="text-[0.82em] text-stone-500">{BRIDGE_TALK_2026.hosts}</p>
           <a
             href={BRIDGE_TALK_2026.detailUrl}
             target="_blank"
@@ -693,23 +693,23 @@ export function Page07BridgeTalk({
         </div>
       </div>
 
-      {/* 4 Sessions */}
-      <div className="divide-y divide-stone-200 border-y border-stone-300 text-[0.82em]">
+      {/* 4 Sessions — Compact 2x2 Editorial Grid */}
+      <div className="grid grid-cols-2 gap-x-3.5 gap-y-2 py-2 border-y border-stone-300 text-[0.75em]">
         {BRIDGE_TALK_2026.sessions.map((s, idx) => (
-          <div key={idx} className="py-2 space-y-0.5">
-            <p>
+          <div key={idx} className="space-y-0.5">
+            <p className="leading-snug">
               <strong className="text-alak-navy">{s.mentee}</strong>
-              <span className="text-stone-400 mx-1.5">with</span>
+              <span className="text-stone-400 mx-1">with</span>
               <span className="font-semibold text-alak-blue">{s.mentor}</span>
             </p>
-            <p className="text-stone-700 leading-snug">{s.topic}</p>
+            <p className="text-stone-600 leading-snug text-[0.94em]">{s.topic}</p>
           </div>
         ))}
       </div>
 
       {/* Bridge Talk 4 Session Screenshots */}
-      <div className="space-y-1.5">
-        <p className="text-[0.7em] font-bold tracking-[0.16em] uppercase text-stone-500">
+      <div className="space-y-1">
+        <p className="text-[0.68em] font-bold tracking-[0.16em] uppercase text-stone-500">
           ONLINE SESSION SNAPSHOTS · 발표 현장
         </p>
         <div className="grid grid-cols-4 gap-2">
@@ -743,10 +743,10 @@ export function Page07BridgeTalk({
       {SPECIAL_NOTICES_2026.map((notice) => (
         <div
           key={notice.title}
-          className="bg-emerald-50/70 border-l-4 border-l-alak-emerald p-3 flex items-center justify-between gap-3 text-[0.8em]"
+          className="bg-emerald-50/70 border-l-4 border-l-alak-emerald px-3 py-2 flex items-center justify-between gap-3 text-[0.76em]"
         >
           <div className="min-w-0">
-            <p className="font-bold text-alak-emerald-dark text-[0.9em]">
+            <p className="font-bold text-alak-emerald-dark text-[0.88em]">
               {notice.badge} · {notice.date}
             </p>
             <p className="font-serif font-bold text-alak-navy truncate">
