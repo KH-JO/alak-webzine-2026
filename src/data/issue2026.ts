@@ -392,7 +392,6 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
     photos: [
       './images/overseas/thai-tesol-1.jpg',
       './images/overseas/thai-tesol-2.jpg',
-      './images/overseas/thai-tesol-3.jpg',
     ],
   },
   {
