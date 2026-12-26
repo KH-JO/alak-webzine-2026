@@ -402,6 +402,7 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
     date: '2026년 5월 28일 – 31일',
     venue: "Xi'an Jiaotong University (Xingqing Campus), Xi'an, China",
     organization: 'CELEA / AsiaTEFL',
+    photos: ['./images/overseas/celea-1.jpg'],
   },
   {
     id: 'jacet-2026',

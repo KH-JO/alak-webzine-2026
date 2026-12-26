@@ -847,77 +847,110 @@ export function Page18OverseasExchanges({
       </div>
 
       <div className="divide-y divide-stone-200 border-b border-stone-200">
-        {OVERSEAS_EXCHANGES_2026.map((ex, idx) => (
-          <article key={ex.id} className="py-2.5 first:pt-0 space-y-1.5">
-            <div className="flex flex-wrap items-baseline justify-between gap-1">
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-display font-semibold text-[0.82em] text-alak-purple">
-                  0{idx + 1}
-                </span>
-                <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
-                  {ex.eventTitle}
-                </h3>
-              </div>
-              {ex.isUpcoming && (
-                <span className="px-1.5 py-0.5 bg-alak-purple/10 text-alak-purple text-[0.68em] font-bold">
-                  2027 예정
-                </span>
-              )}
-            </div>
+        {OVERSEAS_EXCHANGES_2026.map((ex, idx) => {
+          const isSinglePhoto = ex.photos && ex.photos.length === 1;
+          return (
+            <article key={ex.id} className="py-2.5 first:pt-0 space-y-1.5">
+              <div className={isSinglePhoto ? 'grid grid-cols-12 gap-3 items-center' : 'space-y-1'}>
+                <div className={isSinglePhoto ? 'col-span-8 space-y-1' : 'space-y-1'}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-1">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="font-display font-semibold text-[0.82em] text-alak-purple">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
+                        {ex.eventTitle}
+                      </h3>
+                    </div>
+                    {ex.isUpcoming && (
+                      <span className="px-1.5 py-0.5 bg-alak-purple/10 text-alak-purple text-[0.68em] font-bold">
+                        2027 예정
+                      </span>
+                    )}
+                  </div>
 
-            <p className="text-[0.8em] text-stone-700">
-              <strong className="text-alak-navy">{ex.delegate}</strong>
-              <span className="mx-1.5 text-stone-300">|</span>
-              <span>{ex.date}</span>
-            </p>
-            <p className="text-[0.75em] text-stone-500">
-              {ex.venue} · {ex.organization}
-              {ex.url && (
-                <a
-                  href={ex.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-2 font-bold text-alak-blue hover:underline inline-flex items-center gap-0.5"
-                >
-                  웹사이트 <ExternalLink className="w-2.5 h-2.5" />
-                </a>
-              )}
-            </p>
-            {ex.theme && (
-              <p className="text-[0.73em] text-stone-600 italic">
-                Theme: {ex.theme}
-              </p>
-            )}
+                  <p className="text-[0.8em] text-stone-700">
+                    <strong className="text-alak-navy">{ex.delegate}</strong>
+                    <span className="mx-1.5 text-stone-300">|</span>
+                    <span>{ex.date}</span>
+                  </p>
+                  <p className="text-[0.75em] text-stone-500">
+                    {ex.venue} · {ex.organization}
+                    {ex.url && (
+                      <a
+                        href={ex.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-2 font-bold text-alak-blue hover:underline inline-flex items-center gap-0.5"
+                      >
+                        웹사이트 <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    )}
+                  </p>
+                  {ex.theme && (
+                    <p className="text-[0.73em] text-stone-600 italic">
+                      Theme: {ex.theme}
+                    </p>
+                  )}
+                </div>
 
-            {ex.photos && ex.photos.length > 0 && (
-              <div className="grid grid-cols-3 gap-2 pt-1">
-                {ex.photos.map((photoUrl, pIdx) => (
+                {isSinglePhoto && ex.photos && (
                   <button
-                    key={pIdx}
                     type="button"
                     onClick={() =>
                       onOpenLightbox({
-                        url: photoUrl,
+                        url: ex.photos![0],
                         title: `${ex.eventTitle} — ${ex.delegate}`,
                         caption: `${ex.date} · ${ex.venue}`,
                         linkUrl: ex.url,
                         linkLabel: ex.organization,
                       })
                     }
-                    className="group aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
+                    className="col-span-4 group relative aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
                   >
                     <img
-                      src={photoUrl}
-                      alt={`${ex.eventTitle} 사진 ${pIdx + 1}`}
+                      src={ex.photos[0]}
+                      alt={`${ex.eventTitle} 사진`}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover object-[55%_32%] group-hover:scale-105 transition-transform duration-300"
                     />
+                    <span className="absolute bottom-1 right-1 p-1 bg-white/90 border border-stone-200 text-alak-purple opacity-85 group-hover:opacity-100">
+                      <ZoomIn className="w-2.5 h-2.5" />
+                    </span>
                   </button>
-                ))}
+                )}
               </div>
-            )}
-          </article>
-        ))}
+
+              {ex.photos && ex.photos.length > 1 && (
+                <div className="grid grid-cols-3 gap-2 pt-1">
+                  {ex.photos.map((photoUrl, pIdx) => (
+                    <button
+                      key={pIdx}
+                      type="button"
+                      onClick={() =>
+                        onOpenLightbox({
+                          url: photoUrl,
+                          title: `${ex.eventTitle} — ${ex.delegate}`,
+                          caption: `${ex.date} · ${ex.venue}`,
+                          linkUrl: ex.url,
+                          linkLabel: ex.organization,
+                        })
+                      }
+                      className="group aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
+                    >
+                      <img
+                        src={photoUrl}
+                        alt={`${ex.eventTitle} 사진 ${pIdx + 1}`}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
     </div>
   );
