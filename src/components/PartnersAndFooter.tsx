@@ -176,6 +176,14 @@ export function PartnersSection() {
 
         <div className="bg-white border-l-4 border-l-alak-purple border border-stone-200 p-5 text-sm sm:text-base text-stone-700">
           <strong className="text-alak-navy">후원 안내:</strong> {SPONSORSHIP_NOTE}
+          (문의:{' '}
+          <a
+            href="mailto:alaksecretary@gmail.com"
+            className="font-bold text-alak-purple underline underline-offset-4"
+          >
+            alaksecretary@gmail.com
+          </a>
+          ).
         </div>
 
         <div className="bg-white border-t-4 border-t-alak-emerald border border-stone-200 p-6 sm:p-8 space-y-5">
@@ -272,7 +280,7 @@ export function ColophonFooter({ onGoCover }: ColophonFooterProps) {
                 <span>{ISSUE_META.address}</span>
               </p>
             </div>
-            <div className="flex flex-wrap gap-5 pt-1 text-sm font-bold">
+            <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-sm font-bold">
               <a
                 href={ISSUE_META.officialSite}
                 target="_blank"
@@ -282,12 +290,28 @@ export function ColophonFooter({ onGoCover }: ColophonFooterProps) {
                 ALAK 공식 홈페이지 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <a
-                href={ISSUE_META.archive2025PdfUrl}
+                href={ISSUE_META.submissionSite}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-alak-navy hover:text-alak-purple underline underline-offset-4"
               >
-                2025년호 PDF 보기 <ExternalLink className="w-3.5 h-3.5" />
+                온라인논문투고시스템 <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={ISSUE_META.journalSite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-alak-navy hover:text-alak-purple underline underline-offset-4"
+              >
+                학술지 홈페이지 <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={ISSUE_META.newsletterBoardUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-alak-purple hover:underline underline-offset-4"
+              >
+                2025년 뉴스레터 보기 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
           </div>

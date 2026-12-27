@@ -25,7 +25,8 @@ import {
   Page03GreetingPart1,
   Page04GreetingPart2,
   Page05Conference,
-  Page06ConferencePhotos,
+  Page06ConferenceFeaturedAndPre,
+  Page07ConferenceMedia,
   Page07BridgeTalk,
   PageWorkshopsSplit,
 } from './PagesFrontAndEvents';
@@ -34,7 +35,6 @@ import {
   Page11JournalPart2,
   Page12Cas,
   Page13MemberBook,
-  Page14MemberNews,
   Page15NewMembersPart1,
   Page16NewMembersPart2,
   Page17Board,
@@ -78,43 +78,43 @@ function getPageMeta(page: number): { title: string; tint?: 'ivory' | 'sky' } {
     case 4:
       return { title: '01 회장 인사말 (2) · 제21대 회장 선출' };
     case 5:
-      return { title: '02 2026 국제학술대회' };
+      return { title: '02 2026 국제학술대회 · 기조강연' };
     case 6:
-      return { title: '02 사전 워크숍 · 현장 화보' };
+      return { title: '02 해외 자매학회 특별강연 · 사전 워크숍' };
     case 7:
-      return { title: '03 ALAK Bridge Talk' };
+      return { title: '02 학술대회 화보 · 동영상 · 프로그램북' };
     case 8:
-      return { title: '03 연구방법론 워크숍 (1–3차)' };
+      return { title: '03 2026 ALAK Bridge Talk' };
     case 9:
-      return { title: '03 연구방법론 워크숍 (4–6차)' };
+      return { title: '04 연구방법론 워크숍 (1–3차)' };
     case 10:
-      return { title: '04 학술지 『응용언어학』 (안내 · 1호)' };
+      return { title: '04 연구방법론 워크숍 (4–6차)' };
     case 11:
-      return { title: '04 학술지 『응용언어학』 (2–4호)' };
+      return { title: '05 학술지 『응용언어학』 (안내 · 1호)' };
     case 12:
-      return { title: '05 ALAK CAS 인증 안내', tint: 'sky' };
+      return { title: '05 학술지 『응용언어학』 (2–4호)' };
     case 13:
-      return { title: '06 회원 신간 소개' };
+      return { title: '06 ALAK CAS 인증 안내', tint: 'sky' };
     case 14:
-      return { title: '06 회원 동정 · 학회 현장' };
+      return { title: '07 회원 소식 · 신간 소개' };
     case 15:
-      return { title: '07 2026 신입회원 (1)' };
+      return { title: '07 회원 소식 · 신입회원 (1)' };
     case 16:
-      return { title: '07 2026 신입회원 (2) · 가입안내' };
+      return { title: '07 회원 소식 · 신입회원 (2) · 가입안내' };
     case 17:
       return { title: '08 제20대 임원진 명단' };
     case 18:
-      return { title: '09 해외 자매학회 초청 교류' };
+      return { title: '09 해외 자매학회 교류 현황' };
     case 19:
-      return { title: '09 국내 · 해외 자매학회' };
+      return { title: '09 국내외 자매학회' };
     case 20:
       return { title: '09 후원 및 협력기관' };
     case 21:
-      return { title: '10 ALAK 신규 홈페이지 운영' };
+      return { title: '10 ALAK 신규 홈페이지 운영 안내' };
     case 22:
       return { title: '뒤표지 · Contact Us' };
     default:
-      return { title: 'ALAK Webzine 2026' };
+      return { title: '2026 ALAK NEWS LETTER' };
   }
 }
 
@@ -336,31 +336,31 @@ export function FlipbookViewer({
         content = <Page05Conference onOpenLightbox={onOpenLightbox} />;
         break;
       case 6:
-        content = <Page06ConferencePhotos onOpenLightbox={onOpenLightbox} />;
+        content = <Page06ConferenceFeaturedAndPre />;
         break;
       case 7:
-        content = <Page07BridgeTalk onOpenLightbox={onOpenLightbox} />;
+        content = <Page07ConferenceMedia onOpenLightbox={onOpenLightbox} />;
         break;
       case 8:
-        content = <PageWorkshopsSplit part={1} onOpenLightbox={onOpenLightbox} />;
+        content = <Page07BridgeTalk onOpenLightbox={onOpenLightbox} />;
         break;
       case 9:
-        content = <PageWorkshopsSplit part={2} onOpenLightbox={onOpenLightbox} />;
+        content = <PageWorkshopsSplit part={1} onOpenLightbox={onOpenLightbox} />;
         break;
       case 10:
-        content = <Page10JournalPart1 />;
+        content = <PageWorkshopsSplit part={2} onOpenLightbox={onOpenLightbox} />;
         break;
       case 11:
-        content = <Page11JournalPart2 />;
+        content = <Page10JournalPart1 />;
         break;
       case 12:
-        content = <Page12Cas />;
+        content = <Page11JournalPart2 />;
         break;
       case 13:
-        content = <Page13MemberBook onOpenLightbox={onOpenLightbox} />;
+        content = <Page12Cas />;
         break;
       case 14:
-        content = <Page14MemberNews onOpenLightbox={onOpenLightbox} />;
+        content = <Page13MemberBook onOpenLightbox={onOpenLightbox} />;
         break;
       case 15:
         content = <Page15NewMembersPart1 />;
@@ -815,12 +815,12 @@ export function FlipbookViewer({
 
                   <div className="pt-2 border-t border-stone-200 flex items-center justify-between text-xs">
                     <a
-                      href={ISSUE_META.archive2025PdfUrl}
+                      href={ISSUE_META.newsletterBoardUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-semibold text-stone-500 hover:text-alak-purple inline-flex items-center gap-1"
                     >
-                      2025년호 PDF 보기 <ExternalLink className="w-3 h-3" />
+                      2025년 뉴스레터 보기 <ExternalLink className="w-3 h-3" />
                     </a>
                     <a
                       href={ISSUE_META.officialSite}

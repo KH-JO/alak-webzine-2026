@@ -1,3 +1,12 @@
+export interface ConferenceVideo {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  videoUrl: string;
+  posterUrl: string;
+}
+
 export interface ConferenceSpeaker {
   name: string;
   affiliation: string;
@@ -63,6 +72,62 @@ export const CONFERENCE_2026 = {
       topic: 'When NLP Meets Language Education and Learning',
     },
   ] as ConferenceSpeaker[],
+  featuredSpeakers: [
+    {
+      name: 'Yoshi Kamakura',
+      affiliation: 'Aichi University, JACET',
+      topic: 'Reframing English as a Lingua Franca in Asia: A Cognitive-Semantic Analysis of ON among Korean and Japanese Learners of English',
+    },
+    {
+      name: 'Hayati Nur',
+      affiliation: 'Universitas Negeri Malang, TEFLIN',
+      topic: 'Constructing Reflective Practitioner Identity during Teaching Internships: A Sociocultural Study of Pre-Service English Teachers in the Age of AI',
+    },
+    {
+      name: 'Wipada Sutthiroj',
+      affiliation: 'Rajamangala University of Technology Krungthep, Thai TESOL',
+      topic: 'From Assistive AI to Learner Agency: Lessons from a Decade of AI in English Language Education in Thailand',
+    },
+    {
+      name: 'Yingli Yang',
+      affiliation: 'University of International Business and Economics, CELEA',
+      topic: 'Developing a questionnaire on AI literacy in L2 writing and measuring its association with L2 writing engagement',
+    },
+    {
+      name: 'Jocelyn Wright',
+      affiliation: 'Mokpo National University, KOTESOL',
+      topic: 'Corpus Insights into the Worldview of a Nonkilling Linguist',
+    },
+  ] as ConferenceSpeaker[],
+  videos: [
+    {
+      id: 'video-preworkshop',
+      badge: 'VIDEO 01',
+      title: '사전 워크숍 사진모음',
+      subtitle: '2026.09.11 · 에이전틱 AI 활용 교수학습·평가',
+      videoUrl: './videos/alak-2026-1-preworkshop.mp4',
+      posterUrl:
+        'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9iVvGjFVvo3trpfUkEtAK2uXS3QY2FLsb4QKk7uE.jpg',
+    },
+    {
+      id: 'video-grandhall',
+      badge: 'VIDEO 02',
+      title: '국제학술대회 그랜드홀',
+      subtitle: '2026.09.12 · 개회식 · 기조·특별강연',
+      videoUrl: './videos/alak-2026-2-grandhall.mp4',
+      posterUrl:
+        'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
+    },
+    {
+      id: 'video-sessions',
+      badge: 'VIDEO 03',
+      title: '국제학술대회 분과발표',
+      subtitle: '2026.09.12 · 분과 세션 · 학술 교류 현장',
+      videoUrl: './videos/alak-2026-3-sessions.mp4',
+      posterUrl:
+        'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/5r2lOlm2Z5qDT83NKayymAC3O1R7efRplUkdXTSo.jpg',
+    },
+  ] as ConferenceVideo[],
   posterUrl:
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/1dACX1t351hoiA3PzOB2Eh8KVuPzIg0jxD1zIv25.png',
   secondaryPosterUrl:
@@ -87,6 +152,8 @@ export const CONFERENCE_2026 = {
   ],
   links: {
     conferenceSite: 'https://sites.google.com/view/2026alak',
+    invitedSpeakers: 'https://sites.google.com/view/2026alak/home/invited-speakers',
+    programBook: 'https://sites.google.com/view/2026alak/home/program',
     programPost: 'https://alak.or.kr/bbs/conference/2df1b20a-902c-4747-9d8a-d5f3271341a3',
     galleryPost: 'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
     acknowledgmentPost: 'https://alak.or.kr/bbs/conference/4fa1d27f-39fd-40f5-b3e5-05cbeb253d1a',
@@ -151,8 +218,7 @@ export const WORKSHOPS_2026_OVERVIEW = {
   subtitle: '총 6회 시리즈 · 2026년 4월 ~ 12월 · ZOOM 온라인',
   description:
     '회원 여러분의 언어(교육) 연구 역량을 실질적으로 강화하기 위해 담화 시각화, Rasch 언어측정, 학습 로그 생존분석, 체계적 언어평가 보고, 질적 연구, MFA 음성 데이터 분석까지 폭넓은 최신 연구방법론 강의를 총 6회에 걸쳐 진행하였습니다.',
-  overviewPosterUrl:
-    'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/so9SBrjbptmGlIukcWjXt04mWNFGNPw59CkUuAtA.png',
+  overviewPosterUrl: './images/workshops/ws-overview.jpg',
   overviewUrl: 'https://alak.or.kr/bbs/workshop/94e80d82-6bbd-4622-843e-7dfcbd7ce89b',
 };
 

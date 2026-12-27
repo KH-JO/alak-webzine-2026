@@ -23,8 +23,9 @@ export const JOURNAL_2026_META = {
   issnPrint: '1225-3871',
   issnOnline: '2765-3773',
   coverUrl: 'https://alak.or.kr/images/main/jounal_bookcover.jpg',
-  guidelinesUrl: 'https://alak.or.kr/journal/submission_guidelines',
+  guidelinesUrl: 'https://alak.or.kr/journal/journal_submission_guidelines',
   submitUrl: 'https://alak.joss.co.kr',
+  journalHomepageUrl: 'http://journal.alak.or.kr',
   searchUrl:
     'https://journal.kstudy.com/service-journal/list.asp?code=Y2xpZW50S2V5JTNEMTE0MSUyNlBkZk9LJTNEVHJ1ZSUyNnNvcnRUeXBlJTNEMCUyNmxhbmdUeXBlJTNES09SJTI2ZGVmYXVsdFB1YmtleSUzRA==',
 };
@@ -189,7 +190,7 @@ export const JOURNAL_ISSUES_2026: JournalIssue[] = [
     id: '42-4',
     label: '42권 4호',
     issueNumber: 4,
-    publishedDate: '2026년 12월 31일 발간 예정',
+    publishedDate: '2026년 12월 말 발간 예정 · 총 11편 수록',
     status: 'upcoming',
     articles: [],
   },

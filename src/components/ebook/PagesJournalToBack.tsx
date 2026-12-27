@@ -85,7 +85,7 @@ export function Page10JournalPart1() {
     <div className="space-y-4">
       <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-          04 · ALAK JOURNAL · VOL. 42 (안내 · 1호)
+          05 · ALAK JOURNAL · VOL. 42 (안내 · 1호)
         </p>
         <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
           학술지 『{JOURNAL_2026_META.titleKo}』 제42권
@@ -182,7 +182,7 @@ export function Page11JournalPart2() {
       <div className="pb-1.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
         <div>
           <p className="text-[0.68em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-            04 · ALAK JOURNAL · VOL. 42 (2–4호)
+            05 · ALAK JOURNAL · VOL. 42 (2–4호)
           </p>
           <h2 className="font-serif text-[1.32em] font-bold text-alak-navy mt-0.5">
             42권 2호 · 3호 · 4호 안내
@@ -250,7 +250,7 @@ export function Page11JournalPart2() {
               <strong className="font-serif text-alak-navy mr-1.5">
                 {issue4.label} ({issue4.publishedDate})
               </strong>
-              — 발간 확정 즉시 수록 논문 색인이 업데이트됩니다.
+              — KCI 업로드 및 최종 목차 확정 즉시 업데이트됩니다.
             </p>
           </div>
         </div>
@@ -259,14 +259,14 @@ export function Page11JournalPart2() {
   );
 }
 
-/* ================= P.12 CAS CERTIFICATION ================= */
+/* ================= P.13 CAS CERTIFICATION ================= */
 export function Page12Cas() {
   return (
-    <div className="space-y-4">
-      <div className="pb-2.5 border-b border-stone-300 flex items-end justify-between gap-2">
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300 flex items-end justify-between gap-2">
         <div>
           <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-blue">
-            05 · CAS CERTIFICATION
+            06 · CAS CERTIFICATION
           </p>
           <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
             ALAK CAS 인증 안내
@@ -282,21 +282,21 @@ export function Page12Cas() {
         </a>
       </div>
 
-      <p className="text-[0.86em] text-stone-700 leading-[1.75]">
+      <p className="text-[0.84em] text-stone-700 leading-[1.72]">
         {CAS_CERTIFICATION.description}
       </p>
 
       <div className="divide-y divide-stone-200 border-y border-stone-300 bg-white/80 px-4">
         {CAS_CERTIFICATION.steps.map((s) => (
-          <div key={s.step} className="py-2.5 flex items-start gap-3">
-            <span className="font-display font-semibold text-[1em] text-alak-blue shrink-0">
+          <div key={s.step} className="py-2 flex items-start gap-3">
+            <span className="font-display font-semibold text-[0.98em] text-alak-blue shrink-0">
               {s.step}
             </span>
             <div>
-              <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
+              <h3 className="font-serif font-bold text-[0.88em] text-alak-navy">
                 {s.title}
               </h3>
-              <p className="text-[0.78em] text-stone-600 leading-snug mt-0.5">
+              <p className="text-[0.76em] text-stone-600 leading-snug mt-0.5">
                 {s.desc}
               </p>
             </div>
@@ -304,7 +304,7 @@ export function Page12Cas() {
         ))}
       </div>
 
-      <div className="space-y-1.5 text-[0.82em]">
+      <div className="space-y-1.5 text-[0.81em]">
         <p className="font-bold text-alak-navy">인증업체 주요 특전</p>
         <ul className="space-y-1 text-stone-700">
           {CAS_CERTIFICATION.benefits.map((b) => (
@@ -317,24 +317,48 @@ export function Page12Cas() {
       </div>
 
       <div className="space-y-2 pt-2 border-t border-stone-300">
-        <p className="font-serif font-bold text-[0.9em] text-alak-navy">
-          공식 CAS 인증 제품 현황
+        <p className="font-serif font-bold text-[0.88em] text-alak-navy">
+          CAS 인증 공식 안내 및 인증 업체 현황
         </p>
-        <div className="grid grid-cols-2 gap-2.5 text-[0.8em]">
-          {CAS_CERTIFICATION.certifiedList.map((cert) => (
-            <div
-              key={cert.company}
-              className="bg-white border-l-4 border-l-alak-blue border border-stone-200 p-2.5"
-            >
-              <p className="text-[0.82em] font-bold text-alak-blue">{cert.category}</p>
-              <p className="font-serif font-bold text-alak-navy mt-0.5">
-                {cert.company}
-              </p>
-              <p className="text-stone-600 text-[0.9em]">{cert.product}</p>
-            </div>
-          ))}
+        <div className="grid grid-cols-3 gap-2 text-[0.76em]">
+          <a
+            href={CAS_CERTIFICATION.aboutUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-white border-l-4 border-l-alak-blue border border-stone-200 hover:border-alak-blue px-2.5 py-2 transition-colors"
+          >
+            <p className="text-[0.84em] font-bold text-alak-blue">ABOUT CAS</p>
+            <p className="font-serif font-bold text-alak-navy group-hover:text-alak-blue mt-0.5 flex items-center justify-between gap-1">
+              <span>CAS 인증 안내</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </p>
+          </a>
+          <a
+            href={CAS_CERTIFICATION.criteriaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-white border-l-4 border-l-alak-purple border border-stone-200 hover:border-alak-purple px-2.5 py-2 transition-colors"
+          >
+            <p className="text-[0.84em] font-bold text-alak-purple">CRITERIA</p>
+            <p className="font-serif font-bold text-alak-navy group-hover:text-alak-purple mt-0.5 flex items-center justify-between gap-1">
+              <span>CAS 인증 기준</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </p>
+          </a>
+          <a
+            href={CAS_CERTIFICATION.certifiedInstitutesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group bg-white border-l-4 border-l-alak-emerald border border-stone-200 hover:border-alak-emerald px-2.5 py-2 transition-colors"
+          >
+            <p className="text-[0.84em] font-bold text-alak-emerald-dark">CERTIFIED</p>
+            <p className="font-serif font-bold text-alak-navy group-hover:text-alak-emerald-dark mt-0.5 flex items-center justify-between gap-1">
+              <span>CAS 인증 업체</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </p>
+          </a>
         </div>
-        <div className="flex flex-wrap gap-4 pt-1 text-[0.78em] font-bold">
+        <div className="flex flex-wrap items-center gap-4 pt-1 text-[0.76em] font-bold">
           <a
             href={CAS_CERTIFICATION.sampleUrl}
             target="_blank"
@@ -344,18 +368,10 @@ export function Page12Cas() {
             인증서 샘플 <ExternalLink className="w-3 h-3" />
           </a>
           <a
-            href={CAS_CERTIFICATION.criteriaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-alak-navy underline underline-offset-4 inline-flex items-center gap-1"
-          >
-            평가 기준 <ExternalLink className="w-3 h-3" />
-          </a>
-          <a
             href={`mailto:${CAS_CERTIFICATION.contactEmail}`}
             className="text-alak-purple hover:underline"
           >
-            {CAS_CERTIFICATION.contactEmail}
+            문의: {CAS_CERTIFICATION.contactEmail}
           </a>
         </div>
       </div>
@@ -363,7 +379,7 @@ export function Page12Cas() {
   );
 }
 
-/* ================= P.13 MEMBER NEW BOOKS SPOTLIGHT (2 BOOKS) ================= */
+/* ================= P.14 MEMBER NEW BOOKS SPOTLIGHT (2 BOOKS) ================= */
 export function Page13MemberBook({
   onOpenLightbox,
 }: {
@@ -373,10 +389,10 @@ export function Page13MemberBook({
     <div className="space-y-3.5">
       <div className="pb-2 border-b border-stone-300">
         <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-          06 · NEW BOOK SPOTLIGHT
+          07 · MEMBER NEWS · NEW BOOK SPOTLIGHT
         </p>
         <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
-          회원 신간 소개
+          회원 소식 · 신간 소개
         </h2>
       </div>
 
@@ -1120,6 +1136,14 @@ export function Page20Sponsors() {
 
       <div className="bg-[#f4f3ee] border-l-4 border-l-alak-purple p-3 text-[0.78em] text-stone-700 leading-relaxed">
         <strong className="text-alak-navy">후원 안내:</strong> {SPONSORSHIP_NOTE}
+        (문의:{' '}
+        <a
+          href="mailto:alaksecretary@gmail.com"
+          className="font-bold text-alak-purple underline underline-offset-2"
+        >
+          alaksecretary@gmail.com
+        </a>
+        ).
       </div>
     </div>
   );
@@ -1221,27 +1245,27 @@ export function Page21NewHomepage({
         </figure>
       </div>
 
-      {/* 3 Quick Platform Links */}
-      <div className="divide-y divide-stone-200 border-y border-stone-300">
+      {/* 4 Official Platform Links (2x2 Grid including ALAK Journal Homepage) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 border-t border-stone-300">
         {NEW_HOMEPAGE_NOTICE.links.map((item) => (
           <a
             key={item.label}
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group py-2 flex items-center justify-between gap-2 text-[0.82em]"
+            className="group bg-[#f8f7f3] hover:bg-alak-purple-soft/55 border border-stone-200 hover:border-alak-purple/50 px-3 py-2 flex items-center justify-between gap-2 text-[0.78em] transition-colors"
           >
-            <div>
-              <p className="font-bold text-alak-navy group-hover:text-alak-purple">
+            <div className="min-w-0">
+              <p className="font-bold text-alak-navy group-hover:text-alak-purple truncate">
                 {item.label}
               </p>
-              <p className="text-[0.82em] text-stone-500 truncate max-w-xs sm:max-w-sm">
+              <p className="text-[0.82em] text-stone-500 truncate">
                 {item.url.startsWith('https://journal.kstudy.com')
-                  ? 'journal.kstudy.com (KISS 학술지 서비스)'
+                  ? 'journal.kstudy.com (KISS)'
                   : item.url}
               </p>
             </div>
-            <ExternalLink className="w-4 h-4 text-alak-purple shrink-0" />
+            <ExternalLink className="w-3.5 h-3.5 text-alak-purple shrink-0" />
           </a>
         ))}
       </div>
@@ -1305,25 +1329,60 @@ export function Page22BackCover({
           ))}
         </dl>
 
-        <div className="flex flex-wrap gap-2.5 pt-1 text-xs sm:text-sm font-bold">
-          <a
-            href={ISSUE_META.officialSite}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 bg-alak-navy hover:bg-alak-purple text-white inline-flex items-center gap-1.5 transition-colors"
-          >
-            <span>ALAK 공식 홈페이지</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href={ISSUE_META.archive2025PdfUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 border border-stone-300 bg-white text-alak-navy hover:border-alak-purple hover:text-alak-purple inline-flex items-center gap-1.5 transition-colors"
-          >
-            <span>2025년호 PDF 보기</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+        {/* 3 Official Homepages + 2025 Newsletter Link */}
+        <div className="space-y-2 pt-1">
+          <div className="grid grid-cols-1 gap-1.5 text-xs sm:text-[13px]">
+            <a
+              href={ISSUE_META.officialSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 bg-alak-navy hover:bg-alak-purple text-white font-bold flex items-center justify-between gap-2 transition-colors"
+            >
+              <span>ALAK 공식 홈페이지</span>
+              <span className="inline-flex items-center gap-1 font-normal text-white/85 text-[11px]">
+                {ISSUE_META.officialSite}
+                <ExternalLink className="w-3 h-3" />
+              </span>
+            </a>
+            <a
+              href={ISSUE_META.submissionSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 border border-alak-navy/30 bg-white hover:border-alak-purple text-alak-navy hover:text-alak-purple font-bold flex items-center justify-between gap-2 transition-colors"
+            >
+              <span>학술지(응용언어학) 온라인논문투고시스템</span>
+              <span className="inline-flex items-center gap-1 font-normal text-stone-500 text-[11px]">
+                {ISSUE_META.submissionSite}
+                <ExternalLink className="w-3 h-3" />
+              </span>
+            </a>
+            <a
+              href={ISSUE_META.journalSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 border border-alak-navy/30 bg-white hover:border-alak-purple text-alak-navy hover:text-alak-purple font-bold flex items-center justify-between gap-2 transition-colors"
+            >
+              <span>학술지(응용언어학) 홈페이지</span>
+              <span className="inline-flex items-center gap-1 font-normal text-stone-500 text-[11px]">
+                {ISSUE_META.journalSite}
+                <ExternalLink className="w-3 h-3" />
+              </span>
+            </a>
+          </div>
+          <div className="pt-0.5">
+            <a
+              href={ISSUE_META.newsletterBoardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-bold text-alak-purple hover:underline underline-offset-4"
+            >
+              <span>2025년 뉴스레터 보기</span>
+              <span className="font-normal text-stone-500 text-[11px]">
+                ({ISSUE_META.newsletterBoardUrl})
+              </span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
       </div>
 

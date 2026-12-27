@@ -124,30 +124,45 @@ export function CasSection() {
           </div>
 
           <div className="grid sm:grid-cols-3 gap-5">
-            {CAS_CERTIFICATION.certifiedList.map((cert) => (
-              <div
-                key={cert.company}
-                className="bg-white border-l-4 border-l-alak-blue border border-stone-200 px-5 py-4"
-              >
-                <div className="flex items-baseline justify-between gap-2 text-xs">
-                  <span className="font-bold text-alak-blue">{cert.category}</span>
-                  <span className="text-stone-500">{cert.date}</span>
-                </div>
-                <p className="mt-1.5 font-serif text-base font-bold text-alak-navy">
-                  {cert.company}
-                </p>
-                <p className="text-sm text-stone-600 mt-0.5">{cert.product}</p>
-              </div>
-            ))}
-
-            <div className="bg-white/65 border border-dashed border-stone-300 px-5 py-4 flex flex-col justify-center">
-              <p className="text-sm font-bold text-stone-700">
-                신규 CAS 인증 상시 접수 중
+            <a
+              href={CAS_CERTIFICATION.aboutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white border-l-4 border-l-alak-blue border border-stone-200 hover:border-alak-blue px-5 py-4 transition-colors"
+            >
+              <span className="text-xs font-bold text-alak-blue">ABOUT CAS</span>
+              <p className="mt-1.5 font-serif text-base font-bold text-alak-navy group-hover:text-alak-blue flex items-center justify-between">
+                <span>CAS 인증 안내</span>
+                <ExternalLink className="w-4 h-4" />
               </p>
-              <p className="text-xs sm:text-[13px] text-stone-500 mt-1 leading-relaxed">
-                언어교육 콘텐츠·평가·소프트웨어 개발 기관의 신청을 기다립니다.
+              <p className="text-xs text-stone-500 mt-1">공식 인증 제도 개요 및 신청 절차</p>
+            </a>
+            <a
+              href={CAS_CERTIFICATION.criteriaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white border-l-4 border-l-alak-purple border border-stone-200 hover:border-alak-purple px-5 py-4 transition-colors"
+            >
+              <span className="text-xs font-bold text-alak-purple">CRITERIA</span>
+              <p className="mt-1.5 font-serif text-base font-bold text-alak-navy group-hover:text-alak-purple flex items-center justify-between">
+                <span>CAS 인증 기준</span>
+                <ExternalLink className="w-4 h-4" />
               </p>
-            </div>
+              <p className="text-xs text-stone-500 mt-1">영역별 심사 항목 및 평가 척도</p>
+            </a>
+            <a
+              href={CAS_CERTIFICATION.certifiedInstitutesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white border-l-4 border-l-alak-emerald border border-stone-200 hover:border-alak-emerald px-5 py-4 transition-colors"
+            >
+              <span className="text-xs font-bold text-alak-emerald-dark">CERTIFIED</span>
+              <p className="mt-1.5 font-serif text-base font-bold text-alak-navy group-hover:text-alak-emerald-dark flex items-center justify-between">
+                <span>CAS 인증 업체 현황</span>
+                <ExternalLink className="w-4 h-4" />
+              </p>
+              <p className="text-xs text-stone-500 mt-1">공식 인증 제품 및 기관 확인</p>
+            </a>
           </div>
         </div>
       </div>

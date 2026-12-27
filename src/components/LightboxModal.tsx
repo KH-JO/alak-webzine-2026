@@ -7,6 +7,8 @@ export interface LightboxImage {
   caption?: string;
   linkUrl?: string;
   linkLabel?: string;
+  mediaType?: 'image' | 'video';
+  posterUrl?: string;
 }
 
 interface LightboxModalProps {
@@ -75,11 +77,24 @@ export function LightboxModal({ image, onClose }: LightboxModalProps) {
         </div>
 
         <div className="overflow-auto bg-slate-900/95 flex items-center justify-center p-3 sm:p-5">
-          <img
-            src={image.url}
-            alt={image.title}
-            className="max-h-[75vh] w-auto object-contain rounded-lg shadow-lg"
-          />
+          {image.mediaType === 'video' ? (
+            <video
+              key={image.url}
+              src={image.url}
+              poster={image.posterUrl}
+              controls
+              autoPlay
+              playsInline
+              preload="metadata"
+              className="max-h-[75vh] w-full max-w-3xl rounded-lg shadow-lg bg-black"
+            />
+          ) : (
+            <img
+              src={image.url}
+              alt={image.title}
+              className="max-h-[75vh] w-auto object-contain rounded-lg shadow-lg"
+            />
+          )}
         </div>
       </div>
     </div>

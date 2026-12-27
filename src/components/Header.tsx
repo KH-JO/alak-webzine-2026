@@ -171,13 +171,13 @@ export function Header({
                       <span>●</span>
                     </button>
                     <a
-                      href={ISSUE_META.archive2025PdfUrl}
+                      href={ISSUE_META.newsletterBoardUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setArchiveOpen(false)}
                       className="w-full flex items-center justify-between px-4 py-2.5 text-left text-[13px] font-medium text-stone-600 hover:bg-stone-50 hover:text-alak-navy"
                     >
-                      <span>2025년 12월호 (PDF)</span>
+                      <span>2025년 뉴스레터 보기</span>
                       <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
                     </a>
                     <a

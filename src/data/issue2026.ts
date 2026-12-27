@@ -83,6 +83,8 @@ export const ISSUE_META = {
   address: '[06639] 서울특별시 서초구 서초중앙로 96 서울교육대학교 영어교육과',
   officialSite: 'https://alak.or.kr',
   submissionSite: 'https://alak.joss.co.kr',
+  journalSite: 'http://journal.alak.or.kr',
+  newsletterBoardUrl: 'https://alak.or.kr/bbs/newsletter',
   kissJournalUrl:
     'https://journal.kstudy.com/service-journal/list.asp?code=Y2xpZW50S2V5JTNEMTE0MSUyNlBkZk9LJTNEVHJ1ZSUyNnNvcnRUeXBlJTNEMCUyNmxhbmdUeXBlJTNES09SJTI2ZGVmYXVsdFB1YmtleSUzRA==',
   logoUrl: 'https://alak.or.kr/images/common/logo.svg',
@@ -175,7 +177,7 @@ export const YEAR_HIGHLIGHTS: StatItem[] = [
     value: '42',
     unit: '권',
     label: '학술지 『응용언어학』 발간',
-    detail: '1–3호 17편 수록 완료 · 4호 12월 말 발간 예정',
+    detail: '1–3호 17편 수록 · 4호 11편 발간 예정 (총 28편)',
     accent: 'emerald',
   },
   {
@@ -188,9 +190,7 @@ export const YEAR_HIGHLIGHTS: StatItem[] = [
 ];
 
 /**
- * 회장 인사말 데이터
- * 현재는 2025년 뉴스레터 회장 인사말 원문을 임시 반영해 두었습니다.
- * 12월 27일(일) 회장님 이임사 최종 원고가 도착하면 isDraft를 false로 변경하고 본문을 교체하세요.
+ * 제20대 회장 최종 이임 인터뷰 (2026.12.27 확정본)
  */
 export const PRESIDENT_GREETING = {
   isDraft: false,
@@ -198,30 +198,32 @@ export const PRESIDENT_GREETING = {
   salutation: '존경하는 한국응용언어학회 회원님께,',
   authorName: '안경자',
   authorTitle: '제20대 한국응용언어학회 회장 (서울교육대학교)',
-  introParagraphs: [
-    '안녕하십니까. 한국응용언어학회 제20대 회장 안경자(서울교육대학교)입니다.',
-    '2025년 출범한 제20대 임원진이 어느덧 1년을 마무리하게 되었습니다. 지난 한 해 학회의 성과는 임원진의 헌신과 회원 여러분의 참여, 그리고 후원기관의 지원 덕분이라 생각하며 깊은 감사를 드립니다. 뉴스레터를 통해 그간의 성과와 앞으로의 비전을 나누고자 합니다.',
-  ],
+  introParagraphs: [] as string[],
   pullQuote:
-    '“지난 한 해 학회의 성과는 임원진의 헌신과 회원 여러분의 참여, 그리고 후원기관의 지원 덕분이라 생각하며 깊은 감사를 드립니다.”',
+    '“지난 2년간의 성과는 임원진의 헌신, 회원 여러분의 적극적인 참여, 국내외 자매학회와의 협력, 그리고 후원기관의 든든한 지원이 함께 이루어 낸 결실이라 생각하며, 깊은 감사를 드립니다.”',
   qaList: [
     {
-      question: '한국응용언어학회를 소개해주세요',
+      question: '제20대 회장단의 2년 임기를 마무리하시는 소회를 들려주신다면?',
       paragraphs: [
-        '한국응용언어학회(The Applied Linguistics Association of Korea, ALAK)는 응용언어학 연구와 실천을 선도해 온 대한민국의 대표 학술 단체로서, 언어 습득과 발달, 언어와 사회·심리, 언어 기술, 언어 평가 및 정책 등 다양한 언어 관련 이슈를 학문적으로 탐구하고 그 성과를 교육과 사회 전반으로 확산해 왔습니다. 또한 국제응용언어학회(AILA)에 소속된 학회로서 국내외 학문 네트워크와의 협력을 통해 연구 성과의 국제적 교류를 이어가고 있으며, 학술지 『응용언어학』 발간과 학술대회, 연구방법론 워크숍 등을 통해 연구자와 사회를 잇는 응용언어학의 실천적 가치를 지속적으로 확장해 나가고 있습니다.',
+        '지난 2년은 한국응용언어학회의 발전을 위해 많은 분들과 함께 고민하고 노력할 수 있었던 뜻깊고 보람찬 시간이었습니다. 급변하는 학문적·교육적 환경 속에서 우리 학회가 나아갈 방향을 모색하고, 회원들의 학문적 성장과 교류를 지원하고자 노력했습니다.',
+        '무엇보다 각자의 자리에서 열정과 헌신으로 함께해 주신 제20대 회장단과 임원진, 그리고 학회 활동에 적극적으로 참여해 주신 회원 여러분께 깊이 감사드립니다. 여러분과 함께할 수 있어 행복했고, 회장으로서 봉사할 수 있었던 것을 큰 영광으로 생각합니다.',
       ],
     },
     {
-      question: '그동안의 성과를 말씀해주신다면?',
+      question: '2026년 한 해와 지난 임기 동안 가장 뜻깊었던 학회의 성과는 무엇인가요?',
       paragraphs: [
-        '지난해 제20대 임원진은 회원님들의 성원에 힘입어 다양한 프로그램을 성공적으로 운영하였습니다. 총 6회의 ‘연구방법론 온라인 워크숍’과 ‘AI 리터러시 전문가 과정’을 통해 회원들의 연구 및 실천 역량을 강화하는 뜻깊은 시간을 가졌습니다. 아울러 9월 개최된 ‘국제학술대회 및 AILA 동아시아 포럼’은 국내외 연구자가 모여 미래를 논의하는 교류의 장이 되었으며, 자매학회와의 협력 또한 공고히 했습니다. 특히 올해 처음 시행된 ‘CAS 인증 제도’는 학회의 공신력을 바탕으로 언어 교육 분야의 신뢰할 수 있는 인증 체계를 마련했다는 점에서 큰 의미가 있습니다.',
+        '지난 2년간 국제학술대회, 연구방법론 워크숍, Bridge Talk 등 다양한 학술 프로그램을 통해 회원들의 연구 역량을 강화하고 학문적 소통과 교류의 기회를 확대할 수 있었던 것이 뜻깊었습니다.',
+        '특히 2026년에는 ‘AI 시대의 응용언어학, 초학제적 협력과 혁신’을 주제로 국제학술대회를 개최하여 인공지능 시대에 응용언어학의 새로운 가능성과 발전 방향을 함께 모색하였습니다.',
+        '또한 해외 자매학회와의 교류를 활성화하여 학회의 국제적 네트워크를 강화하고, 후원기관과의 협력을 통해 학회의 안정적인 운영과 지속적인 발전 기반을 다지고자 노력하였습니다.',
+        '이러한 성과는 회장단과 임원진, 회원 여러분의 적극적인 참여와 후원기관의 성원이 함께 어우러져 이루어 낸 결실이라는 점에서 더욱 의미가 깊습니다.',
       ],
     },
     {
-      question: '앞으로의 계획은 무엇인가요?',
+      question: '새롭게 출범하는 제21대 회장단과 회원 여러분께 전하고 싶은 말씀이 있으시다면?',
       paragraphs: [
-        '2026년에도 임원진의 협력을 바탕으로 알찬 학술 행사를 이어갑니다. ‘2026 ALAK Bridge Talk’을 시작으로 워크숍과 국제학술대회가 계획되어 있으며, 학술지 『응용언어학』도 연 4회 꾸준히 발간됩니다. 특히 연초에는 개편된 홈페이지와 온라인논문투고시스템을 오픈하여 회원 여러분과의 소통과 교류를 더욱 활성화할 예정입니다.',
-        '앞으로도 한국응용언어학회에 변함없는 관심과 성원을 부탁드리며, 저희 임원진은 더욱 유익한 학술행사를 제공하기 위해 최선을 다하겠습니다. 2025년을 뜻깊게 마무리하시길 바라며, 다가오는 2026년에도 회원 여러분의 건강과 행복이 늘 함께하시기를 기원합니다. 감사합니다.',
+        '2027년부터 신정아 회장님과 함께 새롭게 출범하는 제21대 회장단에 진심 어린 축하와 응원을 보냅니다. 그동안 우리 학회가 쌓아 온 전통과 성과를 바탕으로 새로운 도전과 혁신을 이어가며 한층 더 발전할 것으로 기대합니다.',
+        '학회의 가장 큰 원동력은 회원 여러분의 관심과 참여입니다. 앞으로도 ALAK이 세대와 전공, 국경을 넘어 서로 배우고 함께 성장하는 학문 공동체로 발전해 나가기를 바랍니다.',
+        '저 역시 이제 한 사람의 회원으로서 학회의 발전을 지속적으로 응원하고 함께하겠습니다. 지난 2년간 함께해 주신 모든 분께 다시 한번 깊이 감사드립니다.',
       ],
     },
   ] as GreetingQA[],
@@ -269,7 +271,7 @@ export const MEMBER_UPDATES: MemberUpdateItem[] = [
     description:
       '사전 워크숍(에이전틱 AI 활용 교수학습 및 평가)과 본 학술대회 기조강연·분과발표 현장 사진이 학회 홈페이지 갤러리에 공개되었습니다.',
     imageUrl:
-      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/NOdzepEhekhrynk898dhBvgTiEVq0ripD7rdw4ne.jpg',
+      'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
     linkUrl: 'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
   },
   {
@@ -349,6 +351,7 @@ export const CAS_CERTIFICATION = {
   ],
   aboutUrl: 'https://alak.or.kr/cas/about_certification',
   criteriaUrl: 'https://alak.or.kr/cas/certification_criteria',
+  certifiedInstitutesUrl: 'https://alak.or.kr/cas/certified_institutes',
   sampleUrl: 'https://alak.or.kr/sv/876dd80c-8132-4009-943b-adfd247e4006',
   applyUrl: 'https://alak.or.kr/sv/44e9e993-188d-4dc5-9b03-7e568fb7dadf',
   contactEmail: 'alaksecretary@gmail.com',
@@ -365,7 +368,7 @@ export const MEMBERSHIP_INFO = {
     { label: '학생 회원 (대학원생)', fee: '연 20,000원' },
   ],
   email: 'alakcfa@gmail.com',
-  joinUrl: 'https://alak.or.kr',
+  joinUrl: 'https://alak.or.kr/join',
 };
 
 export const PRESIDENT_ELECT_NOTICE = {
@@ -387,6 +390,7 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
     eventTitle: '2026 Thai TESOL 국제학술대회 초청 참가',
     date: '2026년 1월 30일 – 31일',
     venue: 'Swissotel, Bangkok, Thailand',
+    theme: 'Exploring the New Frontiers of ELT for a Better Tomorrow',
     organization: 'Thailand TESOL Association',
     url: 'https://www.thailandtesol.org',
     photos: [
@@ -400,8 +404,12 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
     eventTitle: '2026 CELEA · AsiaTEFL International Conference 초청 참가',
     date: '2026년 5월 28일 – 31일',
     venue: "Xi'an Jiaotong University (Xingqing Campus), Xi'an, China",
+    theme: 'ELT in a Changing World: Global Challenges and New Opportunities',
     organization: 'CELEA / AsiaTEFL',
-    photos: ['./images/overseas/celea-1.jpg'],
+    photos: [
+      './images/overseas/celea-1.jpg',
+      './images/overseas/celea-2.jpg',
+    ],
   },
   {
     id: 'jacet-2026',
@@ -435,10 +443,11 @@ export const NEW_HOMEPAGE_NOTICE = {
   eyebrow: 'NEW DIGITAL PLATFORM · 2026.01 OPEN',
   title: 'ALAK 신규 홈페이지 및 온라인 논문투고시스템 운영',
   description:
-    '한국응용언어학회 공식 홈페이지가 2026년 1월부터 새롭게 구축되어 운영되고 있습니다. 학술대회·워크숍 공지, 학술지 논문 검색(KISS 연동), 온라인 논문투고시스템(JOSS), CAS 인증 신청까지 한곳에서 편리하게 이용하실 수 있습니다.',
+    '한국응용언어학회 공식 홈페이지가 2026년 1월부터 새롭게 구축되어 운영되고 있습니다. 학술대회·워크숍 공지, 학술지 홈페이지 및 논문 검색(KISS 연동), 온라인 논문투고시스템(JOSS), CAS 인증 신청까지 한곳에서 편리하게 이용하실 수 있습니다.',
   links: [
     { label: 'ALAK 공식 홈페이지', url: 'https://alak.or.kr' },
     { label: '온라인 논문투고시스템 (JOSS)', url: 'https://alak.joss.co.kr' },
+    { label: 'ALAK 학술지 홈페이지', url: 'http://journal.alak.or.kr' },
     {
       label: '학술지 논문 검색 (KISS)',
       url: 'https://journal.kstudy.com/service-journal/list.asp?code=Y2xpZW50S2V5JTNEMTE0MSUyNlBkZk9LJTNEVHJ1ZSUyNnNvcnRUeXBlJTNEMCUyNmxhbmdUeXBlJTNES09SJTI2ZGVmYXVsdFB1YmtleSUzRA==',
@@ -447,7 +456,7 @@ export const NEW_HOMEPAGE_NOTICE = {
 };
 
 export const SPONSORSHIP_NOTE =
-  'ALAK 후원은 연간 후원, 학술대회 후원, 워크숍 후원 등 다양한 형태로 이루어지며, 구체적인 후원 방법 및 조건은 회장단과 협의해 주시기 바랍니다.';
+  'ALAK 후원은 연간 후원, 학술대회 후원, 워크숍 후원 등 다양한 형태로 이루어지며, 구체적인 후원 방법 및 조건은 회장단과 협의해 주시기 바랍니다';
 
 export const CONTACT_LIST = [
   { role: '학회 대표 · CAS · 워크숍 문의', email: 'alaksecretary@gmail.com' },
