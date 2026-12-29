@@ -154,7 +154,7 @@ export const SPONSORS_2026: OrganizationItem[] = [
   {
     name: '아이스크림미디어',
     logoUrl: 'https://alak.or.kr/images/main/rel-logo5.svg',
-    url: 'https://www.i-screammedia.com/index.do',
+    url: 'https://text.i-scream.co.kr',
   },
   {
     name: '천재교육',

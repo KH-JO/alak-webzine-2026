@@ -875,7 +875,7 @@ export function PageWorkshopsSplit({
             04 · WORKSHOP SERIES ({part === 1 ? '1–3차' : '4–6차'})
           </p>
           <h2 className="font-serif text-[1.35em] font-bold text-alak-navy mt-0.5">
-            2026 연구방법론 온라인 워크숍 {part === 1 ? '(상)' : '(하)'}
+            2026 연구방법론 온라인 워크숍 ({part === 1 ? '1' : '2'})
           </h2>
         </div>
         <button
