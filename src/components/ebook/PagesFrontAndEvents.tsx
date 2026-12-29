@@ -7,7 +7,9 @@ import {
   WORKSHOPS_2026_OVERVIEW,
 } from '../../data/events2026';
 import {
+  COVER_FOCUS_ITEMS,
   ISSUE_META,
+  NAV_ITEMS,
   PRESIDENT_ELECT_NOTICE,
   PRESIDENT_GREETING,
   YEAR_HIGHLIGHTS,
@@ -21,68 +23,12 @@ export interface BookTocEntry {
   targetPage: number; // 1-based page number (1..20)
 }
 
-export const BOOK_TOC_ENTRIES: BookTocEntry[] = [
-  {
-    chapter: '01',
-    title: '회장 인사말',
-    teaser: '제20대 안경자 회장 이임 인터뷰 · 제21대 신정아 회장 선출',
-    targetPage: 3,
-  },
-  {
-    chapter: '02',
-    title: '2026 ALAK 국제학술대회',
-    teaser: '기조·특별강연 · 사전 워크숍 · 현장 화보 · 사진모음 동영상 3편',
-    targetPage: 5,
-  },
-  {
-    chapter: '03',
-    title: '2026 ALAK Bridge Talk',
-    teaser: '신진연구자 멘토링 포럼 및 생성형 AI 연구윤리 가이드',
-    targetPage: 8,
-  },
-  {
-    chapter: '04',
-    title: '2026 연구방법론 워크숍',
-    teaser: '공식 전체 포스터 및 1–6차 온라인 워크숍 기록',
-    targetPage: 9,
-  },
-  {
-    chapter: '05',
-    title: '학술지 『응용언어학』 제42권',
-    teaser: '1–3호 17편 수록 · 4호 11편 발간 예정 · 투고 규정 안내',
-    targetPage: 11,
-  },
-  {
-    chapter: '06',
-    title: 'ALAK CAS 인증 안내',
-    teaser: '교육콘텐츠·평가·소프트웨어 공식 제품인증 안내 및 기준',
-    targetPage: 13,
-  },
-  {
-    chapter: '07',
-    title: '회원 소식',
-    teaser: '회원 신간 2권 · 2026 신입회원 133명 · 회원가입 안내',
-    targetPage: 14,
-  },
-  {
-    chapter: '08',
-    title: '제20대 임원진 명단',
-    teaser: '회장단 및 9개 분과별 임원진',
-    targetPage: 17,
-  },
-  {
-    chapter: '09',
-    title: '해외 자매학회 교류 현황·국내외 자매학회·후원기관',
-    teaser: 'Thai TESOL·CELEA·JACET 초청 교류 및 39개 기관 로고',
-    targetPage: 18,
-  },
-  {
-    chapter: '10',
-    title: 'ALAK 신규 홈페이지 운영 안내',
-    teaser: '공식 홈페이지 · 온라인 논문투고시스템(JOSS) · 학술지 홈페이지',
-    targetPage: 21,
-  },
-];
+export const BOOK_TOC_ENTRIES: BookTocEntry[] = NAV_ITEMS.map((item) => ({
+  chapter: item.chapter,
+  title: item.label,
+  teaser: item.teaser,
+  targetPage: item.targetPage,
+}));
 
 /* ================= P.01 FRONT COVER (ENLARGED MASTHEAD + TRIMMED FULL-BLEED PHOTO) ================= */
 export function Page01FrontCover({
@@ -164,38 +110,14 @@ export function Page01FrontCover({
 
           <div className="bg-[#f5f4ef] border-l-4 border-l-alak-navy border border-stone-200/90 px-3.5 py-2 space-y-1">
             <dl className="space-y-1 text-[10.8px] sm:text-[11.2px] leading-snug">
-              <div className="flex items-baseline gap-2.5">
-                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                  회장단
-                </dt>
-                <dd className="text-stone-700 truncate">
-                  제20대 안경자 회장 인사말 · 제21대 신정아 회장 선출
-                </dd>
-              </div>
-              <div className="flex items-baseline gap-2.5">
-                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                  학술 행사
-                </dt>
-                <dd className="text-stone-700 truncate">
-                  국제학술대회 · 에이전틱 AI 사전 워크숍 · 연구방법론 워크숍 6회 · Bridge Talk
-                </dd>
-              </div>
-              <div className="flex items-baseline gap-2.5">
-                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                  학술지 · 인증
-                </dt>
-                <dd className="text-stone-700 truncate">
-                  『응용언어학』 제42권 발간 · CAS 제품인증 · 신규 홈페이지 운영
-                </dd>
-              </div>
-              <div className="flex items-baseline gap-2.5">
-                <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
-                  회원 · 교류
-                </dt>
-                <dd className="text-stone-700 truncate">
-                  회원 신간 2권 · 해외 자매학회 교류 · 신입회원 133명
-                </dd>
-              </div>
+              {COVER_FOCUS_ITEMS.map((item) => (
+                <div key={item.label} className="flex items-baseline gap-2.5">
+                  <dt className="font-bold text-alak-navy whitespace-nowrap w-20 shrink-0">
+                    {item.label}
+                  </dt>
+                  <dd className="text-stone-700 truncate">{item.text}</dd>
+                </div>
+              ))}
             </dl>
           </div>
         </div>
@@ -660,11 +582,11 @@ export function Page07ConferenceMedia({
           rel="noopener noreferrer"
           className="text-[0.74em] font-bold text-alak-purple hover:underline inline-flex items-center gap-1 shrink-0"
         >
-          전체 22장 보기 <ExternalLink className="w-3 h-3" />
+          전체 21장 보기 <ExternalLink className="w-3 h-3" />
         </a>
       </div>
 
-      {/* 4-Frame Photo Essay */}
+      {/* 4-Frame Photo Essay (Lightweight thumbs, full-res Lightbox) */}
       <div className="grid grid-cols-2 gap-2">
         {CONFERENCE_2026.galleryImages.map((photo, idx) => (
           <figure key={idx} className="space-y-0.5">
@@ -682,7 +604,7 @@ export function Page07ConferenceMedia({
               className="group block w-full h-[84px] overflow-hidden border border-stone-300 bg-stone-200"
             >
               <img
-                src={photo.url}
+                src={photo.thumbUrl}
                 alt={photo.caption}
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -714,19 +636,19 @@ export function Page07ConferenceMedia({
                 onOpenLightbox({
                   url: vid.videoUrl,
                   mediaType: 'video',
-                  posterUrl: vid.posterUrl,
+                  posterUrl: vid.posterThumbUrl,
                   title: `2026 ALAK ${vid.title}`,
                   caption: vid.subtitle,
-                  linkUrl: CONFERENCE_2026.links.galleryPost,
-                  linkLabel: '공식 갤러리 보기',
+                  linkUrl: vid.galleryUrl,
+                  linkLabel: vid.galleryLabel,
                 })
               }
               className="group text-left bg-white border border-stone-300 hover:border-alak-purple overflow-hidden transition-colors shadow-sm"
             >
               <div className="relative h-[66px] w-full bg-alak-navy overflow-hidden">
                 <img
-                  src={vid.posterUrl}
-                  alt={vid.title}
+                  src={vid.posterThumbUrl}
+                  alt={`2026 ALAK ${vid.title} 대표 장면`}
                   loading="lazy"
                   className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
                 />
@@ -768,7 +690,7 @@ export function Page07ConferenceMedia({
           className="w-16 h-12 shrink-0 overflow-hidden border border-stone-300 bg-white group"
         >
           <img
-            src="./images/program-book-poster.png"
+            src="./images/thumbs/program-book-poster-thumb.jpg"
             alt="2026 ALAK 공식 프로그램북 포스터"
             loading="lazy"
             className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform"
@@ -832,7 +754,7 @@ export function Page07BridgeTalk({
             className="group relative block w-full bg-white p-1 border border-stone-300"
           >
             <img
-              src={BRIDGE_TALK_2026.posterUrl}
+              src={BRIDGE_TALK_2026.posterThumbUrl}
               alt="2026 ALAK Bridge Talk 포스터"
               loading="lazy"
               className="w-full max-h-36 object-contain"
@@ -888,7 +810,7 @@ export function Page07BridgeTalk({
               onClick={() =>
                 onOpenLightbox({
                   url: photo.url,
-                  title: `2026 ALAK Bridge Talk 발표 현장 (${idx + 1}/4)`,
+                  title: photo.caption,
                   caption: `${BRIDGE_TALK_2026.date} · ${BRIDGE_TALK_2026.subtitle}`,
                   linkUrl: BRIDGE_TALK_2026.detailUrl,
                   linkLabel: '행사 안내 원문',
@@ -897,7 +819,7 @@ export function Page07BridgeTalk({
               className="group aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-200"
             >
               <img
-                src={photo.url}
+                src={photo.thumbUrl}
                 alt={photo.caption}
                 loading="lazy"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"

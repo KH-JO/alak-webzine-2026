@@ -40,7 +40,7 @@ export const JOURNAL_ISSUES_2026: JournalIssue[] = [
     articles: [
       {
         title: 'The Role of Model Prompts and Feedback Seeking Behavior in ChatGPT-Assisted EFL Writing',
-        authors: 'Hyo Young An, Patricia Angelina Josephine, Mijin Lee',
+        authors: 'Hyo Young An, Patricia Angelina, Josephine Mijin Lee',
         pages: 'pp. 3–32',
         doi: '10.17154/kjal.2026.03.42.1.3',
         url: 'https://journal.kstudy.com/service-journal/view.asp?PdfOK=True&clientName=%ED%95%9C%EA%B5%AD%EC%9D%91%EC%9A%A9%EC%96%B8%EC%96%B4%ED%95%99%ED%9A%8C&sortType=0&langType=KOR&clientKey=1141&curPage=1&pageScale=10&searchType=1&totCate=&totText=&pubKey=31424&pubYear=2026&pubVN=42@1&detailKEYN=4262729',

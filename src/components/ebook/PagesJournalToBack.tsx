@@ -637,11 +637,11 @@ export function Page15NewMembersPart1() {
           : `총 ${NEW_MEMBERS_2026.length}명 중 1–68번 (가나다순 · 다음 쪽에 69–133번 계속)`}
       </p>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 border-y border-stone-200 py-3">
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-y border-stone-200 py-2.5">
         {list.map((m) => (
           <li
             key={m.id}
-            className="text-[0.78em] leading-snug truncate"
+            className="text-[0.74em] leading-tight break-words"
             title={`${m.name}(${m.affiliation})`}
           >
             <span className="font-bold text-alak-navy">{m.name}</span>
@@ -685,11 +685,11 @@ export function Page16NewMembersPart2({
         </h2>
       </div>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 border-b border-stone-200 pb-3">
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-b border-stone-200 pb-2.5">
         {list.map((m) => (
           <li
             key={m.id}
-            className="text-[0.78em] leading-snug truncate"
+            className="text-[0.74em] leading-tight break-words"
             title={`${m.name}(${m.affiliation})`}
           >
             <span className="font-bold text-alak-navy">{m.name}</span>
@@ -699,13 +699,18 @@ export function Page16NewMembersPart2({
       </ul>
 
       {/* Compact Membership & Dues Callout */}
-      <div className="bg-[#f6f4ee] border-t-2 border-t-alak-navy border border-stone-200 p-3.5 space-y-2.5">
+      <div className="bg-[#f6f4ee] border-t-2 border-t-alak-navy border border-stone-200 p-3 space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-serif font-bold text-[0.95em] text-alak-navy">
+          <h3 className="font-serif font-bold text-[0.94em] text-alak-navy">
             회원가입 및 연회비 납부 안내
           </h3>
-          <span className="text-[0.76em] text-stone-600">
-            일반 <strong>3만원</strong> · 대학원생 <strong>2만원</strong>
+          <span className="text-[0.74em] text-stone-600">
+            {MEMBERSHIP_INFO.annualFees.map((f, idx) => (
+              <span key={f.label}>
+                {idx > 0 && ' · '}
+                {f.shortLabel} <strong>{f.shortFee}</strong>
+              </span>
+            ))}
           </span>
         </div>
 
@@ -938,7 +943,7 @@ export function Page18OverseasExchanges({
                     >
                       <img
                         src={photoUrl}
-                        alt={`${ex.eventTitle} 사진 ${pIdx + 1}`}
+                        alt={ex.photoAlts?.[pIdx] ?? `${ex.eventTitle} 현장 사진`}
                         loading="lazy"
                         className={`w-full h-full object-cover ${
                           isSinglePhoto
@@ -1127,7 +1132,7 @@ export function Page20Sponsors() {
               loading="lazy"
               className="h-8 w-auto max-w-full object-contain"
             />
-            <span className="text-[9.5px] text-stone-600 truncate w-full text-center font-medium">
+            <span className="text-[9.5px] leading-tight text-stone-600 w-full text-center font-medium break-keep">
               {org.name}
             </span>
           </a>

@@ -36,7 +36,7 @@ export const NATIONAL_AFFILIATES: OrganizationItem[] = [
     url: 'http://etak.or.kr/',
   },
   {
-    code: 'KoTESOL',
+    code: 'KOTESOL',
     name: '대한영어교육학회',
     subName: 'Korea TESOL',
     logoUrl: 'https://alak.or.kr/images/sub/org-kor-logo5.png?v=2',

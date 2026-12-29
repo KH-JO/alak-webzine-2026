@@ -1,4 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 interface BookPageFrameProps {
   pageNumber: number;
@@ -29,6 +30,17 @@ export function BookPageFrame({
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [fitScale, setFitScale] = useState<number>(1);
+  const [hasMoreBelow, setHasMoreBelow] = useState<boolean>(false);
+
+  const checkScrollOverflow = useCallback(() => {
+    const viewport = viewportRef.current;
+    if (!viewport || autoFit) {
+      setHasMoreBelow(false);
+      return;
+    }
+    const remaining = viewport.scrollHeight - viewport.scrollTop - viewport.clientHeight;
+    setHasMoreBelow(remaining > 18);
+  }, [autoFit]);
 
   const recalc = useCallback(() => {
     if (!autoFit) {
@@ -75,7 +87,17 @@ export function BookPageFrame({
   useLayoutEffect(() => {
     if (!autoFit) {
       setFitScale(1);
-      return;
+      checkScrollOverflow();
+      const timer = window.setTimeout(checkScrollOverflow, 200);
+      const viewport = viewportRef.current;
+      const content = contentRef.current;
+      const ro = new ResizeObserver(() => checkScrollOverflow());
+      if (viewport) ro.observe(viewport);
+      if (content) ro.observe(content);
+      return () => {
+        window.clearTimeout(timer);
+        ro.disconnect();
+      };
     }
 
     recalc();
@@ -93,7 +115,7 @@ export function BookPageFrame({
       window.clearTimeout(timer);
       ro?.disconnect();
     };
-  }, [autoFit, fontScale, pageNumber, recalc]);
+  }, [autoFit, checkScrollOverflow, fontScale, pageNumber, recalc]);
 
   const sideClass =
     side === 'left'
@@ -125,28 +147,47 @@ export function BookPageFrame({
       </div>
 
       {/* Page Body */}
-      <div
-        ref={viewportRef}
-        onLoadCapture={autoFit ? recalc : undefined}
-        className={`flex-1 min-h-0 px-6 sm:px-7 py-3.5 ${
-          autoFit ? 'overflow-hidden' : 'overflow-y-auto book-scroll'
-        }`}
-      >
+      <div className="relative flex-1 min-h-0 flex flex-col">
         <div
-          ref={contentRef}
-          style={{
-            fontSize: `${Math.round(fontScale * 100)}%`,
-            ...(isScaled
-              ? {
-                  transform: `scale(${fitScale})`,
-                  transformOrigin: 'top left',
-                  width: `${(100 / fitScale).toFixed(3)}%`,
-                }
-              : {}),
-          }}
+          ref={viewportRef}
+          onScroll={!autoFit ? checkScrollOverflow : undefined}
+          onLoadCapture={autoFit ? recalc : checkScrollOverflow}
+          className={`flex-1 min-h-0 px-6 sm:px-7 py-3.5 ${
+            autoFit ? 'overflow-hidden' : 'overflow-y-auto book-scroll'
+          }`}
         >
-          {children}
+          <div
+            ref={contentRef}
+            style={{
+              fontSize: `${Math.round(fontScale * 100)}%`,
+              ...(isScaled
+                ? {
+                    transform: `scale(${fitScale})`,
+                    transformOrigin: 'top left',
+                    width: `${(100 / fitScale).toFixed(3)}%`,
+                  }
+                : {}),
+            }}
+          >
+            {children}
+          </div>
         </div>
+
+        {/* Mobile / Scrollable More-Content Indicator */}
+        {!autoFit && hasMoreBelow && (
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#fdfcf9] via-[#fdfcf9]/90 to-transparent flex items-end justify-center pb-2 z-10">
+            <button
+              type="button"
+              onClick={() => {
+                viewportRef.current?.scrollBy({ top: 220, behavior: 'smooth' });
+              }}
+              className="pointer-events-auto inline-flex items-center gap-1 px-3 py-1 rounded-full bg-alak-navy/90 hover:bg-alak-purple text-white text-[11px] font-bold shadow-md transition-colors"
+            >
+              <span>아래로 더 보기</span>
+              <ChevronDown className="w-3.5 h-3.5 animate-bounce" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Magazine Running Footer / Folio Number */}

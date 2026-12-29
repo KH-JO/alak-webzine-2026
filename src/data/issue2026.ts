@@ -4,6 +4,7 @@ export interface NavItem {
   label: string;
   shortLabel: string;
   teaser: string;
+  targetPage: number;
 }
 
 export interface StatItem {
@@ -61,6 +62,7 @@ export interface OverseasExchange {
   secondaryUrl?: string;
   isUpcoming?: boolean;
   photos?: string[];
+  photoAlts?: string[];
 }
 
 export interface ExtraSection {
@@ -99,62 +101,105 @@ export const ISSUE_META = {
     'https://alak.or.kr/bbs/newsletter/b57dd987-2a1d-4065-bdcc-5e5514913f8d',
 };
 
+export const COVER_FOCUS_ITEMS = [
+  {
+    label: '회장단',
+    text: '제20대 안경자 회장 인사말 · 제21대 신정아 회장 선출',
+  },
+  {
+    label: '학술 행사',
+    text: '국제학술대회 · 에이전틱 AI 사전 워크숍 · 연구방법론 워크숍 6회 · Bridge Talk',
+  },
+  {
+    label: '학술지 · 인증',
+    text: '『응용언어학』 제42권 발간 · CAS 제품인증 · 신규 홈페이지 운영',
+  },
+  {
+    label: '회원 · 교류',
+    text: '회원 신간 2권 · 해외 자매학회 교류 · 신입회원 133명',
+  },
+];
+
 export const NAV_ITEMS: NavItem[] = [
   {
     id: 'greeting',
     chapter: '01',
     label: '회장 인사말',
     shortLabel: '인사말',
-    teaser: '제20대 안경자 회장이 전하는 2026년 감사와 새해 비전',
+    teaser: '제20대 안경자 회장 이임 인터뷰 · 제21대 신정아 회장 선출',
+    targetPage: 3,
   },
   {
-    id: 'events',
+    id: 'conference',
     chapter: '02',
-    label: '2026 학술 행사 특집',
-    shortLabel: '학술행사',
-    teaser: '국제학술대회 · 에이전틱 AI 사전워크숍 · Bridge Talk · 연구방법론 워크숍 1–6차',
+    label: '2026 ALAK 국제학술대회',
+    shortLabel: '학술대회',
+    teaser: '기조·특별강연 · 사전 워크숍 · 현장 화보 · 사진모음 동영상 3편',
+    targetPage: 5,
+  },
+  {
+    id: 'bridgetalk',
+    chapter: '03',
+    label: '2026 ALAK Bridge Talk',
+    shortLabel: 'Bridge Talk',
+    teaser: '신진연구자 멘토링 포럼 및 생성형 AI 연구윤리 가이드',
+    targetPage: 8,
+  },
+  {
+    id: 'workshops',
+    chapter: '04',
+    label: '2026 연구방법론 워크숍',
+    shortLabel: '워크숍',
+    teaser: '공식 전체 포스터 및 1–6차 온라인 워크숍 기록',
+    targetPage: 9,
   },
   {
     id: 'journal',
-    chapter: '03',
+    chapter: '05',
     label: '학술지 『응용언어학』 제42권',
     shortLabel: '학술지',
-    teaser: '2026년 1–3호 17편 수록 논문 색인 및 4호 발간 안내',
+    teaser: '1–3호 17편 수록 · 4호 11편 발간 예정 · 투고 규정 안내',
+    targetPage: 11,
   },
   {
     id: 'cas',
-    chapter: '04',
+    chapter: '06',
     label: 'ALAK CAS 인증 안내',
     shortLabel: 'CAS 인증',
-    teaser: '교육콘텐츠·평가·소프트웨어 공식 인증 절차 및 인증 제품 현황',
+    teaser: '교육콘텐츠·평가·소프트웨어 공식 제품인증 안내 및 기준',
+    targetPage: 13,
   },
   {
     id: 'members',
-    chapter: '05',
-    label: '회원 신간 · 학회 현장',
+    chapter: '07',
+    label: '회원 소식',
     shortLabel: '회원소식',
-    teaser: '신정아 교수 『AI 시대의 응용언어학』 · 이창봉 교수 『Decoding Korea』 · 2026 현장 화보',
-  },
-  {
-    id: 'new-members',
-    chapter: '06',
-    label: '2026 신입회원 · 가입안내',
-    shortLabel: '신입회원',
-    teaser: '국내외 133명 새 회원 명단 및 회원가입·연회비 안내',
+    teaser: '회원 신간 2권 · 2026 신입회원 133명 · 회원가입 안내',
+    targetPage: 14,
   },
   {
     id: 'board',
-    chapter: '07',
+    chapter: '08',
     label: '제20대 임원진 명단',
     shortLabel: '임원진',
-    teaser: '한국응용언어학회 제20대 회장단 및 분과별 임원진',
+    teaser: '회장단 및 분과별 임원진',
+    targetPage: 17,
   },
   {
     id: 'partners',
-    chapter: '08',
-    label: '자매학회 · 후원기관',
-    shortLabel: '협력기관',
-    teaser: '국내외 19개 자매학회 및 20개 후원·협력기관',
+    chapter: '09',
+    label: '해외 자매학회 교류 현황·국내외 자매학회·후원기관',
+    shortLabel: '자매·후원',
+    teaser: 'Thai TESOL·CELEA·JACET 초청 교류 및 39개 기관 로고',
+    targetPage: 18,
+  },
+  {
+    id: 'homepage',
+    chapter: '10',
+    label: 'ALAK 신규 홈페이지 운영 안내',
+    shortLabel: '홈페이지',
+    teaser: '공식 홈페이지 · 온라인 논문투고시스템(JOSS) · 학술지 홈페이지',
+    targetPage: 21,
   },
 ];
 
@@ -269,7 +314,7 @@ export const MEMBER_UPDATES: MemberUpdateItem[] = [
     date: '2026.09.12',
     headline: '국내외 응용언어학 연구자들과 함께한 2026 국제학술대회 현장 갤러리 공개',
     description:
-      '사전 워크숍(에이전틱 AI 활용 교수학습 및 평가)과 본 학술대회 기조강연·분과발표 현장 사진이 학회 홈페이지 갤러리에 공개되었습니다.',
+      '사전 워크숍(에이전틱 AI 활용 언어 교수·학습 및 평가)과 본 학술대회 기조강연·분과발표 현장 사진이 학회 홈페이지 갤러리에 공개되었습니다.',
     imageUrl:
       'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
     linkUrl: 'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
@@ -364,8 +409,8 @@ export const MEMBERSHIP_INFO = {
   accountNumber: '1005-403-807846',
   accountHolder: '한국응용언어학회',
   annualFees: [
-    { label: '일반 회원 (교수·연구자·교사)', fee: '연 30,000원' },
-    { label: '학생 회원 (대학원생)', fee: '연 20,000원' },
+    { label: '일반 회원 (교수·연구자·교사)', fee: '연 30,000원', shortLabel: '일반', shortFee: '3만원' },
+    { label: '학생회원(학부생·대학원생)', fee: '연 20,000원', shortLabel: '학생회원(학부생·대학원생)', shortFee: '2만원' },
   ],
   email: 'alakcfa@gmail.com',
   joinUrl: 'https://alak.or.kr/join',
@@ -397,6 +442,10 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
       './images/overseas/thai-tesol-1.jpg',
       './images/overseas/thai-tesol-2.jpg',
     ],
+    photoAlts: [
+      '2026 Thai TESOL 국제학술대회 연회장 참가자 단체 기념사진',
+      '제45회 Thailand TESOL 국제학술대회 포토월 앞에서 찍은 두 참가자의 기념사진',
+    ],
   },
   {
     id: 'celea-2026',
@@ -409,6 +458,10 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
     photos: [
       './images/overseas/celea-1.jpg',
       './images/overseas/celea-2.jpg',
+    ],
+    photoAlts: [
+      '제24회 AsiaTEFL 및 제11회 중국 ELT 국제학술대회 대형 스크린 앞에서 찍은 세 참가자의 기념사진',
+      '제24회 AsiaTEFL 및 제11회 중국 ELT 국제학술대회 야외 대형 포토월 전경',
     ],
   },
   {
@@ -424,6 +477,10 @@ export const OVERSEAS_EXCHANGES_2026: OverseasExchange[] = [
     photos: [
       './images/overseas/jacet-1.jpg',
       './images/overseas/jacet-2.jpg',
+    ],
+    photoAlts: [
+      '제65회 JACET 국제학술대회 리셉션장에서 해외 학회 참가자 8인이 함께 찍은 기념사진',
+      '제65회 JACET 국제학술대회(오사카 리쓰메이칸대학) 공식 안내 입간판',
     ],
   },
   {

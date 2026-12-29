@@ -1,4 +1,4 @@
-import { ArrowUp, ExternalLink, Mail, MapPin } from 'lucide-react';
+import { ArrowUp, ExternalLink, Mail, MapPin, ZoomIn } from 'lucide-react';
 import {
   CONTACT_LIST,
   ISSUE_META,
@@ -13,6 +13,7 @@ import {
   type OrganizationItem,
 } from '../data/organizations';
 import { ChapterHeader } from './ChapterHeader';
+import type { LightboxImage } from './LightboxModal';
 
 function LogoWallGroup({
   titleEn,
@@ -59,7 +60,7 @@ function LogoWallGroup({
                 className="max-h-full max-w-[155px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
-            <p className="text-xs font-medium text-stone-600 group-hover:text-alak-navy text-center leading-tight line-clamp-1">
+            <p className="text-xs font-medium text-stone-600 group-hover:text-alak-navy text-center leading-tight break-keep">
               {org.code ? `${org.code} · ${org.name}` : org.name}
             </p>
           </a>
@@ -69,15 +70,19 @@ function LogoWallGroup({
   );
 }
 
-export function PartnersSection() {
+export function PartnersSection({
+  onOpenLightbox,
+}: {
+  onOpenLightbox?: (img: LightboxImage) => void;
+}) {
   return (
     <section id="partners" className="py-12 sm:py-16 bg-[#f8f7f3]">
       <div className="folio-container space-y-12">
         <ChapterHeader
-          chapter="08"
-          eyebrow="AFFILIATIONS & SPONSORS"
-          title="자매학회 및 후원기관"
-          subtitle="한국응용언어학회와 함께 학문적 연대와 발전을 이끌어 주시는 국내외 자매학회 및 후원기관입니다."
+          chapter="09"
+          eyebrow="INTERNATIONAL EXCHANGE · AFFILIATIONS & SPONSORS"
+          title="해외 자매학회 교류 현황·국내외 자매학회·후원기관"
+          subtitle="2026년 해외 자매학회 초청 교류 기록과 한국응용언어학회와 함께하는 국내외 자매학회·후원기관입니다."
           rightSlot={
             <a
               href="https://alak.or.kr/about/affiliations_sponsors"
@@ -135,16 +140,34 @@ export function PartnersSection() {
                   </p>
                 )}
                 {ex.photos && ex.photos.length > 0 && (
-                  <div className="grid grid-cols-3 gap-2 pt-2">
-                    {ex.photos.map((photoUrl, pIdx) => (
-                      <img
-                        key={pIdx}
-                        src={photoUrl}
-                        alt={`${ex.eventTitle} 사진 ${pIdx + 1}`}
-                        loading="lazy"
-                        className="w-full aspect-[4/3] object-cover border border-stone-200"
-                      />
-                    ))}
+                  <div className="grid grid-cols-2 gap-2.5 pt-2">
+                    {ex.photos.map((photoUrl, pIdx) => {
+                      const altText =
+                        ex.photoAlts?.[pIdx] ?? `${ex.eventTitle} 현장 사진`;
+                      return (
+                        <button
+                          key={pIdx}
+                          type="button"
+                          onClick={() =>
+                            onOpenLightbox?.({
+                              url: photoUrl,
+                              title: `${ex.eventTitle} — ${ex.delegate}`,
+                              caption: `${ex.date} · ${ex.venue}`,
+                              linkUrl: ex.url,
+                              linkLabel: ex.organization,
+                            })
+                          }
+                          className="group relative overflow-hidden border border-stone-200 bg-stone-100"
+                        >
+                          <img
+                            src={photoUrl}
+                            alt={altText}
+                            loading="lazy"
+                            className="w-full aspect-[4/3] object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </article>
@@ -185,64 +208,119 @@ export function PartnersSection() {
           </a>
           ).
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <div className="bg-white border-t-4 border-t-alak-emerald border border-stone-200 p-6 sm:p-8 space-y-5">
-          <div className="space-y-2">
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-alak-emerald-dark">
-              {NEW_HOMEPAGE_NOTICE.eyebrow}
-            </p>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-alak-navy">
-              {NEW_HOMEPAGE_NOTICE.title}
-            </h3>
-            <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
-              {NEW_HOMEPAGE_NOTICE.description}
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-5">
+/* ================= 10. ALAK NEW HOMEPAGE & ONLINE SUBMISSION SYSTEM ================= */
+export function HomepageSection({
+  onOpenLightbox,
+}: {
+  onOpenLightbox?: (img: LightboxImage) => void;
+}) {
+  return (
+    <section id="homepage" className="py-12 sm:py-16 bg-white">
+      <div className="folio-container space-y-10">
+        <ChapterHeader
+          chapter="10"
+          eyebrow={NEW_HOMEPAGE_NOTICE.eyebrow}
+          title="ALAK 신규 홈페이지 운영 안내"
+          subtitle="공식 홈페이지 · 온라인 논문투고시스템(JOSS) · ALAK 학술지 홈페이지"
+        />
+
+        <div className="bg-[#f8f7f3] border-t-4 border-t-alak-emerald border border-stone-200 p-6 sm:p-8 space-y-6">
+          <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
+            {NEW_HOMEPAGE_NOTICE.description}
+          </p>
+          <div className="grid md:grid-cols-2 gap-6">
             <figure className="space-y-2">
-              <div className="border border-stone-300 bg-white overflow-hidden">
-                <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 text-xs font-mono text-stone-500">
-                  https://alak.or.kr
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenLightbox?.({
+                    url: './images/alak-new-homepage.jpg',
+                    title: 'ALAK 신규 공식 홈페이지 (2026년 1월 오픈)',
+                    caption: 'https://alak.or.kr · 학술행사·학술지·CAS 인증 통합 플랫폼',
+                    linkUrl: 'https://alak.or.kr',
+                    linkLabel: '홈페이지 방문하기',
+                  })
+                }
+                className="group block w-full border border-stone-300 bg-white overflow-hidden text-left"
+              >
+                <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 flex items-center justify-between text-xs font-mono text-stone-500">
+                  <span>https://alak.or.kr</span>
+                  <span className="inline-flex items-center gap-1 font-sans font-bold text-alak-purple">
+                    <ZoomIn className="w-3 h-3" />
+                    확대
+                  </span>
                 </div>
                 <img
                   src="./images/alak-new-homepage.jpg"
                   alt="2026 ALAK 공식 홈페이지 개편 화면"
                   loading="lazy"
-                  className="w-full aspect-[16/11] object-contain bg-white p-1"
+                  className="w-full aspect-[16/11] object-contain bg-white p-1 group-hover:scale-[1.02] transition-transform"
                 />
-              </div>
+              </button>
               <figcaption className="text-xs font-semibold text-alak-navy text-center">
                 ① ALAK 신규 메인 홈페이지
               </figcaption>
             </figure>
 
             <figure className="space-y-2">
-              <div className="border border-stone-300 bg-white overflow-hidden">
-                <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 text-xs font-mono text-stone-500">
-                  https://alak.joss.co.kr
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenLightbox?.({
+                    url: './images/alak-new-joss.jpg',
+                    title: 'ALAK 온라인 논문투고시스템 (JOSS)',
+                    caption: 'https://alak.joss.co.kr · 학술지 『응용언어학』 온라인 투고·심사',
+                    linkUrl: 'https://alak.joss.co.kr',
+                    linkLabel: '투고시스템 방문하기',
+                  })
+                }
+                className="group block w-full border border-stone-300 bg-white overflow-hidden text-left"
+              >
+                <div className="px-3 py-1.5 bg-stone-100 border-b border-stone-200 flex items-center justify-between text-xs font-mono text-stone-500">
+                  <span>https://alak.joss.co.kr</span>
+                  <span className="inline-flex items-center gap-1 font-sans font-bold text-alak-purple">
+                    <ZoomIn className="w-3 h-3" />
+                    확대
+                  </span>
                 </div>
                 <img
                   src="./images/alak-new-joss.jpg"
                   alt="2026 ALAK 온라인 논문투고시스템 JOSS 화면"
                   loading="lazy"
-                  className="w-full aspect-[16/11] object-contain bg-white p-1"
+                  className="w-full aspect-[16/11] object-contain bg-white p-1 group-hover:scale-[1.02] transition-transform"
                 />
-              </div>
+              </button>
               <figcaption className="text-xs font-semibold text-alak-navy text-center">
                 ② 온라인 논문투고시스템 (JOSS)
               </figcaption>
             </figure>
           </div>
-          <div className="flex flex-wrap gap-5 pt-1 text-sm font-bold">
+
+          <div className="grid sm:grid-cols-2 gap-3 pt-2">
             {NEW_HOMEPAGE_NOTICE.links.map((item) => (
               <a
                 key={item.label}
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-alak-navy hover:text-alak-purple underline underline-offset-4"
+                className="group bg-white border border-stone-200 hover:border-alak-purple px-4 py-3 flex items-center justify-between gap-2 transition-colors"
               >
-                {item.label} <ExternalLink className="w-3.5 h-3.5" />
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-alak-navy group-hover:text-alak-purple">
+                    {item.label}
+                  </p>
+                  <p className="text-xs text-stone-500 truncate">
+                    {item.url.startsWith('https://journal.kstudy.com')
+                      ? 'journal.kstudy.com (KISS)'
+                      : item.url}
+                  </p>
+                </div>
+                <ExternalLink className="w-4 h-4 text-alak-purple shrink-0" />
               </a>
             ))}
           </div>

@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { MEMBERSHIP_INFO } from '../data/issue2026';
 import { NEW_MEMBERS_2026 } from '../data/newMembers2026';
-import { ChapterHeader } from './ChapterHeader';
 
 interface NewMembersSectionProps {
   onNotify: (msg: string) => void;
@@ -54,34 +53,39 @@ export function NewMembersSection({ onNotify }: NewMembersSectionProps) {
   return (
     <section id="new-members" className="py-12 sm:py-16 bg-[#f8f7f3]">
       <div className="folio-container space-y-12">
-        <ChapterHeader
-          chapter="06"
-          eyebrow="WELCOME NEW MEMBERS"
-          title="2026 ALAK 신입회원 소개"
-          subtitle={`2026년 한국응용언어학회에 새로 합류한 ${NEW_MEMBERS_2026.length}명의 회원을 진심으로 환영합니다.`}
-          rightSlot={
-            <div className="relative w-64 sm:w-72">
-              <Search className="w-4 h-4 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="이름·소속 검색 (예: 서울교대)"
-                className="w-full pl-6 pr-6 py-1.5 bg-transparent border-b border-stone-400 text-sm focus:outline-none focus:border-alak-purple"
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400 hover:text-alak-navy"
-                  aria-label="검색어 지우기"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          }
-        />
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-300">
+          <div>
+            <p className="text-xs font-bold tracking-[0.16em] uppercase text-alak-purple">
+              07 · WELCOME NEW MEMBERS
+            </p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-alak-navy mt-1">
+              2026 ALAK 신입회원 소개 ({NEW_MEMBERS_2026.length}명)
+            </h3>
+            <p className="text-sm sm:text-base text-stone-600 mt-1">
+              2026년 한국응용언어학회에 새로 합류한 {NEW_MEMBERS_2026.length}명의 회원을 진심으로 환영합니다.
+            </p>
+          </div>
+          <div className="relative w-64 sm:w-72">
+            <Search className="w-4 h-4 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="이름·소속 검색 (예: 서울교대)"
+              className="w-full pl-6 pr-6 py-1.5 bg-transparent border-b border-stone-400 text-sm focus:outline-none focus:border-alak-purple"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400 hover:text-alak-navy"
+                aria-label="검색어 지우기"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
 
         {/* Clean Borderless Print-Magazine Typographic Roster */}
         <div className="space-y-6">

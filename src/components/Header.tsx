@@ -48,35 +48,35 @@ export function Header({
         />
       </div>
 
-      <div className="folio-container">
-        <div className="flex items-center justify-between h-16 gap-3">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
+        <div className="flex items-center justify-between h-16 gap-2">
           {/* Editorial Folio Brand Mark */}
           <button
             type="button"
             onClick={() => handleNavClick('cover')}
-            className="flex items-center gap-2.5 shrink-0 text-left"
+            className="flex items-center gap-2 shrink-0 text-left"
           >
             <img
               src={ISSUE_META.logoUrl}
               alt="ALAK"
-              className="h-7 w-auto object-contain"
+              className="h-6 sm:h-7 w-auto object-contain"
             />
-            <span className="hidden sm:inline-flex items-baseline gap-1.5 pl-2.5 border-l border-stone-300">
-              <span className="font-sans font-bold text-sm text-alak-navy tracking-tight whitespace-nowrap">
+            <span className="hidden sm:inline-flex items-baseline gap-1 pl-2 border-l border-stone-300">
+              <span className="font-sans font-bold text-xs 2xl:text-sm text-alak-navy tracking-tight whitespace-nowrap">
                 2026 ALAK NEWS LETTER
               </span>
             </span>
           </button>
 
-          {/* Desktop Page Navigation */}
+          {/* Desktop Page Navigation (10 Chapters — Compact fit at 1440px) */}
           <nav
-            className="hidden xl:flex items-center gap-3.5 2xl:gap-5"
+            className="hidden xl:flex items-center gap-2 2xl:gap-3 min-w-0"
             aria-label="웹진 페이지 이동"
           >
             <button
               type="button"
               onClick={() => handleNavClick('cover')}
-              className={`relative py-5 text-[13px] whitespace-nowrap shrink-0 transition-colors ${
+              className={`relative py-5 text-[12px] 2xl:text-[12.5px] whitespace-nowrap shrink-0 transition-colors ${
                 activePage === 'cover'
                   ? 'text-alak-navy font-bold'
                   : 'text-stone-500 hover:text-alak-navy font-medium'
@@ -95,14 +95,14 @@ export function Header({
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative py-5 text-[13px] whitespace-nowrap shrink-0 transition-colors flex items-baseline gap-1 ${
+                  className={`relative py-5 text-[12px] 2xl:text-[12.5px] whitespace-nowrap shrink-0 transition-colors flex items-baseline gap-0.5 ${
                     isActive
                       ? 'text-alak-navy font-bold'
                       : 'text-stone-500 hover:text-alak-navy font-medium'
                   }`}
                 >
                   <span
-                    className={`font-display text-xs ${
+                    className={`font-display text-[11px] ${
                       isActive
                         ? 'text-alak-purple font-semibold'
                         : 'text-stone-400'
@@ -120,11 +120,11 @@ export function Header({
           </nav>
 
           {/* Right Utility Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={onSwitchToEbookMode}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 border border-alak-purple bg-alak-purple-soft text-alak-purple hover:bg-alak-purple hover:text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 border border-alak-purple bg-alak-purple-soft text-alak-purple hover:bg-alak-purple hover:text-white text-xs font-bold transition-colors whitespace-nowrap shrink-0"
               title="책 넘김 이북 모드로 전환"
             >
               <BookOpen className="w-3.5 h-3.5" />
@@ -140,11 +140,12 @@ export function Header({
               <button
                 type="button"
                 onClick={() => setArchiveOpen((v) => !v)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs sm:text-[13px] font-semibold text-alak-navy hover:text-alak-purple transition-colors"
+                className="inline-flex items-center gap-0.5 px-1.5 py-1.5 text-xs font-semibold text-alak-navy hover:text-alak-purple transition-colors"
+                title="지난 호 보기"
               >
                 <Archive className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">2026.12</span>
-                <ChevronDown className="w-3.5 h-3.5" />
+                <span className="hidden 2xl:inline">2026.12</span>
+                <ChevronDown className="w-3 h-3" />
               </button>
 
               {archiveOpen && (
@@ -208,7 +209,7 @@ export function Header({
             <button
               type="button"
               onClick={() => window.print()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-[13px] font-semibold border border-alak-navy text-alak-navy hover:bg-alak-navy hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold border border-alak-navy text-alak-navy hover:bg-alak-navy hover:text-white transition-colors whitespace-nowrap shrink-0"
               title="전체 호 PDF 저장 / 인쇄"
             >
               <Printer className="w-3.5 h-3.5" />

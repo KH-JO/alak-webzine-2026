@@ -5,6 +5,9 @@ export interface ConferenceVideo {
   subtitle: string;
   videoUrl: string;
   posterUrl: string;
+  posterThumbUrl: string;
+  galleryUrl: string;
+  galleryLabel: string;
 }
 
 export interface ConferenceSpeaker {
@@ -41,7 +44,7 @@ export const CONFERENCE_2026 = {
   preWorkshop: {
     date: '2026년 9월 11일(금) 13:00–17:00',
     venue: '서울교육대학교 에듀웰센터 101호',
-    theme: '에이전틱 AI 활용 교수학습 및 평가',
+    theme: '에이전틱 AI 활용 언어 교수·학습 및 평가',
     sessions: [
       {
         time: '13:00–15:00',
@@ -79,7 +82,7 @@ export const CONFERENCE_2026 = {
       topic: 'Reframing English as a Lingua Franca in Asia: A Cognitive-Semantic Analysis of ON among Korean and Japanese Learners of English',
     },
     {
-      name: 'Hayati Nur',
+      name: 'Nur Hayati',
       affiliation: 'Universitas Negeri Malang, TEFLIN',
       topic: 'Constructing Reflective Practitioner Identity during Teaching Internships: A Sociocultural Study of Pre-Service English Teachers in the Age of AI',
     },
@@ -104,10 +107,13 @@ export const CONFERENCE_2026 = {
       id: 'video-preworkshop',
       badge: 'VIDEO 01',
       title: '사전 워크숍 사진모음',
-      subtitle: '2026.09.11 · 에이전틱 AI 활용 교수학습·평가',
+      subtitle: '2026.09.11 · 에이전틱 AI 활용 언어 교수·학습 및 평가',
       videoUrl: './videos/alak-2026-1-preworkshop.mp4',
       posterUrl:
         'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9iVvGjFVvo3trpfUkEtAK2uXS3QY2FLsb4QKk7uE.jpg',
+      posterThumbUrl: './images/thumbs/prews-thumb.jpg',
+      galleryUrl: 'https://alak.or.kr/bbs/gallery/89a206bd-7578-46ce-a851-60f114b7bf6e',
+      galleryLabel: 'Pre-Conference Workshop 갤러리',
     },
     {
       id: 'video-grandhall',
@@ -117,6 +123,9 @@ export const CONFERENCE_2026 = {
       videoUrl: './videos/alak-2026-2-grandhall.mp4',
       posterUrl:
         'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
+      posterThumbUrl: './images/thumbs/fig1-thumb.jpg',
+      galleryUrl: 'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
+      galleryLabel: '공식 갤러리 보기',
     },
     {
       id: 'video-sessions',
@@ -126,6 +135,9 @@ export const CONFERENCE_2026 = {
       videoUrl: './videos/alak-2026-3-sessions.mp4',
       posterUrl:
         'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/5r2lOlm2Z5qDT83NKayymAC3O1R7efRplUkdXTSo.jpg',
+      posterThumbUrl: './images/thumbs/fig4-thumb.jpg',
+      galleryUrl: 'https://alak.or.kr/bbs/gallery/699dc0ea-f2c2-4c19-94c9-a7584343eb7b',
+      galleryLabel: 'Concurrent Sessions 갤러리',
     },
   ] as ConferenceVideo[],
   posterUrl:
@@ -135,18 +147,22 @@ export const CONFERENCE_2026 = {
   galleryImages: [
     {
       url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/9h2l6JN6eRUegdNYrkF9guzLoRlLoKQK8xw97RrH.jpg',
-      caption: '사향융합체육관 그랜드홀 기조강연 전체 현장',
+      thumbUrl: './images/thumbs/fig1-thumb.jpg',
+      caption: '개회식 축사(서울교대 총장)',
     },
     {
       url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/TZHG8UEqF1t0l6Ple8BfW0Zfyxl2UDhxdQRgoMPg.jpg',
-      caption: '안경자 회장 개회사 (Welcoming Address)',
+      thumbUrl: './images/thumbs/fig2-thumb.jpg',
+      caption: '안경자 회장 환영사 (Welcoming Address)',
     },
     {
       url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/XB8MzjCUPzC2skrn2Ooi08aUOss29jDYLYtIMVyv.jpg',
+      thumbUrl: './images/thumbs/fig3-thumb.jpg',
       caption: '기조강연 세션 — Translanguaging in the Age of AI',
     },
     {
       url: 'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/5r2lOlm2Z5qDT83NKayymAC3O1R7efRplUkdXTSo.jpg',
+      thumbUrl: './images/thumbs/fig4-thumb.jpg',
       caption: '사향융합체육관 그랜드홀 학술대회 참가자 현장',
     },
   ],
@@ -156,6 +172,8 @@ export const CONFERENCE_2026 = {
     programBook: 'https://sites.google.com/view/2026alak/home/program',
     programPost: 'https://alak.or.kr/bbs/conference/2df1b20a-902c-4747-9d8a-d5f3271341a3',
     galleryPost: 'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
+    preWorkshopGalleryPost: 'https://alak.or.kr/bbs/gallery/89a206bd-7578-46ce-a851-60f114b7bf6e',
+    concurrentGalleryPost: 'https://alak.or.kr/bbs/gallery/699dc0ea-f2c2-4c19-94c9-a7584343eb7b',
     acknowledgmentPost: 'https://alak.or.kr/bbs/conference/4fa1d27f-39fd-40f5-b3e5-05cbeb253d1a',
   },
 };
@@ -170,23 +188,28 @@ export const BRIDGE_TALK_2026 = {
     '최근 박사학위를 취득한 신진연구자들이 멘토 교수와 함께 최신 연구 경향과 방법론을 공유하며 학문 후속 세대와 소통한 새해 첫 특별 학술 행사입니다.',
   posterUrl:
     'https://kiweb-society.s3.ap-northeast-2.amazonaws.com/builder_8179/editor/N7HydUlaIjeltXG8wQS00z394cp1PJAEX6YjNVAH.png',
+  posterThumbUrl: './images/thumbs/bt-poster-thumb.jpg',
   detailUrl: 'https://alak.or.kr/bbs/news/c04353c1-5325-4988-8d2a-09ae1fe2f4f4',
   photos: [
     {
       url: './images/bridgetalk/bt-1.png',
-      caption: '2026 ALAK Bridge Talk 발표 현장 1',
+      thumbUrl: './images/thumbs/bt-1-thumb.jpg',
+      caption: '2026 ALAK Bridge Talk 줌(Zoom) 온라인 참가자 전체 화면과 채팅 질의응답 장면',
     },
     {
       url: './images/bridgetalk/bt-2.png',
-      caption: '2026 ALAK Bridge Talk 발표 현장 2',
+      thumbUrl: './images/thumbs/bt-2-thumb.jpg',
+      caption: '2026 ALAK Bridge Talk 줌 발표 화면: 학습자 참여의 네 가지 차원(Four Dimensions of Engagement) 슬라이드',
     },
     {
       url: './images/bridgetalk/bt-3.png',
-      caption: '2026 ALAK Bridge Talk 발표 현장 3',
+      thumbUrl: './images/thumbs/bt-3-thumb.jpg',
+      caption: '2026 ALAK Bridge Talk 줌 발표 화면: 다차원 분석(Multidimensional Analysis) 언어 특성 표 슬라이드',
     },
     {
       url: './images/bridgetalk/bt-4.png',
-      caption: '2026 ALAK Bridge Talk 발표 현장 4',
+      thumbUrl: './images/thumbs/bt-4-thumb.jpg',
+      caption: '2026 ALAK Bridge Talk 줌 발표 화면: 교사 웰빙 및 경력 단계별 지원 연구 결과 요약 슬라이드',
     },
   ],
   sessions: [

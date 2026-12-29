@@ -1,9 +1,5 @@
-import { ExternalLink, PlusCircle, ZoomIn } from 'lucide-react';
-import {
-  FEATURED_MEMBER_BOOKS,
-  ISSUE_META,
-  MEMBER_UPDATES,
-} from '../data/issue2026';
+import { ExternalLink, ZoomIn } from 'lucide-react';
+import { FEATURED_MEMBER_BOOKS } from '../data/issue2026';
 import { ChapterHeader } from './ChapterHeader';
 import type { LightboxImage } from './LightboxModal';
 
@@ -14,12 +10,12 @@ interface MembersSectionProps {
 export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
   return (
     <section id="members" className="py-12 sm:py-16 bg-white">
-      <div className="folio-container space-y-14">
+      <div className="folio-container space-y-12">
         <ChapterHeader
-          chapter="05"
-          eyebrow="BOOKS & PEOPLE"
-          title="회원 신간 · 학회 현장"
-          subtitle="2026년 회원 여러분의 저술 성과와 학술 교류 현장을 기록합니다."
+          chapter="07"
+          eyebrow="MEMBER NEWS · BOOKS & NEW MEMBERS"
+          title="회원 소식"
+          subtitle="회원 신간 2권 · 2026 신입회원 133명 소개 및 회원가입 안내"
         />
 
         {/* 1. Magazine Book Review Feature Spreads (2 Books with Real Covers) */}
@@ -104,119 +100,6 @@ export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* 2. Wide Editorial Group Portrait */}
-        <figure className="space-y-2.5">
-          <button
-            type="button"
-            onClick={() =>
-              onOpenLightbox({
-                url: ISSUE_META.groupBannerUrl,
-                title: '2026 ALAK International Conference 전체 기념사진',
-                caption: '2026.09.12 · 서울교육대학교 사향융합체육관 그랜드홀',
-                linkUrl:
-                  'https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8',
-                linkLabel: '공식 갤러리 보기',
-              })
-            }
-            className="group relative block w-full overflow-hidden border border-stone-300 bg-alak-navy focus:outline-none focus:ring-2 focus:ring-alak-purple"
-          >
-            <img
-              src={ISSUE_META.groupBannerUrl}
-              alt="2026 ALAK 국제학술대회 전체 기념사진"
-              loading="lazy"
-              className="w-full max-h-[360px] object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-            />
-            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/95 text-alak-navy text-xs font-bold shadow-sm">
-              <ZoomIn className="w-3.5 h-3.5 text-alak-purple" />
-              <span>단체사진 크게 보기</span>
-            </span>
-          </button>
-          <figcaption className="flex flex-wrap items-center justify-between gap-2 text-sm text-stone-600">
-            <span>
-              <strong className="text-alak-navy">2026 ALAK International Conference</strong>{' '}
-              참가자 전체 기념사진 (2026.09.12 · 서울교육대학교)
-            </span>
-            <a
-              href="https://alak.or.kr/bbs/gallery/7c9fe22c-d76e-4849-88fb-d327d52747f8"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-bold text-alak-purple hover:underline inline-flex items-center gap-1"
-            >
-              전체 22장 갤러리 보기 <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </figcaption>
-        </figure>
-
-        {/* 3. Member Updates & Field Notes */}
-        <div className="space-y-6">
-          <h3 className="text-sm font-bold tracking-[0.14em] uppercase text-stone-600 border-b border-stone-300 pb-2.5">
-            FIELD NOTES &amp; MEMBER UPDATES · 회원 동정 및 현장 소식
-          </h3>
-          <div className="grid md:grid-cols-3 gap-7">
-            {MEMBER_UPDATES.map((item) => (
-              <article key={item.id} className="flex flex-col space-y-3.5">
-                {item.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenLightbox({
-                        url: item.imageUrl!,
-                        title: item.name,
-                        caption: item.headline,
-                        linkUrl: item.linkUrl,
-                        linkLabel: item.linkLabel ?? '갤러리 원문 보기',
-                      })
-                    }
-                    className="group relative block w-full aspect-[16/10] overflow-hidden border border-stone-300 bg-stone-100 focus:outline-none focus:ring-2 focus:ring-alak-purple"
-                  >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.headline}
-                      loading="lazy"
-                      className={`w-full h-full object-cover ${
-                        item.imagePosition === 'top' ? 'object-top' : 'object-center'
-                      } transition-transform duration-500 group-hover:scale-105`}
-                    />
-                  </button>
-                ) : (
-                  <div className="aspect-[16/10] border border-dashed border-stone-300 bg-[#f8f7f3] flex flex-col items-center justify-center p-5 text-center">
-                    <PlusCircle className="w-7 h-7 text-alak-purple/50 mb-1.5" />
-                    <span className="text-xs font-bold text-alak-purple">
-                      {item.category}
-                    </span>
-                  </div>
-                )}
-
-                <div className="space-y-2 flex-1">
-                  <div className="flex items-center justify-between text-xs text-stone-500">
-                    <span className="font-bold text-alak-purple">
-                      {item.category} · {item.affiliation}
-                    </span>
-                    {item.date && <span>{item.date}</span>}
-                  </div>
-                  <h4 className="font-serif text-lg font-bold text-alak-navy leading-snug">
-                    {item.headline}
-                  </h4>
-                  <p className="text-sm sm:text-[15px] text-stone-600 leading-[1.75]">
-                    {item.description}
-                  </p>
-                </div>
-
-                {item.linkUrl && (
-                  <a
-                    href={item.linkUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-bold text-alak-navy hover:text-alak-purple underline underline-offset-4 w-fit"
-                  >
-                    {item.linkLabel ?? '자세히 보기'} <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

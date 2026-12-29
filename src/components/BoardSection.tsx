@@ -46,9 +46,9 @@ export function BoardSection() {
     <section id="board" className="py-12 sm:py-16 bg-white">
       <div className="folio-container space-y-8">
         <ChapterHeader
-          chapter="07"
+          chapter="08"
           eyebrow="20TH EXECUTIVE BOARD"
-          title="한국응용언어학회 제20대 임원진"
+          title="제20대 임원진 명단"
           subtitle="분과별 임원 명단 · 성명 또는 소속으로 빠르게 검색하실 수 있습니다."
           rightSlot={
             <div className="relative w-64 sm:w-72">

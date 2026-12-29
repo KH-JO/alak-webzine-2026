@@ -1,5 +1,10 @@
 import { ArrowRight, ArrowUpRight, ZoomIn } from 'lucide-react';
-import { ISSUE_META, NAV_ITEMS, YEAR_HIGHLIGHTS } from '../data/issue2026';
+import {
+  COVER_FOCUS_ITEMS,
+  ISSUE_META,
+  NAV_ITEMS,
+  YEAR_HIGHLIGHTS,
+} from '../data/issue2026';
 import type { LightboxImage } from './LightboxModal';
 
 interface HeroCoverProps {
@@ -78,12 +83,18 @@ export function HeroCover({ onNavigate, onOpenLightbox }: HeroCoverProps) {
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-alak-navy leading-snug">
                 {ISSUE_META.subtitle}
               </h2>
-              <p className="text-base sm:text-[17px] text-stone-700 leading-[1.85]">
-                새롭게 개편된 학회 홈페이지와 함께 시작한 2026년, 한국응용언어학회는
-                국제학술대회와 에이전틱 AI 사전 워크숍, 6회의 연구방법론 워크숍,
-                ALAK Bridge Talk, 그리고 학술지 『응용언어학』 제42권 발간으로
-                연구와 현장을 잇는 한 해를 완성했습니다.
-              </p>
+              <div className="bg-white border-l-4 border-l-alak-navy border border-stone-200 px-4 py-3">
+                <dl className="space-y-1.5 text-sm leading-relaxed">
+                  {COVER_FOCUS_ITEMS.map((item) => (
+                    <div key={item.label} className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3">
+                      <dt className="font-bold text-alak-navy whitespace-nowrap sm:w-24 shrink-0">
+                        {item.label}
+                      </dt>
+                      <dd className="text-stone-700">{item.text}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
               <div className="pt-2 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
@@ -95,7 +106,7 @@ export function HeroCover({ onNavigate, onOpenLightbox }: HeroCoverProps) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => onNavigate('events')}
+                  onClick={() => onNavigate('conference')}
                   className="inline-flex items-center gap-1.5 text-sm font-bold text-alak-navy hover:text-alak-purple underline underline-offset-4 no-print"
                 >
                   <span>2026 국제학술대회 특집 바로가기</span>
@@ -133,7 +144,7 @@ export function HeroCover({ onNavigate, onOpenLightbox }: HeroCoverProps) {
                         </span>
                         <ArrowUpRight className="w-4 h-4 text-stone-400 group-hover:text-alak-purple group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
                       </div>
-                      <p className="text-[13.5px] text-stone-600 leading-relaxed mt-0.5 line-clamp-1">
+                      <p className="text-[13.5px] text-stone-600 leading-relaxed mt-0.5">
                         {item.teaser}
                       </p>
                     </div>

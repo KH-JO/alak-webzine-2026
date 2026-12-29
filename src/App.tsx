@@ -3,13 +3,21 @@ import { CheckCircle2, ExternalLink } from 'lucide-react';
 import { Header } from './components/Header';
 import { HeroCover } from './components/HeroCover';
 import { GreetingSection } from './components/GreetingSection';
-import { EventsSection } from './components/EventsSection';
+import {
+  BridgeTalkSection,
+  ConferenceSection,
+  WorkshopsSection,
+} from './components/EventsSection';
 import { JournalSection } from './components/JournalSection';
 import { CasSection } from './components/CasSection';
 import { MembersSection } from './components/MembersSection';
 import { NewMembersSection } from './components/NewMembersSection';
 import { BoardSection } from './components/BoardSection';
-import { ColophonFooter, PartnersSection } from './components/PartnersAndFooter';
+import {
+  ColophonFooter,
+  HomepageSection,
+  PartnersSection,
+} from './components/PartnersAndFooter';
 import { PagePager, type PageDescriptor } from './components/PagePager';
 import { LightboxModal, type LightboxImage } from './components/LightboxModal';
 import { FlipbookViewer } from './components/ebook/FlipbookViewer';
@@ -17,8 +25,31 @@ import { EXTRA_SECTIONS, NAV_ITEMS } from './data/issue2026';
 
 type ViewMode = 'ebook' | 'reading';
 
+function ebookPageToChapter(pageNum: number): string {
+  if (pageNum <= 2) return 'cover';
+  if (pageNum <= 4) return 'greeting';
+  if (pageNum <= 7) return 'conference';
+  if (pageNum === 8) return 'bridgetalk';
+  if (pageNum <= 10) return 'workshops';
+  if (pageNum <= 12) return 'journal';
+  if (pageNum === 13) return 'cas';
+  if (pageNum <= 16) return 'members';
+  if (pageNum === 17) return 'board';
+  if (pageNum <= 20) return 'partners';
+  return 'homepage';
+}
+
+function chapterToEbookPage(chapterId: string): number {
+  if (chapterId === 'cover') return 1;
+  const found = NAV_ITEMS.find((item) => item.id === chapterId);
+  return found ? found.targetPage : 1;
+}
+
 export function App() {
   const [viewMode, setViewMode] = useState<ViewMode>('ebook');
+  const [ebookInitialPage, setEbookInitialPage] = useState<number | undefined>(
+    undefined
+  );
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -62,6 +93,8 @@ export function App() {
     const handleHashChange = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#p=')) {
+        const match = hash.match(/^#p=(\d+)$/);
+        if (match) setEbookInitialPage(Number(match[1]));
         setViewMode('ebook');
         return;
       }
@@ -111,7 +144,7 @@ export function App() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'ALAK Webzine 2026 | 한국응용언어학회 2026 소식지',
+          title: '2026 ALAK NEWS LETTER | 한국응용언어학회 2026 소식지',
           text: '2026 한국응용언어학회(ALAK) 공식 웹진 소식지를 확인해보세요.',
           url,
         });
@@ -144,8 +177,12 @@ export function App() {
         );
       case 'greeting':
         return <GreetingSection />;
-      case 'events':
-        return <EventsSection onOpenLightbox={setLightboxImage} />;
+      case 'conference':
+        return <ConferenceSection onOpenLightbox={setLightboxImage} />;
+      case 'bridgetalk':
+        return <BridgeTalkSection onOpenLightbox={setLightboxImage} />;
+      case 'workshops':
+        return <WorkshopsSection onOpenLightbox={setLightboxImage} />;
       case 'journal':
         return <JournalSection />;
       case 'cas':
@@ -154,6 +191,7 @@ export function App() {
         return (
           <>
             <MembersSection onOpenLightbox={setLightboxImage} />
+            <NewMembersSection onNotify={showToast} />
             {EXTRA_SECTIONS.map((sec) => (
               <section key={sec.id} id={sec.id} className="py-12 sm:py-16 bg-white">
                 <div className="folio-container space-y-6">
@@ -185,12 +223,12 @@ export function App() {
             ))}
           </>
         );
-      case 'new-members':
-        return <NewMembersSection onNotify={showToast} />;
       case 'board':
         return <BoardSection />;
       case 'partners':
-        return <PartnersSection />;
+        return <PartnersSection onOpenLightbox={setLightboxImage} />;
+      case 'homepage':
+        return <HomepageSection onOpenLightbox={setLightboxImage} />;
       default:
         return (
           <HeroCover
@@ -206,7 +244,14 @@ export function App() {
       {/* Mode 1 (Default): Interactive 3D Magazine E-Book Flipbook */}
       {viewMode === 'ebook' ? (
         <FlipbookViewer
-          onSwitchToReadingMode={() => {
+          initialPage={ebookInitialPage}
+          onSwitchToReadingMode={(currentPage) => {
+            const targetChapter = ebookPageToChapter(currentPage);
+            setActivePage(targetChapter);
+            const nextHash = targetChapter === 'cover' ? '#cover' : `#${targetChapter}`;
+            if (window.location.hash !== nextHash) {
+              window.history.replaceState(null, '', nextHash);
+            }
             setViewMode('reading');
             window.scrollTo({ top: 0, behavior: 'auto' });
           }}
@@ -223,7 +268,12 @@ export function App() {
             pageIndex={pageIndex}
             totalPages={pages.length}
             onNavigate={navigateTo}
-            onSwitchToEbookMode={() => setViewMode('ebook')}
+            onSwitchToEbookMode={() => {
+              const targetPage = chapterToEbookPage(activePage);
+              setEbookInitialPage(targetPage);
+              window.history.replaceState(null, '', `#p=${targetPage}`);
+              setViewMode('ebook');
+            }}
             onShare={handleShare}
           />
 
@@ -250,7 +300,13 @@ export function App() {
           <GreetingSection />
         </div>
         <div className="print-chapter-break">
-          <EventsSection onOpenLightbox={setLightboxImage} />
+          <ConferenceSection onOpenLightbox={setLightboxImage} />
+        </div>
+        <div className="print-chapter-break">
+          <BridgeTalkSection onOpenLightbox={setLightboxImage} />
+        </div>
+        <div className="print-chapter-break">
+          <WorkshopsSection onOpenLightbox={setLightboxImage} />
         </div>
         <div className="print-chapter-break">
           <JournalSection />
@@ -260,15 +316,16 @@ export function App() {
         </div>
         <div className="print-chapter-break">
           <MembersSection onOpenLightbox={setLightboxImage} />
-        </div>
-        <div className="print-chapter-break">
           <NewMembersSection onNotify={showToast} />
         </div>
         <div className="print-chapter-break">
           <BoardSection />
         </div>
         <div className="print-chapter-break">
-          <PartnersSection />
+          <PartnersSection onOpenLightbox={setLightboxImage} />
+        </div>
+        <div className="print-chapter-break">
+          <HomepageSection onOpenLightbox={setLightboxImage} />
         </div>
       </div>
 

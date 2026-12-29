@@ -40,9 +40,9 @@ export function JournalSection() {
     <section id="journal" className="py-12 sm:py-16 bg-white">
       <div className="folio-container space-y-10">
         <ChapterHeader
-          chapter="03"
+          chapter="05"
           eyebrow="ALAK JOURNAL · VOL. 42 (2026)"
-          title={`학술지 『${JOURNAL_2026_META.titleKo}』 발간 소식`}
+          title={`학술지 『${JOURNAL_2026_META.titleKo}』 제42권`}
           subtitle={`${JOURNAL_2026_META.titleEn} · ISSN ${JOURNAL_2026_META.issnPrint} (P) / ${JOURNAL_2026_META.issnOnline} (E)`}
         />
 

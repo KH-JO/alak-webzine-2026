@@ -125,7 +125,8 @@ interface FlipState {
 }
 
 interface FlipbookViewerProps {
-  onSwitchToReadingMode: () => void;
+  initialPage?: number;
+  onSwitchToReadingMode: (currentPage: number) => void;
   onOpenLightbox: (img: LightboxImage) => void;
   onNotify: (msg: string) => void;
   onShare: () => void;
@@ -133,6 +134,7 @@ interface FlipbookViewerProps {
 }
 
 export function FlipbookViewer({
+  initialPage,
   onSwitchToReadingMode,
   onOpenLightbox,
   onNotify,
@@ -145,6 +147,9 @@ export function FlipbookViewer({
       : true
   );
   const [currentPage, setCurrentPage] = useState<number>(() => {
+    if (initialPage && initialPage >= 1 && initialPage <= TOTAL_PAGES) {
+      return initialPage;
+    }
     if (typeof window === 'undefined') return 1;
     const match = window.location.hash.match(/^#p=(\d+)$/);
     if (match) {
@@ -542,7 +547,7 @@ export function FlipbookViewer({
             {/* Switch to Standard Web Reading Mode */}
             <button
               type="button"
-              onClick={onSwitchToReadingMode}
+              onClick={() => onSwitchToReadingMode(currentPage)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-stone-300 bg-white hover:border-alak-navy text-alak-navy text-xs font-bold transition-colors whitespace-nowrap"
               title="일반 웹 읽기 모드로 전환"
             >

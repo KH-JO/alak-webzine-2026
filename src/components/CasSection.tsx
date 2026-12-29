@@ -7,7 +7,7 @@ export function CasSection() {
     <section id="cas" className="py-12 sm:py-16 bg-[#f3f8fb]">
       <div className="folio-container space-y-10">
         <ChapterHeader
-          chapter="04"
+          chapter="06"
           eyebrow="CAS CERTIFICATION"
           title="ALAK CAS 인증 안내"
           subtitle={CAS_CERTIFICATION.subtitle}
@@ -37,14 +37,6 @@ export function CasSection() {
               className="inline-flex items-center gap-1 text-alak-navy hover:text-alak-blue underline underline-offset-4"
             >
               인증서 샘플 <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={CAS_CERTIFICATION.criteriaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-alak-navy hover:text-alak-blue underline underline-offset-4"
-            >
-              평가 기준 안내 <ExternalLink className="w-3.5 h-3.5" />
             </a>
             <a
               href={`mailto:${CAS_CERTIFICATION.contactEmail}`}
@@ -107,21 +99,11 @@ export function CasSection() {
           </div>
         </div>
 
-        {/* Certified Products Strip */}
+        {/* Official CAS Links Strip */}
         <div className="pt-5 border-t border-stone-300 space-y-4">
-          <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-serif text-lg font-bold text-alak-navy">
-              공식 CAS 인증 제품 현황
-            </h3>
-            <a
-              href="https://alak.or.kr/cas/certified_institutes"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-bold text-alak-blue hover:underline inline-flex items-center gap-1"
-            >
-              인증 기관 안내 <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          <h3 className="font-serif text-lg font-bold text-alak-navy">
+            CAS 인증 공식 안내 및 인증 업체 현황
+          </h3>
 
           <div className="grid sm:grid-cols-3 gap-5">
             <a
