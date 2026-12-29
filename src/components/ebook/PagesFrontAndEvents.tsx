@@ -20,7 +20,7 @@ export interface BookTocEntry {
   chapter: string;
   title: string;
   teaser: string;
-  targetPage: number; // 1-based page number (1..20)
+  targetPage: number; // 1-based page number (1..24)
 }
 
 export const BOOK_TOC_ENTRIES: BookTocEntry[] = NAV_ITEMS.map((item) => ({

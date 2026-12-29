@@ -167,7 +167,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'ALAK CAS 인증 안내',
     shortLabel: 'CAS 인증',
     teaser: '교육콘텐츠·평가·소프트웨어 공식 제품인증 안내 및 기준',
-    targetPage: 13,
+    targetPage: 15,
   },
   {
     id: 'members',
@@ -175,7 +175,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: '회원 소식',
     shortLabel: '회원소식',
     teaser: '회원 신간 2권 · 2026 신입회원 132명 · 회원가입 안내',
-    targetPage: 14,
+    targetPage: 16,
   },
   {
     id: 'board',
@@ -183,7 +183,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: '제20대 임원진 명단',
     shortLabel: '임원진',
     teaser: '회장단 및 분과별 임원진',
-    targetPage: 17,
+    targetPage: 19,
   },
   {
     id: 'partners',
@@ -191,7 +191,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: '해외 자매학회 교류 현황·국내외 자매학회·후원기관',
     shortLabel: '자매·후원',
     teaser: 'Thai TESOL·CELEA·JACET 초청 교류 및 39개 기관 로고',
-    targetPage: 18,
+    targetPage: 20,
   },
   {
     id: 'homepage',
@@ -199,7 +199,7 @@ export const NAV_ITEMS: NavItem[] = [
     label: 'ALAK 신규 홈페이지 운영 안내',
     shortLabel: '홈페이지',
     teaser: '공식 홈페이지 · 온라인 논문투고시스템(JOSS) · 학술지 홈페이지',
-    targetPage: 21,
+    targetPage: 23,
   },
 ];
 

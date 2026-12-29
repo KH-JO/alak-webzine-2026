@@ -31,11 +31,11 @@ function ebookPageToChapter(pageNum: number): string {
   if (pageNum <= 7) return 'conference';
   if (pageNum === 8) return 'bridgetalk';
   if (pageNum <= 10) return 'workshops';
-  if (pageNum <= 12) return 'journal';
-  if (pageNum === 13) return 'cas';
-  if (pageNum <= 16) return 'members';
-  if (pageNum === 17) return 'board';
-  if (pageNum <= 20) return 'partners';
+  if (pageNum <= 14) return 'journal';
+  if (pageNum === 15) return 'cas';
+  if (pageNum <= 18) return 'members';
+  if (pageNum === 19) return 'board';
+  if (pageNum <= 22) return 'partners';
   return 'homepage';
 }
 

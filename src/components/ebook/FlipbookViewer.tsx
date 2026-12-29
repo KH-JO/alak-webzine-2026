@@ -31,8 +31,10 @@ import {
   PageWorkshopsSplit,
 } from './PagesFrontAndEvents';
 import {
-  Page10JournalPart1,
-  Page11JournalPart2,
+  Page11JournalIntro,
+  Page12JournalNo1And2,
+  Page13JournalNo3,
+  Page14JournalNo4,
   Page12Cas,
   Page13MemberBook,
   Page15NewMembersPart1,
@@ -45,8 +47,8 @@ import {
   Page22BackCover,
 } from './PagesJournalToBack';
 
-const TOTAL_PAGES = 22;
-const TOTAL_SPREADS = 12; // 0: Cover(1), 1: (2-3), ..., 10: (20-21), 11: BackCover(22)
+const TOTAL_PAGES = 24;
+const TOTAL_SPREADS = 13; // 0: Cover(1), 1: (2-3), ..., 11: (22-23), 12: BackCover(24)
 
 // Step 0 = "한눈에 맞춤" (autoFit=true, zero scroll!), Steps 1..2 = enlarged scrollable reading
 const ZOOM_MODES = [
@@ -90,28 +92,32 @@ function getPageMeta(page: number): { title: string; tint?: 'ivory' | 'sky' } {
     case 10:
       return { title: '04 연구방법론 워크숍 (4–6차)' };
     case 11:
-      return { title: '05 학술지 『응용언어학』 (안내 · 1호)' };
+      return { title: '05 학술지 『응용언어학』 (안내 · 검색)' };
     case 12:
-      return { title: '05 학술지 『응용언어학』 (2–4호)' };
+      return { title: '05 학술지 『응용언어학』 (42권 1–2호)' };
     case 13:
-      return { title: '06 ALAK CAS 인증 안내', tint: 'sky' };
+      return { title: '05 학술지 『응용언어학』 (42권 3호)' };
     case 14:
-      return { title: '07 회원 소식 · 신간 소개' };
+      return { title: '05 학술지 『응용언어학』 (42권 4호)' };
     case 15:
-      return { title: '07 회원 소식 · 신입회원 (1)' };
+      return { title: '06 ALAK CAS 인증 안내', tint: 'sky' };
     case 16:
-      return { title: '07 회원 소식 · 신입회원 (2) · 가입안내' };
+      return { title: '07 회원 소식 · 신간 소개' };
     case 17:
-      return { title: '08 제20대 임원진 명단' };
+      return { title: '07 회원 소식 · 신입회원 (1)' };
     case 18:
-      return { title: '09 해외 자매학회 교류 현황' };
+      return { title: '07 회원 소식 · 신입회원 (2) · 가입안내' };
     case 19:
-      return { title: '09 국내외 자매학회' };
+      return { title: '08 제20대 임원진 명단' };
     case 20:
-      return { title: '09 후원 및 협력기관' };
+      return { title: '09 해외 자매학회 교류 현황' };
     case 21:
-      return { title: '10 ALAK 신규 홈페이지 운영 안내' };
+      return { title: '09 국내외 자매학회' };
     case 22:
+      return { title: '09 후원 및 협력기관' };
+    case 23:
+      return { title: '10 ALAK 신규 홈페이지 운영 안내' };
+    case 24:
       return { title: '뒤표지 · Contact Us' };
     default:
       return { title: '2026 ALAK NEWS LETTER' };
@@ -356,36 +362,42 @@ export function FlipbookViewer({
         content = <PageWorkshopsSplit part={2} onOpenLightbox={onOpenLightbox} />;
         break;
       case 11:
-        content = <Page10JournalPart1 />;
+        content = <Page11JournalIntro onJumpToPage={goToPage} />;
         break;
       case 12:
-        content = <Page11JournalPart2 />;
+        content = <Page12JournalNo1And2 />;
         break;
       case 13:
-        content = <Page12Cas />;
+        content = <Page13JournalNo3 />;
         break;
       case 14:
-        content = <Page13MemberBook onOpenLightbox={onOpenLightbox} />;
+        content = <Page14JournalNo4 />;
         break;
       case 15:
-        content = <Page15NewMembersPart1 />;
+        content = <Page12Cas />;
         break;
       case 16:
-        content = <Page16NewMembersPart2 onNotify={onNotify} />;
+        content = <Page13MemberBook onOpenLightbox={onOpenLightbox} />;
         break;
       case 17:
-        content = <Page17Board />;
+        content = <Page15NewMembersPart1 />;
         break;
       case 18:
-        content = <Page18OverseasExchanges onOpenLightbox={onOpenLightbox} />;
+        content = <Page16NewMembersPart2 onNotify={onNotify} />;
         break;
       case 19:
-        content = <Page19Affiliates />;
+        content = <Page17Board />;
         break;
       case 20:
-        content = <Page20Sponsors />;
+        content = <Page18OverseasExchanges onOpenLightbox={onOpenLightbox} />;
         break;
       case 21:
+        content = <Page19Affiliates />;
+        break;
+      case 22:
+        content = <Page20Sponsors />;
+        break;
+      case 23:
         content = <Page21NewHomepage onOpenLightbox={onOpenLightbox} />;
         break;
       default:

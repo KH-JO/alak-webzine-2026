@@ -60,7 +60,7 @@ function JournalIssueBlock({ issue }: { issue: JournalIssue }) {
               rel="noopener noreferrer"
               className="group flex items-baseline gap-1.5"
             >
-              <span className="font-display text-[0.78em] font-semibold text-stone-400 w-3.5 shrink-0">
+              <span className="font-display text-[0.78em] font-semibold text-stone-400 w-5 shrink-0">
                 {idx + 1}.
               </span>
               <div className="min-w-0 flex-1">
@@ -79,86 +79,13 @@ function JournalIssueBlock({ issue }: { issue: JournalIssue }) {
   );
 }
 
-/* ================= P.10 JOURNAL INTRO (PROMINENT) + VOL 42 NO 1 ================= */
-export function Page10JournalPart1() {
-  const issue1 = JOURNAL_ISSUES_2026[0];
-
-  return (
-    <div className="space-y-4">
-      <div className="pb-2 border-b border-stone-300">
-        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-          05 · ALAK JOURNAL · VOL. 42 (안내 · 1호)
-        </p>
-        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
-          학술지 『{JOURNAL_2026_META.titleKo}』 제42권
-        </h2>
-        <p className="text-[0.74em] text-stone-500 mt-0.5">
-          {JOURNAL_2026_META.titleEn} · ISSN {JOURNAL_2026_META.issnPrint} (P) /{' '}
-          {JOURNAL_2026_META.issnOnline} (E)
-        </p>
-      </div>
-
-      {/* Larger, Prominent Journal Cover & 3-Color Action Links */}
-      <div className="grid grid-cols-12 gap-4 items-center pb-4 border-b border-stone-200">
-        <div className="col-span-4 flex justify-center">
-          <img
-            src={JOURNAL_2026_META.coverUrl}
-            alt="응용언어학 표지"
-            className="w-full max-w-[136px] border border-stone-300 shadow-md"
-          />
-        </div>
-        <div className="col-span-8 space-y-2 text-[0.86em]">
-          <a
-            href={JOURNAL_2026_META.guidelinesUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between border-l-4 border-l-alak-purple bg-[#f6f3fb] hover:bg-alak-purple-soft px-3.5 py-2.5 transition-colors"
-          >
-            <div>
-              <p className="font-bold text-alak-navy">투고 규정 안내</p>
-              <p className="text-[0.78em] text-stone-500">Submission Guidelines</p>
-            </div>
-            <ExternalLink className="w-3.5 h-3.5 text-alak-purple shrink-0" />
-          </a>
-          <a
-            href={JOURNAL_2026_META.submitUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between border-l-4 border-l-alak-blue bg-[#f0f7fd] hover:bg-alak-sky px-3.5 py-2.5 transition-colors"
-          >
-            <div>
-              <p className="font-bold text-alak-navy">온라인 논문 투고 (JOSS)</p>
-              <p className="text-[0.78em] text-stone-500">Submit an Article</p>
-            </div>
-            <ExternalLink className="w-3.5 h-3.5 text-alak-blue shrink-0" />
-          </a>
-          <a
-            href={JOURNAL_2026_META.searchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between border-l-4 border-l-alak-emerald bg-[#effaf5] hover:bg-emerald-100/70 px-3.5 py-2.5 transition-colors"
-          >
-            <div>
-              <p className="font-bold text-alak-navy">학술지 전체 검색 (KISS)</p>
-              <p className="text-[0.78em] text-stone-500">Article Search</p>
-            </div>
-            <ExternalLink className="w-3.5 h-3.5 text-alak-emerald-dark shrink-0" />
-          </a>
-        </div>
-      </div>
-
-      {/* Vol 42 No 1 — Exact Same Typography as 2호 & 3호 */}
-      <JournalIssueBlock issue={issue1} />
-    </div>
-  );
-}
-
-/* ================= P.11 JOURNAL VOL 42 NO 2, 3 & 4 + SEARCH ================= */
-export function Page11JournalPart2() {
+/* ================= P.11 JOURNAL INTRO, LINKS, SUMMARY & SEARCH ================= */
+export function Page11JournalIntro({
+  onJumpToPage,
+}: {
+  onJumpToPage: (page: number) => void;
+}) {
   const [query, setQuery] = useState('');
-  const issue2 = JOURNAL_ISSUES_2026[1];
-  const issue3 = JOURNAL_ISSUES_2026[2];
-  const issue4 = JOURNAL_ISSUES_2026[3];
 
   const allArticles = useMemo(
     () =>
@@ -179,81 +106,313 @@ export function Page11JournalPart2() {
     );
   }, [query, allArticles]);
 
-  return (
-    <div className="space-y-2.5">
-      <div className="pb-1.5 border-b border-stone-300 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <p className="text-[0.68em] font-bold tracking-[0.18em] uppercase text-alak-purple">
-            05 · ALAK JOURNAL · VOL. 42 (2–4호)
-          </p>
-          <h2 className="font-serif text-[1.32em] font-bold text-alak-navy mt-0.5">
-            42권 2호 · 3호 · 4호 안내
-          </h2>
-        </div>
+  const issuePageMap: Record<number, number> = {
+    1: 12,
+    2: 12,
+    3: 13,
+    4: 14,
+  };
 
-        <div className="relative w-44">
-          <Search className="w-3.5 h-3.5 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="42권 전체 논문 검색"
-            className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.76em] focus:outline-none focus:border-alak-purple"
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          05 · ALAK JOURNAL · VOL. 42 (안내 · 검색)
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          학술지 『{JOURNAL_2026_META.titleKo}』 제42권
+        </h2>
+        <p className="text-[0.74em] text-stone-500 mt-0.5">
+          {JOURNAL_2026_META.titleEn} · ISSN {JOURNAL_2026_META.issnPrint} (P) /{' '}
+          {JOURNAL_2026_META.issnOnline} (E)
+        </p>
+      </div>
+
+      {/* Prominent Journal Cover & 4 Official Action Links */}
+      <div className="grid grid-cols-12 gap-4 items-center pb-3.5 border-b border-stone-200">
+        <div className="col-span-4 flex justify-center">
+          <img
+            src={JOURNAL_2026_META.coverUrl}
+            alt="응용언어학 학술지 표지"
+            className="w-full max-w-[144px] border border-stone-300 shadow-md"
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery('')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400"
-              aria-label="검색 지우기"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          )}
+        </div>
+        <div className="col-span-8 space-y-1.5 text-[0.84em]">
+          <a
+            href={JOURNAL_2026_META.guidelinesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-purple bg-[#f6f3fb] hover:bg-alak-purple-soft px-3.5 py-2 transition-colors"
+          >
+            <div>
+              <p className="font-bold text-alak-navy">투고 규정 안내</p>
+              <p className="text-[0.76em] text-stone-500">Submission Guidelines</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-purple shrink-0" />
+          </a>
+          <a
+            href={JOURNAL_2026_META.submitUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-blue bg-[#f0f7fd] hover:bg-alak-sky px-3.5 py-2 transition-colors"
+          >
+            <div>
+              <p className="font-bold text-alak-navy">온라인 논문 투고 (JOSS)</p>
+              <p className="text-[0.76em] text-stone-500">Submit an Article</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-blue shrink-0" />
+          </a>
+          <a
+            href={JOURNAL_2026_META.journalHomepageUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-navy bg-[#f4f5f8] hover:bg-stone-200/70 px-3.5 py-2 transition-colors"
+          >
+            <div>
+              <p className="font-bold text-alak-navy">ALAK 학술지 홈페이지</p>
+              <p className="text-[0.76em] text-stone-500">journal.alak.or.kr</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-navy shrink-0" />
+          </a>
+          <a
+            href={JOURNAL_2026_META.searchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between border-l-4 border-l-alak-emerald bg-[#effaf5] hover:bg-emerald-100/70 px-3.5 py-2 transition-colors"
+          >
+            <div>
+              <p className="font-bold text-alak-navy">학술지 전체 검색 (KISS)</p>
+              <p className="text-[0.76em] text-stone-500">Article Search</p>
+            </div>
+            <ExternalLink className="w-3.5 h-3.5 text-alak-emerald-dark shrink-0" />
+          </a>
         </div>
       </div>
 
-      {query.trim() ? (
-        <div className="space-y-2">
-          <p className="text-[0.8em] font-bold text-alak-purple">
-            제42권 전체 검색 결과: {searchResults.length}편
-          </p>
-          <ol className="divide-y divide-stone-200 border-t border-stone-200">
-            {searchResults.map((a) => (
-              <li key={a.doi} className="py-1.5">
-                <a
-                  href={a.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block space-y-0.5"
-                >
-                  <p className="text-[0.78em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
-                    <span className="text-[0.88em] text-alak-purple mr-1.5">
-                      [{a.issueLabel}]
-                    </span>
-                    {a.title}
-                  </p>
-                  <p className="text-[0.7em] text-stone-500">
-                    {a.authors} · {a.pages}
-                  </p>
-                </a>
-              </li>
-            ))}
-          </ol>
+      {/* Vol. 42 Issue Overview Cards (Clickable Page Jump) */}
+      <div className="space-y-2">
+        <div className="flex items-baseline justify-between">
+          <h3 className="font-serif font-bold text-[0.92em] text-alak-navy">
+            제42권 (2026) 발행 현황
+          </h3>
+          <span className="text-[0.72em] text-stone-500">
+            연 4회 발간 · 각 호를 클릭하면 수록 목록으로 이동
+          </span>
         </div>
-      ) : (
-        <div className="space-y-2.5">
-          <JournalIssueBlock issue={issue2} />
-          <JournalIssueBlock issue={issue3} />
+        <div className="grid grid-cols-4 gap-2">
+          {JOURNAL_ISSUES_2026.map((issue) => {
+            const targetP = issuePageMap[issue.issueNumber] ?? 12;
+            const countText =
+              issue.articles.length > 0 ? `${issue.articles.length}편` : '11편 예정';
+            const shortMonth = `${issue.issueNumber * 3}월`;
+            return (
+              <button
+                key={issue.id}
+                type="button"
+                onClick={() => onJumpToPage(targetP)}
+                className="group text-left bg-[#f8f7f3] hover:bg-alak-purple-soft/60 border border-stone-200 hover:border-alak-purple px-2.5 py-2 transition-colors"
+              >
+                <div className="flex items-baseline justify-between gap-1">
+                  <span className="font-serif font-bold text-[0.82em] text-alak-navy group-hover:text-alak-purple">
+                    {issue.issueNumber}호
+                  </span>
+                  <span className="font-display text-[0.7em] text-stone-400">
+                    p.{targetP}
+                  </span>
+                </div>
+                <p className="text-[0.72em] font-bold text-alak-purple mt-0.5">
+                  {countText}
+                </p>
+                <p className="text-[0.68em] text-stone-500">2026년 {shortMonth}</p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-          <div className="bg-[#f8f7f3] border border-dashed border-stone-300 px-3 py-2 flex items-center gap-2 text-[0.75em]">
-            <Clock className="w-3.5 h-3.5 text-alak-purple shrink-0" />
-            <p className="text-stone-700">
-              <strong className="font-serif text-alak-navy mr-1.5">
-                {issue4.label} ({issue4.publishedDate})
-              </strong>
-              — KCI 업로드 및 최종 목차 확정 즉시 업데이트됩니다.
+      {/* Live Vol. 42 Search */}
+      <div className="pt-2 border-t border-stone-200 space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-serif font-bold text-[0.9em] text-alak-navy">
+            제42권 전체 논문 빠른 검색
+          </h3>
+          <div className="relative w-52">
+            <Search className="w-3.5 h-3.5 text-stone-400 absolute left-0 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="논문 제목·저자·키워드 검색"
+              className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.76em] focus:outline-none focus:border-alak-purple"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                className="absolute right-0 top-1/2 -translate-y-1/2 text-stone-400"
+                aria-label="검색 지우기"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {query.trim() ? (
+          <div className="space-y-1.5">
+            <p className="text-[0.76em] font-bold text-alak-purple">
+              검색 결과: {searchResults.length}편
             </p>
+            {searchResults.length > 0 ? (
+              <ol className="divide-y divide-stone-200 border-t border-stone-200">
+                {searchResults.slice(0, 6).map((a) => (
+                  <li key={a.doi} className="py-1.5">
+                    <a
+                      href={a.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group block space-y-0.5"
+                    >
+                      <p className="text-[0.76em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
+                        <span className="text-[0.88em] text-alak-purple mr-1.5">
+                          [{a.issueLabel}]
+                        </span>
+                        {a.title}
+                      </p>
+                      <p className="text-[0.69em] text-stone-500">
+                        {a.authors} · {a.pages}
+                      </p>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <p className="text-[0.76em] text-stone-500 py-2">
+                &ldquo;{query}&rdquo;에 해당하는 제42권 논문이 없습니다.
+              </p>
+            )}
+          </div>
+        ) : (
+          <p className="text-[0.78em] text-stone-600 leading-[1.65] bg-[#f8f7f3] border border-stone-200 px-3.5 py-2.5">
+            매년 3월·6월·9월·12월 연 4회 발간되는 한국응용언어학회 공식 등재학술지입니다.
+            다음 쪽(p.12–14)에서 <strong>제42권 1–4호</strong> 수록 논문 전체 목차를 확인하실 수 있으며,
+            논문 제목을 클릭하면 KISS 원문 페이지에서 초록 및 전문을 열람하실 수 있습니다.
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.12 JOURNAL VOL 42 NO 1 & NO 2 (9 ARTICLES) ================= */
+export function Page12JournalNo1And2() {
+  const issue1 = JOURNAL_ISSUES_2026[0];
+  const issue2 = JOURNAL_ISSUES_2026[1];
+
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          05 · ALAK JOURNAL · VOL. 42 (1호 · 2호)
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          42권 1호 · 2호 수록 논문
+        </h2>
+      </div>
+
+      <div className="space-y-3.5">
+        <JournalIssueBlock issue={issue1} />
+        <JournalIssueBlock issue={issue2} />
+      </div>
+    </div>
+  );
+}
+
+/* ================= P.13 JOURNAL VOL 42 NO 3 (8 ARTICLES) ================= */
+export function Page13JournalNo3() {
+  const issue3 = JOURNAL_ISSUES_2026[2];
+
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          05 · ALAK JOURNAL · VOL. 42 (3호)
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          42권 3호 수록 논문
+        </h2>
+      </div>
+
+      <JournalIssueBlock issue={issue3} />
+    </div>
+  );
+}
+
+/* ================= P.14 JOURNAL VOL 42 NO 4 (DEDICATED 11-ARTICLE PAGE) ================= */
+export function Page14JournalNo4() {
+  const issue4 = JOURNAL_ISSUES_2026[3];
+
+  return (
+    <div className="space-y-3.5">
+      <div className="pb-2 border-b border-stone-300">
+        <p className="text-[0.7em] font-bold tracking-[0.18em] uppercase text-alak-purple">
+          05 · ALAK JOURNAL · VOL. 42 (4호)
+        </p>
+        <h2 className="font-serif text-[1.4em] font-bold text-alak-navy mt-0.5">
+          42권 4호 수록 논문
+        </h2>
+      </div>
+
+      {issue4.articles.length > 0 ? (
+        <JournalIssueBlock issue={issue4} />
+      ) : (
+        <div className="space-y-4">
+          <div className="flex items-baseline justify-between border-b border-alak-navy pb-0.5">
+            <h3 className="font-serif font-bold text-[0.92em] text-alak-navy">
+              {issue4.label}{' '}
+              <span className="font-sans font-normal text-[0.82em] text-stone-500">
+                (2026년 12월)
+              </span>
+            </h3>
+            <span className="text-[0.72em] font-semibold text-alak-purple">
+              11편 발간 예정
+            </span>
+          </div>
+
+          <div className="bg-[#f8f7f3] border border-dashed border-stone-300 p-5 space-y-3">
+            <div className="flex items-start gap-3">
+              <Clock className="w-5 h-5 text-alak-purple shrink-0 mt-0.5" />
+              <div className="space-y-1.5">
+                <p className="font-serif font-bold text-[1em] text-alak-navy">
+                  제42권 4호 (총 11편) 수록 논문 업데이트 예정
+                </p>
+                <p className="text-[0.82em] text-stone-600 leading-[1.72]">
+                  2026년 12월 말 발간되는 『응용언어학』 제42권 4호의 최종 논문 제목·저자·원문 링크가
+                  확정되는 즉시 이 페이지에 전체 11편의 목차가 수록됩니다.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-stone-200 text-[0.78em]">
+              <a
+                href={JOURNAL_2026_META.journalHomepageUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between bg-white border border-stone-300 hover:border-alak-purple px-3 py-2 font-bold text-alak-navy hover:text-alak-purple transition-colors"
+              >
+                <span>ALAK 학술지 홈페이지</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
+              <a
+                href={JOURNAL_2026_META.searchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between bg-white border border-stone-300 hover:border-alak-emerald px-3 py-2 font-bold text-alak-navy hover:text-alak-emerald-dark transition-colors"
+              >
+                <span>KISS 최신호 확인</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+              </a>
+            </div>
           </div>
         </div>
       )}
@@ -1306,7 +1465,7 @@ export function Page21NewHomepage({
   );
 }
 
-/* ================= P.22 BACK COVER (ZERO-SCROLL FLEX-FITTED) ================= */
+/* ================= P.24 BACK COVER (ZERO-SCROLL FLEX-FITTED) ================= */
 export function Page22BackCover({
   onGoFrontCover,
 }: {
@@ -1322,7 +1481,7 @@ export function Page22BackCover({
             className="h-7 w-auto object-contain"
           />
           <span className="text-xs font-bold tracking-[0.16em] uppercase text-stone-400">
-            BACK COVER · P.22
+            BACK COVER · P.24
           </span>
         </div>
 
