@@ -58,17 +58,19 @@ function JournalIssueBlock({ issue }: { issue: JournalIssue }) {
               href={a.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block"
+              className="group flex items-baseline gap-1.5"
             >
-              <p className="text-[0.78em] font-bold text-alak-navy group-hover:text-alak-purple leading-[1.3]">
-                <span className="font-display text-stone-400 mr-1">
-                  {idx + 1}.
-                </span>
-                {a.title}
-              </p>
-              <p className="text-[0.7em] text-stone-500 pl-3.5 leading-[1.25] mt-0.5">
-                {a.authors} · {a.pages}
-              </p>
+              <span className="font-display text-[0.78em] font-semibold text-stone-400 w-3.5 shrink-0">
+                {idx + 1}.
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-[0.78em] font-bold text-alak-navy group-hover:text-alak-purple leading-[1.3]">
+                  {a.title}
+                </p>
+                <p className="text-[0.7em] text-stone-500 leading-[1.25] mt-0.5">
+                  {a.authors} · {a.pages}
+                </p>
+              </div>
             </a>
           </li>
         ))}
