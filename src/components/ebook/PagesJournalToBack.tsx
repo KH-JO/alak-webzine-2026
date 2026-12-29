@@ -637,19 +637,25 @@ export function Page15NewMembersPart1() {
           : `총 ${NEW_MEMBERS_2026.length}명 중 1–68번 (가나다순 · 다음 쪽에 69–${NEW_MEMBERS_2026.length}번 계속)`}
       </p>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-y border-stone-200 py-2.5">
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-y border-stone-200 py-2.5 items-baseline">
         {list.map((m) => {
-          const isWideName = m.name.length > 18;
+          const isExtraWide = m.name.length > 18;
+          const totalLen = m.name.length + m.affiliation.length;
+          const isCompact = !isExtraWide && totalLen >= 11;
           return (
             <li
               key={m.id}
-              className={`text-[0.74em] leading-tight ${
-                isWideName ? 'col-span-2 whitespace-nowrap' : 'break-words'
+              className={`leading-tight whitespace-nowrap ${
+                isExtraWide
+                  ? 'col-span-2 text-[0.68em] tracking-tight'
+                  : isCompact
+                    ? 'text-[0.62em] tracking-tighter'
+                    : 'text-[0.74em]'
               }`}
               title={`${m.name}(${m.affiliation})`}
             >
               <span className="font-bold text-alak-navy">{m.name}</span>
-              <span className="text-[0.88em] text-stone-500 inline-block">
+              <span className="text-[0.88em] text-stone-500">
                 ({m.affiliation})
               </span>
             </li>
@@ -692,19 +698,25 @@ export function Page16NewMembersPart2({
         </h2>
       </div>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-b border-stone-200 pb-2.5">
+      <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-b border-stone-200 pb-2.5 items-baseline">
         {list.map((m) => {
-          const isWideName = m.name.length > 18;
+          const isExtraWide = m.name.length > 18;
+          const totalLen = m.name.length + m.affiliation.length;
+          const isCompact = !isExtraWide && totalLen >= 11;
           return (
             <li
               key={m.id}
-              className={`text-[0.74em] leading-tight ${
-                isWideName ? 'col-span-2 whitespace-nowrap' : 'break-words'
+              className={`leading-tight whitespace-nowrap ${
+                isExtraWide
+                  ? 'col-span-2 text-[0.68em] tracking-tight'
+                  : isCompact
+                    ? 'text-[0.62em] tracking-tighter'
+                    : 'text-[0.74em]'
               }`}
               title={`${m.name}(${m.affiliation})`}
             >
               <span className="font-bold text-alak-navy">{m.name}</span>
-              <span className="text-[0.88em] text-stone-500 inline-block">
+              <span className="text-[0.88em] text-stone-500">
                 ({m.affiliation})
               </span>
             </li>
