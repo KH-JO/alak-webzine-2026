@@ -14,7 +14,6 @@ export const NEW_MEMBERS_2026: NewMember[] = [
   { id: 7, name: '고은옥', affiliation: '서울교대' },
   { id: 8, name: '공은성', affiliation: '서울교대' },
   { id: 9, name: '구일민', affiliation: '평택대' },
-  { id: 10, name: '권응용', affiliation: '응용언어대' },
   { id: 11, name: '김경신', affiliation: '목포대' },
   { id: 12, name: '김미성', affiliation: '울산교육청' },
   { id: 13, name: '김미향', affiliation: '사이버외대' },

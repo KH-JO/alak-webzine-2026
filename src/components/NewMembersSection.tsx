@@ -105,17 +105,22 @@ export function NewMembersSection({ onNotify }: NewMembersSectionProps) {
           {displayedMembers.length > 0 ? (
             <div className="bg-white border-y-2 border-alak-navy px-5 sm:px-8 py-8">
               <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-7 gap-y-3.5">
-                {displayedMembers.map((member) => (
-                  <li
-                    key={member.id}
-                    className="text-[15px] sm:text-base leading-snug flex flex-wrap items-baseline gap-x-1.5"
-                  >
-                    <span className="font-bold text-alak-navy">{member.name}</span>
-                    <span className="text-[13.5px] sm:text-sm text-stone-500">
-                      ({member.affiliation})
-                    </span>
-                  </li>
-                ))}
+                {displayedMembers.map((member) => {
+                  const isWideName = member.name.length > 18;
+                  return (
+                    <li
+                      key={member.id}
+                      className={`text-[15px] sm:text-base leading-snug flex flex-wrap items-baseline gap-x-1.5 ${
+                        isWideName ? 'sm:col-span-2 whitespace-nowrap' : ''
+                      }`}
+                    >
+                      <span className="font-bold text-alak-navy">{member.name}</span>
+                      <span className="text-[13.5px] sm:text-sm text-stone-500">
+                        ({member.affiliation})
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ) : (

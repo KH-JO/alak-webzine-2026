@@ -615,7 +615,7 @@ export function Page15NewMembersPart1() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="133명 이름·소속 검색"
+            placeholder={`${NEW_MEMBERS_2026.length}명 이름·소속 검색`}
             className="w-full pl-5 pr-5 py-1 bg-transparent border-b border-stone-400 text-[0.78em] focus:outline-none focus:border-alak-purple"
           />
           {query && (
@@ -633,21 +633,28 @@ export function Page15NewMembersPart1() {
 
       <p className="text-[0.76em] text-stone-500">
         {query.trim()
-          ? `전체 133명 중 검색 결과: ${list.length}명`
-          : `총 ${NEW_MEMBERS_2026.length}명 중 1–68번 (가나다순 · 다음 쪽에 69–133번 계속)`}
+          ? `전체 ${NEW_MEMBERS_2026.length}명 중 검색 결과: ${list.length}명`
+          : `총 ${NEW_MEMBERS_2026.length}명 중 1–68번 (가나다순 · 다음 쪽에 69–${NEW_MEMBERS_2026.length}번 계속)`}
       </p>
 
       <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-y border-stone-200 py-2.5">
-        {list.map((m) => (
-          <li
-            key={m.id}
-            className="text-[0.74em] leading-tight break-words"
-            title={`${m.name}(${m.affiliation})`}
-          >
-            <span className="font-bold text-alak-navy">{m.name}</span>
-            <span className="text-[0.88em] text-stone-500">({m.affiliation})</span>
-          </li>
-        ))}
+        {list.map((m) => {
+          const isWideName = m.name.length > 18;
+          return (
+            <li
+              key={m.id}
+              className={`text-[0.74em] leading-tight ${
+                isWideName ? 'col-span-2 whitespace-nowrap' : 'break-words'
+              }`}
+              title={`${m.name}(${m.affiliation})`}
+            >
+              <span className="font-bold text-alak-navy">{m.name}</span>
+              <span className="text-[0.88em] text-stone-500 inline-block">
+                ({m.affiliation})
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -686,16 +693,23 @@ export function Page16NewMembersPart2({
       </div>
 
       <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-2.5 gap-y-1.5 border-b border-stone-200 pb-2.5">
-        {list.map((m) => (
-          <li
-            key={m.id}
-            className="text-[0.74em] leading-tight break-words"
-            title={`${m.name}(${m.affiliation})`}
-          >
-            <span className="font-bold text-alak-navy">{m.name}</span>
-            <span className="text-[0.88em] text-stone-500">({m.affiliation})</span>
-          </li>
-        ))}
+        {list.map((m) => {
+          const isWideName = m.name.length > 18;
+          return (
+            <li
+              key={m.id}
+              className={`text-[0.74em] leading-tight ${
+                isWideName ? 'col-span-2 whitespace-nowrap' : 'break-words'
+              }`}
+              title={`${m.name}(${m.affiliation})`}
+            >
+              <span className="font-bold text-alak-navy">{m.name}</span>
+              <span className="text-[0.88em] text-stone-500 inline-block">
+                ({m.affiliation})
+              </span>
+            </li>
+          );
+        })}
       </ul>
 
       {/* Compact Membership & Dues Callout */}

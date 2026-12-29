@@ -1,5 +1,6 @@
 import { ExternalLink, ZoomIn } from 'lucide-react';
 import { FEATURED_MEMBER_BOOKS } from '../data/issue2026';
+import { NEW_MEMBERS_2026 } from '../data/newMembers2026';
 import { ChapterHeader } from './ChapterHeader';
 import type { LightboxImage } from './LightboxModal';
 
@@ -15,7 +16,7 @@ export function MembersSection({ onOpenLightbox }: MembersSectionProps) {
           chapter="07"
           eyebrow="MEMBER NEWS · BOOKS & NEW MEMBERS"
           title="회원 소식"
-          subtitle="회원 신간 2권 · 2026 신입회원 133명 소개 및 회원가입 안내"
+          subtitle={`회원 신간 2권 · 2026 신입회원 ${NEW_MEMBERS_2026.length}명 소개 및 회원가입 안내`}
         />
 
         {/* 1. Magazine Book Review Feature Spreads (2 Books with Real Covers) */}

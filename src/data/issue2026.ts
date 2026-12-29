@@ -116,7 +116,7 @@ export const COVER_FOCUS_ITEMS = [
   },
   {
     label: '회원 · 교류',
-    text: '회원 신간 2권 · 해외 자매학회 교류 · 신입회원 133명',
+    text: '회원 신간 2권 · 해외 자매학회 교류 · 신입회원 132명',
   },
 ];
 
@@ -174,7 +174,7 @@ export const NAV_ITEMS: NavItem[] = [
     chapter: '07',
     label: '회원 소식',
     shortLabel: '회원소식',
-    teaser: '회원 신간 2권 · 2026 신입회원 133명 · 회원가입 안내',
+    teaser: '회원 신간 2권 · 2026 신입회원 132명 · 회원가입 안내',
     targetPage: 14,
   },
   {
@@ -226,7 +226,7 @@ export const YEAR_HIGHLIGHTS: StatItem[] = [
     accent: 'emerald',
   },
   {
-    value: '133',
+    value: '132',
     unit: '명',
     label: '2026 신입회원 맞이',
     detail: '국내외 대학·교육기관 연구자 및 현장 전문가 합류',
