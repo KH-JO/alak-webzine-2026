@@ -248,9 +248,9 @@ export function Page03GreetingPart1() {
         </div>
       )}
 
-      <div className="grid grid-cols-12 gap-3.5 items-center bg-[#f4f8fb] border border-stone-200/90 p-3">
+      <div className="grid grid-cols-12 gap-3.5 items-center bg-[#f4f8fb] border border-stone-200/90 p-2.5">
         <div className="col-span-4 flex flex-col items-center">
-          <div className="w-full max-w-[118px] aspect-[4/5] bg-gradient-to-b from-[#edf6fb] via-[#e2f0f8] to-[#d6e8f5] border border-white shadow-sm overflow-hidden flex items-end justify-center pt-1.5 px-1">
+          <div className="w-full max-w-[146px] aspect-[4/4.8] bg-gradient-to-b from-[#edf6fb] via-[#e2f0f8] to-[#d6e8f5] border border-white shadow-sm overflow-hidden flex items-end justify-center pt-1 px-0.5">
             <img
               src={ISSUE_META.presidentPhotoUrl}
               alt="안경자 제20대 한국응용언어학회 회장"
@@ -262,7 +262,7 @@ export function Page03GreetingPart1() {
           </p>
         </div>
         <blockquote className="col-span-8 border-l-2 border-alak-purple pl-3 py-0.5">
-          <p className="font-serif text-[0.86em] text-alak-navy leading-[1.68]">
+          <p className="font-serif text-[0.86em] text-alak-navy leading-[1.7] break-keep">
             {PRESIDENT_GREETING.pullQuote}
           </p>
           <p className="text-[0.72em] text-stone-500 mt-1.5">

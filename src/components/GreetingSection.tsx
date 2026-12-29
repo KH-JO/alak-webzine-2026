@@ -42,7 +42,7 @@ export function GreetingSection() {
             </figure>
 
             <blockquote className="border-l-2 border-alak-purple pl-5 py-1">
-              <p className="font-serif text-base sm:text-lg text-alak-navy leading-[1.8]">
+              <p className="font-serif text-base sm:text-lg text-alak-navy leading-[1.8] break-keep">
                 {PRESIDENT_GREETING.pullQuote}
               </p>
             </blockquote>
