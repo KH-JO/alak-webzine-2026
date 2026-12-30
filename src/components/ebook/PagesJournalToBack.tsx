@@ -52,28 +52,44 @@ function JournalIssueBlock({ issue }: { issue: JournalIssue }) {
         </span>
       </div>
       <ol className="divide-y divide-stone-200">
-        {issue.articles.map((a, idx) => (
-          <li key={a.doi} className="py-1">
-            <a
-              href={a.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-1.5"
-            >
+        {issue.articles.map((a, idx) => {
+          const inner = (
+            <>
               <span className="font-display text-[0.78em] font-semibold text-stone-400 w-5 shrink-0">
                 {idx + 1}.
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-[0.78em] font-bold text-alak-navy group-hover:text-alak-purple leading-[1.3]">
+                <p
+                  className={`text-[0.78em] font-bold text-alak-navy leading-[1.3] ${
+                    a.url ? 'group-hover:text-alak-purple' : ''
+                  }`}
+                >
                   {a.title}
                 </p>
                 <p className="text-[0.7em] text-stone-500 leading-[1.25] mt-0.5">
                   {a.authors} · {a.pages}
                 </p>
               </div>
-            </a>
-          </li>
-        ))}
+            </>
+          );
+
+          return (
+            <li key={a.doi ?? `${issue.id}-${idx}`} className="py-1">
+              {a.url ? (
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-baseline gap-1.5"
+                >
+                  {inner}
+                </a>
+              ) : (
+                <div className="flex items-baseline gap-1.5">{inner}</div>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </div>
   );
@@ -265,15 +281,14 @@ export function Page11JournalIntro({
             </p>
             {searchResults.length > 0 ? (
               <ol className="divide-y divide-stone-200 border-t border-stone-200">
-                {searchResults.slice(0, 6).map((a) => (
-                  <li key={a.doi} className="py-1.5">
-                    <a
-                      href={a.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block space-y-0.5"
-                    >
-                      <p className="text-[0.76em] font-bold text-alak-navy group-hover:text-alak-purple leading-snug">
+                {searchResults.slice(0, 6).map((a, idx) => {
+                  const body = (
+                    <>
+                      <p
+                        className={`text-[0.76em] font-bold text-alak-navy leading-snug ${
+                          a.url ? 'group-hover:text-alak-purple' : ''
+                        }`}
+                      >
                         <span className="text-[0.88em] text-alak-purple mr-1.5">
                           [{a.issueLabel}]
                         </span>
@@ -282,9 +297,25 @@ export function Page11JournalIntro({
                       <p className="text-[0.69em] text-stone-500">
                         {a.authors} · {a.pages}
                       </p>
-                    </a>
-                  </li>
-                ))}
+                    </>
+                  );
+                  return (
+                    <li key={a.doi ?? `${a.issueLabel}-${idx}`} className="py-1.5">
+                      {a.url ? (
+                        <a
+                          href={a.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group block space-y-0.5"
+                        >
+                          {body}
+                        </a>
+                      ) : (
+                        <div className="block space-y-0.5">{body}</div>
+                      )}
+                    </li>
+                  );
+                })}
               </ol>
             ) : (
               <p className="text-[0.76em] text-stone-500 py-2">
@@ -364,7 +395,14 @@ export function Page14JournalNo4() {
       </div>
 
       {issue4.articles.length > 0 ? (
-        <JournalIssueBlock issue={issue4} />
+        <div className="space-y-2">
+          <JournalIssueBlock issue={issue4} />
+          {issue4.articles.some((a) => !a.url) && (
+            <p className="text-[0.68em] text-stone-400">
+              ※ 제42권 4호 KISS 원문 링크는 등재 완료 후 연결될 예정입니다.
+            </p>
+          )}
+        </div>
       ) : (
         <div className="space-y-4">
           <div className="flex items-baseline justify-between border-b border-alak-navy pb-0.5">

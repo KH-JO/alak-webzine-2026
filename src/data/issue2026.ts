@@ -158,7 +158,7 @@ export const NAV_ITEMS: NavItem[] = [
     chapter: '05',
     label: '학술지 『응용언어학』 제42권',
     shortLabel: '학술지',
-    teaser: '1–3호 17편 수록 · 4호 11편 발간 예정 · 투고 규정 안내',
+    teaser: '1–4호 총 28편 수록 · 투고 규정 및 논문 검색',
     targetPage: 11,
   },
   {
@@ -222,7 +222,7 @@ export const YEAR_HIGHLIGHTS: StatItem[] = [
     value: '42',
     unit: '권',
     label: '학술지 『응용언어학』 발간',
-    detail: '1–3호 17편 수록 · 4호 11편 발간 예정 (총 28편)',
+    detail: '1호(6) · 2호(3) · 3호(8) · 4호(11) 총 28편 수록',
     accent: 'emerald',
   },
   {

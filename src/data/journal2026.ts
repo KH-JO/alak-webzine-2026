@@ -3,8 +3,8 @@ export interface JournalArticle {
   englishTitle?: string;
   authors: string;
   pages: string;
-  doi: string;
-  url: string;
+  doi?: string;
+  url?: string;
 }
 
 export interface JournalIssue {
@@ -190,8 +190,64 @@ export const JOURNAL_ISSUES_2026: JournalIssue[] = [
     id: '42-4',
     label: '42권 4호',
     issueNumber: 4,
-    publishedDate: '2026년 12월 말 발간 예정 · 총 11편 수록',
-    status: 'upcoming',
-    articles: [],
+    publishedDate: '2026년 12월',
+    status: 'published',
+    articles: [
+      {
+        title: 'Self-Regulated Language Learning Across Consecutive L2 Courses: Goal Articulation, Experience-to-Plan Links, and Reported Enactment Among Beginning Learners of Korean',
+        authors: 'Yiseul Han',
+        pages: 'p. 3',
+      },
+      {
+        title: 'Improving the Prediction Accuracy of Consonant Inventory Size Using Machine Learning',
+        authors: 'Jinho Lee',
+        pages: 'p. 31',
+      },
+      {
+        title: 'When “My Text” Does Not Mean “I Wrote It”: Korean EFL Learners’ Authorship Thresholds With AI',
+        authors: 'Sunyoung Lee',
+        pages: 'p. 51',
+      },
+      {
+        title: 'L2 Reading Attitudes Across Achievement Groups: Patterns by Reading Purpose and Medium',
+        authors: 'Hye Won Shin',
+        pages: 'p. 77',
+      },
+      {
+        title: 'Explicit Instruction and Recognition of English Response Tokens by Older Adult Korean Learners: A Classroom-Based Pilot Study',
+        authors: 'NaEun Song',
+        pages: 'p. 99',
+      },
+      {
+        title: 'Discourse Analysis of Small-Group Interaction Patterns in Elementary EFL Collaborative Digital Multimodal Composing',
+        authors: 'Eunjin Noh, Kyungja Ahn',
+        pages: 'p. 117',
+      },
+      {
+        title: 'The Heterotopian Appropriation of Isotopia: Governmentality in Designed Language Spaces',
+        authors: 'Dongil Shin',
+        pages: 'p. 157',
+      },
+      {
+        title: 'Language Performance and Identity Construction Among Korean Learners in the Public Digital Discourse: Stabilization of Linguistic Features and a Reconsideration of Fossilization Judgments',
+        authors: 'Inkyu Ahn, Hyewon Yoo, Seunggon Jeong',
+        pages: 'p. 201',
+      },
+      {
+        title: 'Research Trends and Gaps in Studies on Myanmar Learners of Korean: A Scoping Review',
+        authors: 'Noorhee Wang',
+        pages: 'p. 237',
+      },
+      {
+        title: 'The Effects of Mobile-Assisted Language Learning on Underachieving EFL Learners’ Vocabulary Acquisition and Motivation',
+        authors: 'Hyun Jung Lim, Hyojin Jeong',
+        pages: 'p. 265',
+      },
+      {
+        title: 'Exploring University Students’ English Learning Experiences Through English Pop Song Video-Based Instruction',
+        authors: 'Seonghee Choi',
+        pages: 'p. 295',
+      },
+    ],
   },
 ];

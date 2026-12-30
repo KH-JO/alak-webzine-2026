@@ -25,7 +25,7 @@ export function JournalSection() {
               a.title.toLowerCase().includes(q) ||
               (a.englishTitle?.toLowerCase().includes(q) ?? false) ||
               a.authors.toLowerCase().includes(q) ||
-              a.doi.toLowerCase().includes(q)
+              (a.doi?.toLowerCase().includes(q) ?? false)
           )
         : issue.articles,
     }));
@@ -225,20 +225,19 @@ export function JournalSection() {
                 </div>
 
                 <ol className="divide-y divide-stone-200">
-                  {issue.articles.map((article, idx) => (
-                    <li key={article.doi} className="py-5">
-                      <a
-                        href={article.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 sm:gap-6"
-                      >
+                  {issue.articles.map((article, idx) => {
+                    const rowContent = (
+                      <>
                         <div className="flex items-baseline gap-3.5 min-w-0">
                           <span className="font-display text-sm font-semibold text-stone-400 w-6 shrink-0">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
                           <div className="space-y-1.5 min-w-0">
-                            <p className="text-base sm:text-[17px] font-bold text-alak-navy group-hover:text-alak-purple transition-colors leading-snug">
+                            <p
+                              className={`text-base sm:text-[17px] font-bold text-alak-navy transition-colors leading-snug ${
+                                article.url ? 'group-hover:text-alak-purple' : ''
+                              }`}
+                            >
                               {article.title}
                             </p>
                             {article.englishTitle && (
@@ -252,23 +251,52 @@ export function JournalSection() {
                               </span>
                               <span className="mx-2 text-stone-300">·</span>
                               <span className="text-stone-500">{article.pages}</span>
-                              <span className="mx-2 text-stone-300 hidden sm:inline">
-                                ·
-                              </span>
-                              <span className="font-mono text-xs text-stone-400 hidden sm:inline">
-                                DOI {article.doi}
-                              </span>
+                              {article.doi && (
+                                <>
+                                  <span className="mx-2 text-stone-300 hidden sm:inline">
+                                    ·
+                                  </span>
+                                  <span className="font-mono text-xs text-stone-400 hidden sm:inline">
+                                    DOI {article.doi}
+                                  </span>
+                                </>
+                              )}
                             </p>
                           </div>
                         </div>
 
-                        <span className="inline-flex items-center gap-1 text-sm font-bold text-stone-400 group-hover:text-alak-purple shrink-0 pl-9 sm:pl-0">
-                          <span>KISS</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </span>
-                      </a>
-                    </li>
-                  ))}
+                        {article.url ? (
+                          <span className="inline-flex items-center gap-1 text-sm font-bold text-stone-400 group-hover:text-alak-purple shrink-0 pl-9 sm:pl-0">
+                            <span>KISS</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center text-xs font-medium text-stone-400 shrink-0 pl-9 sm:pl-0">
+                            원문 링크 준비 중
+                          </span>
+                        )}
+                      </>
+                    );
+
+                    return (
+                      <li key={article.doi ?? `${issue.id}-${idx}`} className="py-5">
+                        {article.url ? (
+                          <a
+                            href={article.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 sm:gap-6"
+                          >
+                            {rowContent}
+                          </a>
+                        ) : (
+                          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 sm:gap-6">
+                            {rowContent}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             );
