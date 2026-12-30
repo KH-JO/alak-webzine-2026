@@ -421,6 +421,7 @@ export const PRESIDENT_ELECT_NOTICE = {
   title: '제21대 한국응용언어학회 회장 선출 안내',
   presidentElect: '신정아 교수 (동국대학교)',
   term: '제21대 회장 (2027–2028)',
+  photoUrl: './images/president-elect-shin.jpg',
   paragraphs: [
     '지난 12월 14일부터 15일까지 진행된 차기 회장 추천 선거에 많은 관심과 성원을 보내 주신 회원 여러분께 감사드립니다.',
     '선거 결과, 학회 정관에 따라 최다 득표를 하신 신정아 교수님(동국대학교)께서 제21대 한국응용언어학회 회장(2027–2028)으로 선출되셨습니다.',

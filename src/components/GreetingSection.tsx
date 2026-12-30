@@ -104,25 +104,42 @@ export function GreetingSection() {
             </div>
 
             {/* 21st President Elect Official Notice */}
-            <div className="bg-[#f4f1fa] border-l-4 border-l-alak-purple border border-alak-purple/20 p-6 sm:p-7 space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-xs font-bold tracking-[0.16em] uppercase text-alak-purple">
-                  {PRESIDENT_ELECT_NOTICE.eyebrow}
-                </span>
-                <span className="text-sm font-bold text-alak-navy">
-                  {PRESIDENT_ELECT_NOTICE.term}
-                </span>
+            <div className="bg-[#f4f1fa] border-l-4 border-l-alak-purple border border-alak-purple/20 p-6 sm:p-7 space-y-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="text-xs font-bold tracking-[0.16em] uppercase text-alak-purple">
+                    {PRESIDENT_ELECT_NOTICE.eyebrow}
+                  </span>
+                  <span className="text-sm font-bold text-alak-navy">
+                    {PRESIDENT_ELECT_NOTICE.term}
+                  </span>
+                </div>
+                <h3 className="font-serif text-xl font-bold text-alak-navy">
+                  {PRESIDENT_ELECT_NOTICE.title} —{' '}
+                  <span className="text-alak-purple">
+                    {PRESIDENT_ELECT_NOTICE.presidentElect}
+                  </span>
+                </h3>
               </div>
-              <h3 className="font-serif text-xl font-bold text-alak-navy">
-                {PRESIDENT_ELECT_NOTICE.title} —{' '}
-                <span className="text-alak-purple">
-                  {PRESIDENT_ELECT_NOTICE.presidentElect}
-                </span>
-              </h3>
-              <div className="space-y-2.5 text-sm sm:text-base text-stone-700 leading-[1.85]">
-                {PRESIDENT_ELECT_NOTICE.paragraphs.map((p, idx) => (
-                  <p key={idx}>{p}</p>
-                ))}
+
+              <div className="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start">
+                <figure className="w-36 sm:w-40 shrink-0 space-y-1.5">
+                  <div className="w-full aspect-square bg-stone-200 border-2 border-white shadow-sm overflow-hidden">
+                    <img
+                      src={PRESIDENT_ELECT_NOTICE.photoUrl}
+                      alt="신정아 제21대 한국응용언어학회 차기 회장 (동국대학교)"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="text-xs font-semibold text-alak-navy text-center">
+                    신정아 차기 회장 (동국대)
+                  </figcaption>
+                </figure>
+                <div className="space-y-2.5 text-sm sm:text-base text-stone-700 leading-[1.85] break-keep">
+                  {PRESIDENT_ELECT_NOTICE.paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

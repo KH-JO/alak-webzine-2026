@@ -331,25 +331,42 @@ export function Page04GreetingPart2() {
       )}
 
       {/* 21st President Election Official Announcement */}
-      <div className="bg-[#f4f1fa] border-l-4 border-l-alak-purple border border-alak-purple/20 p-4 space-y-2">
-        <div className="flex flex-wrap items-baseline justify-between gap-1">
-          <span className="text-[0.68em] font-bold tracking-[0.16em] uppercase text-alak-purple">
-            {PRESIDENT_ELECT_NOTICE.eyebrow}
-          </span>
-          <span className="text-[0.74em] font-bold text-alak-navy">
-            {PRESIDENT_ELECT_NOTICE.term}
-          </span>
+      <div className="bg-[#f4f1fa] border-l-4 border-l-alak-purple border border-alak-purple/20 p-4 space-y-2.5">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-baseline justify-between gap-1">
+            <span className="text-[0.68em] font-bold tracking-[0.16em] uppercase text-alak-purple">
+              {PRESIDENT_ELECT_NOTICE.eyebrow}
+            </span>
+            <span className="text-[0.74em] font-bold text-alak-navy">
+              {PRESIDENT_ELECT_NOTICE.term}
+            </span>
+          </div>
+          <h3 className="font-serif text-[1em] font-bold text-alak-navy leading-snug">
+            {PRESIDENT_ELECT_NOTICE.title} —{' '}
+            <span className="text-alak-purple">
+              {PRESIDENT_ELECT_NOTICE.presidentElect}
+            </span>
+          </h3>
         </div>
-        <h3 className="font-serif text-[1.02em] font-bold text-alak-navy">
-          {PRESIDENT_ELECT_NOTICE.title} —{' '}
-          <span className="text-alak-purple">
-            {PRESIDENT_ELECT_NOTICE.presidentElect}
-          </span>
-        </h3>
-        <div className="space-y-1.5 text-[0.83em] text-stone-700 leading-[1.74]">
-          {PRESIDENT_ELECT_NOTICE.paragraphs.map((p, idx) => (
-            <p key={idx}>{p}</p>
-          ))}
+
+        <div className="grid grid-cols-12 gap-3.5 items-start pt-0.5">
+          <div className="col-span-4 flex flex-col items-center">
+            <div className="w-full max-w-[132px] aspect-square bg-stone-200 border-2 border-white shadow-sm overflow-hidden">
+              <img
+                src={PRESIDENT_ELECT_NOTICE.photoUrl}
+                alt="신정아 제21대 한국응용언어학회 차기 회장 (동국대학교)"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <p className="text-[0.66em] font-semibold text-alak-navy mt-1.5 text-center leading-tight">
+              신정아 차기 회장 (동국대)
+            </p>
+          </div>
+          <div className="col-span-8 space-y-1.5 text-[0.79em] text-stone-700 leading-[1.68] break-keep">
+            {PRESIDENT_ELECT_NOTICE.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
+          </div>
         </div>
       </div>
     </div>
